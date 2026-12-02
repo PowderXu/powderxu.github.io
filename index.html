@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10130f" />
+    <meta
+      name="description"
+      content="Fangze Xu is a founding software engineer at ZW LLC building AI agents, retrieval systems, and inference infrastructure."
+    />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="work.css" />
+    <script type="module" src="work.js"></script>
+    <title>Fangze Xu — Founding Software Engineer at ZW LLC</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="home-header shell">
+      <a href="index.html" class="site-name" aria-current="page">Fangze Xu</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+      </nav>
+      <a class="header-contact" href="mailto:fzgundam98@gmail.com"
+        >Get in touch</a
+      >
+    </header>
+
+    <main id="main">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="role">
+            <span aria-hidden="true"></span> Founding Software Engineer at ZW LLC
+          </p>
+          <h1 id="hero-title">AI systems<br />in production<span>.</span></h1>
+        </div>
+        <div class="hero-details">
+          <p class="hero-summary">
+            I’m Fangze Xu. I have 3+ years of startup experience building AI
+            agents, full-stack ML platforms, and LLM inference systems on AWS.
+            I work directly with customers to understand what they need, build
+            a prototype quickly, and test it on their real tasks before taking
+            it into production.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#work">Explore my work</a>
+            <a class="secondary" href="assets/Fangze-Xu-Resume.pdf" download>Download résumé (PDF)</a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="work"
+        class="work-section work-gallery shell"
+        aria-labelledby="work-title"
+      >
+        <div class="work-index">
+          <div class="work-heading">
+            <h2 id="work-title">Work in motion<span>.</span></h2>
+            <p>Three projects from my work at ZW LLC.</p>
+          </div>
+          <nav class="work-projects" aria-label="Case studies">
+            <a class="agent-case" href="#agent-routing"
+              >AI agents <small>ML studies, research &amp; routing</small></a
+            >
+            <a class="platform-case" href="#full-stack"
+              >Full-stack platform <small>Dataset to prediction</small></a
+            >
+            <a class="gpu-case" href="#gpu-dispatch"
+              >GPU inference <small>Request dispatch</small></a
+            >
+          </nav>
+        </div>
+        <div class="work-cases">
+          <article
+            id="agent-routing"
+            class="work-exhibit agent-case"
+            aria-labelledby="agent-title"
+          >
+            <section class="system-design" aria-label="System design">
+              <header class="work-caption">
+                <p class="design-label">System design</p>
+                <h3 id="agent-title" class="work-title">Research agent for new product development</h3>
+                <p class="work-explanation">
+                  I built Z-Agent to help R&amp;DE teams decide what to investigate
+                  next when developing a new product. It gathers evidence from
+                  research articles, technical reports, and operating manuals.
+                  Using the team’s project data, it runs ML studies and simulations
+                  to compare options within the available experimental budget.
+                </p>
+              </header>
+              <div
+                class="agent-views"
+                role="group"
+                aria-label="Agent architecture"
+                hidden
+              >
+                <button
+                  type="button"
+                  aria-controls="study-view"
+                  aria-pressed="true"
+                >
+                  Overview</button
+                ><button
+                  type="button"
+                  aria-controls="routing-view"
+                  aria-pressed="false"
+                >
+                  Model routing</button
+                ><button
+                  type="button"
+                  aria-controls="research-view"
+                  aria-pressed="false"
+                >
+                  Research &amp; RAG
+                </button>
+              </div>
+              <section
+                id="study-view"
+                class="agent-view"
+                aria-label="Overview"
+              >
+                <div class="study-heading">
+                  <h4 class="case-subtitle">How Z-Agent runs an ML study</h4>
+                  <p class="board-note">
+                    The coordinator turns a research question into a plan using
+                    reusable skills for machine learning, data analysis, and domains
+                    such as glass, optics, and ceramics. In each round, multiple
+                    coding workers test different ideas in parallel, each in its own
+                    sandbox. The coordinator compares their results on the same
+                    validation data. A finding from one worker can improve another
+                    worker’s approach, so the coordinator tests the combination in
+                    the next round.
+                  </p>
+                </div>
+                <figure
+                  class="architecture-board study-system"
+                  aria-label="Z-Agent system design in two illustrated rounds"
+                >
+                  <div class="study-round">
+                    <p>Simulated study · example scores
+                    </p>
+                    <h5 data-round-question>Can one worker’s finding improve another’s model?</h5>
+                  </div>
+                  <div class="work-visual" aria-hidden="true">
+                    <canvas></canvas>
+                    <div class="work-labels"></div>
+                    <div class="work-static">
+                      <p>
+                        The coordinator inspects the data table, looks up document
+                        evidence with RAG and plans trials with the design-ml-study skill.
+                        Each worker runs Python with read-only rows and skill helpers
+                        in its own sandbox. The coordinator compares validation errors
+                        and returns the recommendation with saved predictions.
+                      </p>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <p class="board-note">This view follows two workers from a larger parallel study.</p>
+                    <div class="scene-step">
+                      <div class="scene-step-heading">
+                        <strong data-step-title>Two-round study</strong>
+                        <span data-step-count></span>
+                      </div>
+                      <p data-step-caption>Two workers test ideas. The coordinator compares the evidence and returns a study report.</p>
+                    </div>
+                  </figcaption>
+                </figure>
+                <details class="work-details" hidden>
+                  <summary>Inside the harness</summary>
+                  <dl class="study-contracts">
+                    <div>
+                      <dt>Coordinate</dt>
+                      <dd>
+                        The coordinator uses the target, project schema and
+                        constraints to assign testable ideas. A worker’s
+                        observation can become another worker’s next experiment.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Execute</dt>
+                      <dd>
+                        AgentCore Code Interpreter opens a Python session for
+                        each request that runs code. The diagram shows two
+                        independent requests. Each reuses its own session across
+                        cells, with read-only project tables and reusable ML skills.
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Compare and deliver</dt>
+                      <dd>
+                        Workers compare candidates on a common validation split.
+                        Among candidates that meet the constraints, the system
+                        favors lower error. The platform returns the findings
+                        and links to saved predictions and evaluation files.
+                      </dd>
+                    </div>
+                  </dl>
+                </details>
+              </section>
+              <section
+                id="routing-view"
+                class="agent-view"
+                aria-label="Model routing"
+              >
+                <div class="study-heading">
+                  <h4 class="case-subtitle">How Z-Agent chooses a model</h4>
+                  <p class="board-note">
+                    Z-Agent first checks Redis for an answer it can reuse. On a
+                    cache miss, the Gemma router I fine-tuned selects a Qwen model
+                    based on the task. The 9B model can summarize a single
+                    document, while the 27B model can weigh conflicting sources.
+                  </p>
+                </div>
+                <div
+                  class="work-routing"
+                  role="group"
+                  aria-label="Model routing example"
+                  data-route="small"
+                >
+                  <div class="work-visual route-visual">
+                    <canvas aria-hidden="true"></canvas>
+                    <div class="work-labels route-labels" aria-hidden="true">
+                      <span data-node="request">Request</span>
+                      <span data-node="router">Gemma router</span>
+                      <span data-node="cache">Redis</span>
+                      <span data-node="small">Qwen · 9B</span>
+                      <span data-node="large">Qwen · 27B</span>
+                    </div>
+                    <div class="routing-diagram" aria-hidden="true">
+                      <div class="route-node cache-route">
+                        Similar request → Redis → Saved answer
+                      </div>
+                      <div class="route-node router">Cache miss → Gemma</div>
+                      <div class="route-wires">
+                        <span class="wire-in"></span>
+                        <span class="wire-small"></span>
+                        <span class="wire-large"></span>
+                      </div>
+                      <div class="route-node model-small">Qwen · 9B</div>
+                      <div class="route-node model-large">Qwen · 27B</div>
+                    </div>
+                  </div>
+
+                  <div class="scene-step">
+                    <div class="scene-step-heading">
+                      <strong data-step-title>Model routing</strong>
+                      <span data-step-count></span>
+                    </div>
+                    <p data-step-caption>Look up the request in Redis before choosing a model.</p>
+                  </div>
+                  <div
+                    class="routing-options"
+                    role="group"
+                    aria-label="Example tasks"
+                    hidden
+                  >
+                    <button
+                      type="button"
+                      data-choice="small"
+                      aria-pressed="true"
+                    >
+                      One document
+                    </button>
+                    <button
+                      type="button"
+                      data-choice="large"
+                      aria-pressed="false"
+                    >
+                      Conflicting sources
+                    </button>
+                    <button
+                      type="button"
+                      data-choice="cache"
+                      aria-pressed="false"
+                    >
+                      Repeat question
+                    </button>
+                  </div>
+
+                  <div
+                    class="execution-result"
+                    role="status"
+                    aria-atomic="true"
+                  >
+                    <p class="route-result"><strong>Qwen3.5-9B.</strong> Condense one source at lower inference cost.</p>
+
+                    <ol
+                      class="agent-trace"
+                      aria-label="Example execution trace"
+                    >
+                      <li>Redis miss</li>
+                      <li>Gemma router</li>
+                      <li>Qwen 9B summary</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <details class="work-details" hidden>
+                  <summary>Routing implementation</summary>
+                  <p>
+                    I fine-tuned a 12B Gemma decision model. vLLM Semantic
+                    Router on EKS selects a 9B or 27B Qwen model. Redis serves
+                    accepted semantic-cache matches.
+                  </p>
+                </details>
+              </section>
+              <section
+                id="research-view"
+                class="agent-view"
+                data-stage="tables"
+                aria-label="Research and retrieval"
+              >
+                <figure
+                  class="architecture-board"
+                  aria-label="Research execution paths"
+                >
+                  <div class="study-heading table-example">
+                    <h4 class="case-subtitle">Recovering evidence from tables</h4>
+                    <p class="board-note">Customers flagged unhelpful answers. When I inspected the reranked passages with domain experts, the missing facts pointed back to tables.</p>
+                  </div>
+                  <div class="work-visual" aria-hidden="true">
+                    <canvas></canvas>
+                    <div class="work-labels"></div>
+                    <div class="work-static">
+                      <p>
+                        Text windows can separate a row from its headers. Extracting the whole table keeps the row, columns and units together.
+                      </p>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <p class="evidence-question">Can I fetch a v2 result after 14 days?</p>
+                    <div class="scene-step">
+                      <div class="scene-step-heading">
+                        <strong data-step-title>Table evidence</strong>
+                        <span data-step-count></span>
+                      </div>
+                      <p data-step-caption>Compare the retrieved text window with a whole-table chunk.</p>
+                    </div>
+                    <div
+                      class="routing-options stage-options"
+                      role="group"
+                      aria-label="Research execution paths"
+                      hidden
+                    >
+                      <button
+                        type="button"
+                        aria-pressed="true"
+                        data-stage="tables"
+                      >
+                        Table evidence
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed="false"
+                        data-stage="retrieve"
+                      >
+                        Hybrid search</button
+                      ><button
+                        type="button"
+                        aria-pressed="false"
+                        data-stage="followup"
+                      >
+                        Evidence check
+                      </button>
+                    </div>
+                    <p class="board-note" data-architecture-note role="status">
+                      Both paths use the same metadata filter. Follow what reaches the answer after reranking.
+                    </p>
+                    <section class="table-example chunk-example" aria-labelledby="table-question">
+                      <p class="design-label">Illustrative document · job settings</p>
+                      <h5 id="table-question">What is the timeout for a batch job?</h5>
+                      <div class="chunk-pair">
+                        <section data-chunk="window">
+                          <h6>Overlapping text chunk</h6>
+                          <pre aria-label="Retrieved text fragment">… Batch | 30 | 120 …</pre>
+                          <p>The passage contains both numbers. Which one means timeout?</p>
+                        </section>
+                        <section data-chunk="table">
+                          <h6>Whole-table chunk</h6>
+                          <table aria-label="Retrieved job settings table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Job</th>
+                                <th scope="col">Retry delay (s)</th>
+                                <th scope="col">Timeout (s)</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <th scope="row">Interactive</th>
+                                <td>2</td>
+                                <td>15</td>
+                              </tr>
+                              <tr>
+                                <th scope="row">Batch</th>
+                                <td>30</td>
+                                <td><mark>120</mark></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <p><strong>120 seconds.</strong> The batch row and timeout header identify the value.</p>
+                        </section>
+                      </div>
+                    </section>
+                  </figcaption>
+                </figure>
+                <details class="work-details research-trace" hidden>
+                  <summary>Inspect a sample research trace</summary>
+                  <div class="agent-instrument">
+                    <h4 class="case-subtitle">
+                      Can I fetch a v2 result after 14 days?
+                    </h4>
+                    <p class="lab-intro">
+                      Start with all versions to see how an older policy changes the answer. Select v2 only to match the evidence-check example.
+                    </p>
+                    <div class="research-controls" hidden>
+                      <div
+                        class="routing-options"
+                        role="group"
+                        aria-label="Document version filter"
+                      >
+                        <button
+                          type="button"
+                          data-version="all"
+                          aria-pressed="true"
+                        >
+                          All versions
+                        </button>
+                        <button
+                          type="button"
+                          data-version="v2"
+                          aria-pressed="false"
+                        >
+                          v2 only
+                        </button>
+                      </div>
+                      <button class="lab-action" type="button" data-lookup>
+                        Find next source
+                      </button>
+                    </div>
+                    <div class="evidence-map">
+                      <section
+                        class="evidence-lane"
+                        data-claim="retention"
+                        data-reference="30"
+                      >
+                        <h5>Retention period</h5>
+                        <div class="claim-path">
+                          <details class="source-card">
+                            <summary>v1 guide · §4</summary>
+                            <p>Job results are retained for 7 days.</p>
+                          </details>
+                          <span class="missing-source" hidden
+                            >Source needed</span
+                          >
+                          <span class="evidence-wire" aria-hidden="true"></span>
+                          <div class="finding">
+                            <strong data-retention>7 days</strong
+                            ><small data-retention-check
+                              >Version mismatch</small
+                            >
+                          </div>
+                        </div>
+                      </section>
+                      <section
+                        class="evidence-lane"
+                        data-claim="endpoint"
+                        data-reference="GET /runs/{id}/result"
+                      >
+                        <h5>Result lookup</h5>
+                        <div class="claim-path">
+                          <span class="missing-source">Source needed</span>
+                          <details class="source-card" hidden>
+                            <summary>v2 API · §2</summary>
+                            <p>
+                              Fetch a saved result with
+                              <code>GET /runs/{id}/result</code>.
+                            </p>
+                          </details>
+                          <span class="evidence-wire" aria-hidden="true"></span>
+                          <div class="finding">
+                            <strong data-endpoint>Unknown</strong
+                            ><small data-endpoint-check>Open question</small>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                    <p class="research-query">
+                      Search ·
+                      <code data-search-trace>job results retained days</code>
+                    </p>
+                    <div
+                      class="coverage-readout"
+                      role="status"
+                      aria-atomic="true"
+                    >
+                      <meter
+                        min="0"
+                        max="2"
+                        value="0"
+                        aria-label="Verified claims"
+                      ></meter
+                      ><span data-coverage>0 / 2 claims verified</span>
+                    </div>
+                    <p class="instrument-credit">
+                      Design reference ·
+                      <a href="https://arxiv.org/abs/2611.34852"
+                        >DRBench Pro (2026)</a
+                      >
+                    </p>
+                  </div>
+                </details>
+              </section>
+            </section>
+            <section class="project-impact" aria-label="Impact">
+              <header>
+                <h4>Impact</h4>
+                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+              </header>
+              <dl class="impact-metrics" data-impact-for="study-view">
+                <div>
+                  <dt>Time to identify candidate settings</dt>
+                  <dd>
+                    <strong>Weeks to days</strong>
+                    <span>In one engineering study, the assistant helped the team
+                      identify operating setpoints worth testing.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Manual diagnosis time</dt>
+                  <dd>
+                    <strong>62% less</strong>
+                    <span>I built continuous online and offline agent evaluations
+                      using 100+ engineering cases.</span>
+                  </dd>
+                </div>
+              </dl>
+              <dl class="impact-metrics" data-impact-for="routing-view">
+                <div>
+                  <dt>Cost per successful task</dt>
+                  <dd>
+                    <strong>−22%</strong
+                    ><span>Cascaded routing vs. a single model.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Median response latency</dt>
+                  <dd>
+                    <strong>−89.7%</strong
+                    ><span>Semantic caching at 94.3% cache-hit precision.</span>
+                  </dd>
+                </div>
+              </dl>
+              <section data-impact-for="research-view" aria-label="Retrieval evaluation results">
+                <dl class="impact-metrics">
+                  <div>
+                    <dt>Table-question nDCG@10 gain</dt>
+                    <dd>
+                      <strong>Nearly 50%</strong>
+                      <span>Whole-table chunks with metadata filtering vs. the baseline on an expert-curated, table-focused offline evaluation.</span>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Previous pipeline comparison</dt>
+                    <dd>
+                      <strong>+21%</strong
+                      ><span
+                        >Retrieval nDCG@10 with structure-aware chunks and metadata filters vs. the previous pipeline.</span
+                      >
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Answer accuracy</dt>
+                    <dd>
+                      <strong>+31.1%</strong
+                      ><span
+                        >Agentic RAG vs. single-step RAG on a curated FRAMES
+                        subset.</span
+                      >
+                    </dd>
+                  </div>
+                </dl>
+                <details class="work-details rag-diagnosis">
+                  <summary>How I diagnosed the retrieval gap</summary>
+                  <p>Filtering by device owner, procedure and parameters helped resolve conflicting sources. Together with overlapping chunks, it improved retrieval on our original evaluation. As the corpus grew, more tasks scored below 0.3 for answer helpfulness.</p>
+                  <p>Domain experts showed me the answers in the original tables. I compared those cells with the reranked chunks, then worked with the experts to add table-dependent questions to our offline evaluation. The existing retriever scored lower on both recall and nDCG on those questions.</p>
+                  <p>I changed ingestion to recognize each table’s layout and extract the entire table as one chunk. We then compared it with the baseline on the same table-focused questions.</p>
+                </details>
+              </section>
+            </section>
+          </article>
+
+          <article
+            id="full-stack"
+            class="work-exhibit platform-case"
+            aria-labelledby="platform-title"
+          >
+            <section class="system-design" aria-label="System design">
+              <header class="work-caption">
+                <p class="design-label">System design</p>
+                <h3 id="platform-title" class="work-title">
+                  An end-to-end ML platform
+                </h3>
+                <p class="work-explanation">
+                  I connected a React workspace to Flask APIs, SageMaker
+                  training jobs and preloaded models on EKS.
+                </p>
+              </header>
+              <figure
+                class="architecture-board"
+                aria-label="Platform architecture"
+              >
+                <div class="work-visual" aria-hidden="true">
+                  <canvas></canvas>
+                  <div class="work-labels"></div>
+                  <div class="work-static">
+                    <p>React UI → Flask API → SageMaker or EKS</p>
+                  </div>
+                </div>
+                <figcaption>
+                  <div class="scene-step">
+                    <div class="scene-step-heading">
+                      <strong data-step-title>Training and serving</strong>
+                      <span data-step-count></span>
+                    </div>
+                    <p data-step-caption>The API directs training jobs to SageMaker and prediction requests to EKS.</p>
+                  </div>
+                  <div
+                    class="routing-options stage-options"
+                    role="group"
+                    aria-label="Platform architecture"
+                    hidden
+                  >
+                    <button
+                      type="button"
+                      aria-pressed="true"
+                      data-stage="overview"
+                    >
+                      Overview</button
+                    ><button
+                      type="button"
+                      aria-pressed="false"
+                      data-stage="access"
+                    >
+                      Authorize</button
+                    ><button
+                      type="button"
+                      aria-pressed="false"
+                      data-stage="train"
+                    >
+                      Train</button
+                    ><button
+                      type="button"
+                      aria-pressed="false"
+                      data-stage="serve"
+                    >
+                      Predict
+                    </button>
+                  </div>
+                  <p class="board-note" data-architecture-note role="status">
+                    Training jobs run on SageMaker. Interactive predictions go
+                    to preloaded EKS workers.
+                  </p>
+                </figcaption>
+              </figure>
+              <details class="work-details" hidden>
+                <summary>Try the dataset workflow</summary>
+                <div class="data-workspace" hidden>
+                  <header class="dataset-bar">
+                    <span>Dataset workspace</span><span>Local demo</span>
+                  </header>
+                  <div class="dataset-body">
+                    <section data-step="import" aria-labelledby="import-title">
+                      <h4 id="import-title">Import a dataset</h4>
+                      <p>Start with the sample CSV to check its values.</p>
+                      <div class="sample-file">
+                        <span class="file-type" aria-hidden="true">CSV</span>
+                        <div>
+                          <strong>observations.csv</strong
+                          ><small>4 observations · 2 columns</small>
+                        </div>
+                      </div>
+                      <button class="dataset-action" type="button" data-import>
+                        Import sample CSV
+                      </button>
+                    </section>
+                    <form data-step="review" hidden>
+                      <h4>Review observations.csv</h4>
+                      <table>
+                        <caption class="sr-only">
+                          Sample observations before fitting a line
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Input (x)</th>
+                            <th scope="col">Observed value (y)</th>
+                          </tr>
+                        </thead>
+                        <tbody></tbody>
+                      </table>
+                      <p id="value-hint" class="value-hint">
+                        One value is missing. Try 6 for the third observation,
+                        or enter your own value from 0 to 100.
+                      </p>
+                      <label class="role-select"
+                        >Project role
+                        <select data-access>
+                          <option value="editor">Editor · can train</option>
+                          <option value="viewer">Viewer · read only</option>
+                        </select>
+                      </label>
+                      <p class="permission-note" role="status" hidden></p>
+                      <div class="dataset-actions">
+                        <button type="submit" class="dataset-action">
+                          Train &amp; evaluate
+                        </button>
+                        <button type="button" class="dataset-reset" data-reset>
+                          Start over
+                        </button>
+                      </div>
+                    </form>
+                    <section data-step="trained" hidden>
+                      <h4 tabindex="-1" data-training-title>
+                        Model evaluation
+                      </h4>
+                      <p data-job-summary></p>
+                      <table>
+                        <caption>
+                          Leave-one-out validation · mean absolute error
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Candidate</th>
+                            <th scope="col">Error</th>
+                          </tr>
+                        </thead>
+                        <tbody data-scores></tbody>
+                      </table>
+                      <p data-selection></p>
+                      <div class="dataset-actions">
+                        <button
+                          class="dataset-action"
+                          type="button"
+                          data-predict
+                        >
+                          Serve prediction</button
+                        ><button
+                          type="button"
+                          class="dataset-reset"
+                          data-review
+                        >
+                          Back to data
+                        </button>
+                      </div>
+                    </section>
+                    <section
+                      data-step="result"
+                      aria-labelledby="result-title"
+                      hidden
+                    >
+                      <h4 id="result-title" tabindex="-1">Prediction result</h4>
+                      <div class="prediction-readout">
+                        <div>
+                          <small>Estimated y at x = 5</small
+                          ><strong data-estimate></strong>
+                        </div>
+                        <canvas
+                          width="300"
+                          height="112"
+                          aria-hidden="true"
+                        ></canvas>
+                      </div>
+                      <p data-result-note></p>
+                      <div class="dataset-actions">
+                        <button
+                          class="dataset-action"
+                          type="button"
+                          data-review
+                        >
+                          Back to data
+                        </button>
+                        <button type="button" class="dataset-reset" data-reset>
+                          Start over
+                        </button>
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              </details>
+            </section>
+            <section class="project-impact" aria-label="Impact">
+              <header>
+                <h4>Impact</h4>
+                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+              </header>
+              <dl class="impact-metrics">
+                <div>
+                  <dt>p95 authorization latency</dt>
+                  <dd>
+                    <strong>−40%</strong
+                    ><span
+                      >Shared Flask and AppSync permissions reduced repeated
+                      DynamoDB reads.</span
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt>Waiting time saved</dt>
+                  <dd>
+                    <strong>≈30 s</strong
+                    ><span
+                      >TanStack Query caching across one dataset-to-prediction
+                      workflow.</span
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </article>
+
+          <article
+            id="gpu-dispatch"
+            class="work-exhibit gpu-case"
+            aria-labelledby="gpu-title"
+          >
+            <section class="system-design" aria-label="System design">
+              <header class="work-caption">
+                <p class="design-label">System design</p>
+                <h3 id="gpu-title" class="work-title">GPU inference serving</h3>
+                <p class="work-explanation">
+                  I tuned worker configuration and request routing on
+                  Kubernetes. Follow two requests across GPU replicas.
+                </p>
+              </header>
+              <div class="work-visual" aria-hidden="true">
+                <canvas></canvas>
+                <div class="work-labels"></div>
+                <div class="work-static">
+                  <p>Request A → Router → GPU 0</p>
+                  <p>Request B → Router → GPU 1</p>
+                </div>
+              </div>
+              <div class="scene-step">
+                <div class="scene-step-heading">
+                  <strong data-step-title>GPU request dispatch</strong>
+                  <span data-step-count></span>
+                </div>
+                <p data-step-caption>The router assigns each request to a replica based on the selected workload.</p>
+              </div>
+              <div
+                class="routing-options gpu-options"
+                role="group"
+                aria-label="Simulated workload"
+                hidden
+              >
+                <button
+                  type="button"
+                  data-workload="balanced"
+                  aria-pressed="true"
+                >
+                  Balanced
+                </button>
+                <button
+                  type="button"
+                  data-workload="backlog"
+                  aria-pressed="false"
+                >
+                  GPU 0 backlog
+                </button>
+                <button
+                  type="button"
+                  data-workload="prefix"
+                  aria-pressed="false"
+                >
+                  Warm prefix
+                </button>
+              </div>
+              <div class="dispatch-result" role="status" aria-atomic="true">
+                <p class="trace-heading">Starting queues</p>
+                <p data-queues>GPU 0: 0 pending · GPU 1: 0 pending</p>
+                <p class="trace-heading">Dispatch</p>
+                <strong data-routes>A → GPU 0 · B → GPU 1</strong>
+                <p class="board-note" data-dispatch-note>
+                  The two requests go to separate replicas.
+                </p>
+              </div>
+              <details class="work-details" hidden>
+                <summary>Serving &amp; deployment</summary>
+                <p>
+                  GitHub Actions and Argo CD delivered workloads to Kubernetes.
+                  The serving layer dispatched requests to the running workers.
+                  I compared FP8 and FP16 against task accuracy and tail-latency
+                  targets when choosing configurations.
+                </p>
+                <p>
+                  The warm-prefix scenario illustrates how a router can weigh
+                  cache reuse against queue depth.
+                  <a
+                    href="https://docs.nvidia.com/dynamo/latest/knowledge-base/modular-components/router/routing-concepts"
+                    >NVIDIA Dynamo routing concepts</a
+                  >
+                </p>
+              </details>
+            </section>
+            <section class="project-impact" aria-label="Impact">
+              <header>
+                <h4>Impact</h4>
+                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+              </header>
+              <dl class="impact-metrics">
+                <div>
+                  <dt>SLO-compliant throughput</dt>
+                  <dd>
+                    <strong>+52%</strong
+                    ><span
+                      >After tuning prefill, decode, worker configuration and
+                      routing together.</span
+                    >
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="home-footer shell">
+      <span>Fangze Xu</span>
+      <div>
+        <a href="https://github.com/PowderXu">GitHub</a
+        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn</a
+        ><a href="mailto:fzgundam98@gmail.com">Email</a>
+      </div>
+    </footer>
+  </body>
+</html>
