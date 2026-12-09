@@ -43,7 +43,7 @@
           <p class="byline">Fangze Xu · <time datetime="2026-12-08">December 8, 2026</time></p>
           <h1>Reconstructing an Office in 3D with LiteReality-Agent on Codex <span>— Lessons from Turning Scans into Models</span></h1>
         </header>
-        <p>I used to rotate a room scan and watch a solid surface disappear. The point cloud ended where the camera had missed a patch. LiteReality-Agent caught my attention because it builds editable objects. Its agent reads color and depth images, edits a Blender scene in Python, then renders from the scan camera to check its work. <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
+        <p>My room scans had gaps where the camera missed a surface. Could LiteReality-Agent turn partial views of an office desk into editable 3D models? <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
 
         <h2>One desk, two runs</h2>
         <p>I adapted the workflow to Codex 6.2 on an AWS L40S. I ran the same agent twice from one edited Office scene. The prompt singled out the window desk and left it to the agent to find what needed work. A kept the existing tools. B also got product search, Sunburst for reference images, TRELLIS.2 for meshes, and a skill for choosing when to use them.</p>
