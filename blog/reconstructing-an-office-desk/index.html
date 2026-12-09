@@ -43,7 +43,7 @@
           <p class="byline">Fangze Xu · <time datetime="2026-12-08">December 8, 2026</time></p>
           <h1>Reconstructing an Office in 3D with LiteReality-Agent on Codex <span>— Lessons from Turning Scans into Models</span></h1>
         </header>
-        <p>My room scans often had gaps. What drew me to LiteReality-Agent was its coding agent. Could it compare a render with the scan, spot a mouse that was too round or in the wrong place, and revise the Blender code to fix it? <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
+        <p>In LiteReality-Agent, a coding agent compares a render with photos of the room, edits the Blender code, and renders the scene again. Could that same agent reconstruct the room more accurately if I gave it new tools and skills to guide when and how it uses them? <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
 
         <h2>One desk, two runs</h2>
         <p>I adapted the workflow to Codex 6.2 on an AWS L40S. I ran the same agent twice from one edited Office scene. The prompt singled out the window desk and left it to the agent to find what needed work. A kept the existing tools. B also got product search, Sunburst for reference images, TRELLIS.2 for meshes, and a skill for choosing when to use them.</p>
