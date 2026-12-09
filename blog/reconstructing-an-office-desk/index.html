@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What a desk mouse taught me about 3D room reconstruction — Fangze Xu</title>
+    <title>Reconstructing an Office in 3D with LiteReality-Agent on Codex — Lessons from Turning Scans into Models | Fangze Xu</title>
     <meta name="description" content="I adapted LiteReality-Agent to run with Codex and asked it to take a second look at one desk. The mouse got closer to the scan. The run got more expensive." />
     <link rel="icon" href="../../assets/favicon.svg" />
     <link rel="stylesheet" href="../../home.css" />
     <style>
       .post { max-width: 67ch; margin: 3.5rem auto 5rem; font-size: 1.1rem; line-height: 1.7; }
       .post h1 { margin: .45rem 0 1.7rem; font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.05; }
+      .post h1 span { display: block; margin-top: .65rem; font-size: .55em; line-height: 1.2; letter-spacing: -.015em; }
       .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
       .post p + p { margin-top: .9rem; }
       .byline, figcaption, .cost-note { color: var(--muted); font-size: .92rem; }
@@ -38,7 +39,7 @@
       <article>
         <header>
           <p class="byline">Fangze Xu · <time datetime="2026-12-08">December 8, 2026</time></p>
-          <h1>What a desk mouse taught me about 3D room reconstruction</h1>
+          <h1>Reconstructing an Office in 3D with LiteReality-Agent on Codex <span>— Lessons from Turning Scans into Models</span></h1>
         </header>
         <p>When I used indoor 3D scanning software, a room could look convincing right up until I rotated the view. From an angle I hadn’t captured, I could see straight through a surface that should have been solid. I wanted to be able to walk around the scan without having to remember where I’d stood to take it.</p>
         <p>That’s what drew me to LiteReality-Agent. The authors give a coding agent the color images, depth maps and camera poses from a room scan. The agent can inspect several views, measure things, edit a Blender Python scene and render it from the original camera position to check its work. I liked the idea of being able to select a chair, turn it around and inspect the model the agent had chosen to build. <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
