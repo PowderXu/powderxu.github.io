@@ -13,15 +13,11 @@
       .post h1 span { display: block; margin-top: .65rem; font-size: .55em; line-height: 1.2; letter-spacing: -.015em; }
       .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
       .post p + p { margin-top: .9rem; }
-      .byline, figcaption, .run-note { color: var(--muted); font-size: .92rem; }
+      .byline, figcaption { color: var(--muted); font-size: .92rem; }
       .post a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
       figure { margin: 1.6rem 0; }
       figure img { display: block; width: 100%; height: auto; }
       figcaption { margin-top: .5rem; }
-      .run-note { margin-top: 1rem; }
-      .run-note summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
-      .run-note summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-      .run-note p { margin-top: .5rem; }
       figure a { display: block; }
       figcaption a { display: inline; }
       @media (max-width: 760px) { .post { margin: 2rem auto 3rem; } }
@@ -70,13 +66,9 @@
           </a>
           <figcaption>Both runs took about 50 minutes. Codex accounted for $5.56 of the $5.80 increase. Image editing and search together cost about 22 cents. Figures use standard-rate equivalents and allocated EC2 time for the desk edit.</figcaption>
         </figure>
-        <details class="run-note">
-          <summary>Run and verification notes</summary>
-          <p>A used 14.27M Codex tokens over 106 responses. B used 24.95M over 173, including cached input in both totals. Shared scene preparation and independent evaluation are excluded from the cost figures. A reported two missing intermediate inspection images. Both final GLBs rebuilt byte for byte from their saved sources and rendered at all three evaluation cameras.</p>
-        </details>
 
         <h2>Future work</h2>
-        <p><strong>Give the agent better views of individual objects.</strong> I’d keep this agent architecture and extend its tools and skills. The outlines improved, and the blind appearance score rose from 7.0 to 7.75 out of 10. To test materials and textures directly, I’d give one run a verified product photo that shows the mouse’s rubber grip or the keyboard’s key legends. With the same budget for both runs, I’d compare their renders against a camera view held out of modeling. The accepted mouse in this experiment came from a room photo.</p>
+        <p><strong>Can the agent recover how a hoodie hangs?</strong> A simulated sleeve can land in the right place yet fold too sharply or catch the light like nylon when the real fabric looks matte. I’d give the agent a cloth simulator and a skill for fitting fabric properties from photos. I’d drape one hoodie over a chair three ways, fit its bending stiffness and surface roughness on the first arrangement, then keep those settings fixed. Could the agent reproduce the folds and highlights in photos of the other two arrangements taken from angles it hadn’t seen?</p>
         <p><strong>Find out what makes an edit expensive.</strong> At nearly $19 to refine one desk that was already modeled, I don’t see a viable commercial workflow yet. Writing and revising code is my first place to look. In B, responses tagged as code edits accounted for 49,555 of 93,558 output tokens (53%). Another 105 of 173 responses had no clear activity label, so I can’t yet price the coding step on its own. I’d measure the cost of each edit and its follow-up checks, then try moving repeated fitting work into a reusable tool and check whether it preserves the same detail at a lower cost.</p>
       </article>
     </main>
