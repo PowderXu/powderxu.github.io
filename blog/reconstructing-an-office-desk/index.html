@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What a desk mouse taught me about 3D room reconstruction — Fangze Xu</title>
+    <meta name="description" content="I adapted LiteReality-Agent to run with Codex and asked it to take a second look at one desk. The mouse got closer to the scan. The run got more expensive." />
+    <link rel="icon" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../home.css" />
+    <style>
+      .post { max-width: 67ch; margin: 3.5rem auto 5rem; font-size: 1.1rem; line-height: 1.7; }
+      .post h1 { margin: .45rem 0 1.7rem; font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.05; }
+      .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
+      .post p + p { margin-top: .9rem; }
+      .byline, figcaption, .cost-note { color: var(--muted); font-size: .92rem; }
+      .post a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+      figure { margin: 1.6rem 0; }
+      figure img { display: block; width: 100%; height: auto; }
+      figcaption { margin-top: .5rem; }
+      table { width: 100%; margin: 1.2rem 0 .45rem; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .96rem; }
+      th, td { border-bottom: 1px solid var(--line); padding: .45rem .35rem; text-align: right; }
+      th:first-child { text-align: left; }
+      th[scope="row"] { font-weight: 450; }
+      @media (max-width: 760px) { .post { margin: 2rem auto 3rem; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="home-header shell">
+      <a class="site-name" href="../../">Fangze Xu</a>
+      <nav aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="./" aria-current="page">Blog</a>
+        <a href="../../assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+      </nav>
+    </header>
+    <main id="main" class="post shell">
+      <article>
+        <header>
+          <p class="byline">Fangze Xu · <time datetime="2026-12-08">December 8, 2026</time></p>
+          <h1>What a desk mouse taught me about 3D room reconstruction</h1>
+        </header>
+        <p>When I used indoor 3D scanning software, a room could look convincing right up until I rotated the view. From an angle I hadn’t captured, I could see straight through a surface that should have been solid. I wanted to be able to walk around the scan without having to remember where I’d stood to take it.</p>
+        <p>That’s what drew me to LiteReality-Agent. The authors give a coding agent the color images, depth maps and camera poses from a room scan. The agent can inspect several views, measure things, edit a Blender Python scene and render it from the original camera position to check its work. I liked the idea of being able to select a chair, turn it around and inspect the model the agent had chosen to build. <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
+
+        <h2>Giving the agent one desk</h2>
+        <p>I reproduced the editing workflow on an AWS L40S, using Codex 6.2 for the agent roles in my adaptation. The setup differs from the authors’ configuration. Once I had an editable office, I narrowed the prompt to the workstation by the window. I asked the agent to inspect every visible item, fix anything the scan supported and check its edits from another angle. I didn’t mention the mouse or tell it what to search for.</p>
+        <p>I ran that task twice from independent copies of the same edited room. Run A had the existing editing tools. Run B also had product search, Sunburst for preparing reference images, TRELLIS.2 for generating candidate meshes, and instructions on how to choose among them. Both runs could still write geometry directly. Each spent about 50 minutes on the desk.</p>
+        <figure>
+          <a href="office-desk.jpg" aria-label="Open the full-resolution workstation comparison">
+            <img src="office-desk.jpg" width="1680" height="654" alt="The same desk from one camera. In the scan the gray mouse sits on bare wood in front of a black pad, with a white cable on the pad. The published model places the mouse on the pad. Both edited models put it in front." />
+          </a>
+          <figcaption>The four panels show the LiteReality Office scan, the authors’ published model, my run A and my run B, from left to right. All four panels use the same camera view. The published model is shown for context. Both runs started from my earlier checkpoint. <a href="https://litereality.github.io/agent/">Scan and published scene by LiteReality-Agent</a>.</figcaption>
+        </figure>
+        <p>The plain editing run put the mouse on the bare desk and traced the cable onto the black pad. The other run went further. It looked up a possible Logitech mouse family, prepared references from the scan and generated two candidate meshes. It discarded one with an oversized scroll wheel and fitted the other, based on frame 19, back into the room. Run A reported two missing intermediate inspection images. I rebuilt both final models from their saved sources and verified that the exports matched the submitted files byte for byte.</p>
+
+        <h2>The outline improved. What about the surface?</h2>
+        <p>I measured silhouette IoU, the area where a rendered outline and a traced photo outline overlap divided by the area covered by either. Across eight objects in three evaluation views, the average rose from 0.370 in the starting scene to 0.414 in A and 0.730 in B. The mouse went from 0.333 in A to 0.815 in B. The keyboard went from 0.520 to 0.826.</p>
+        <p>Look at the wood under the mouse. It’s pale and brightly lit in the scan and darker in both renders. The mouse could cover exactly the right pixels and that difference would still be there. The same goes for the sheen of its shell, the finish of the thumb grip, or the legends on the keycaps. A silhouette score is useful for catching a misplaced mouse. For materials and texture, I also want to see the render beside the photo, at the same angle and close enough to inspect the surface.</p>
+
+        <h2>The cost of a second look</h2>
+        <table>
+          <caption class="byline">One workstation, two application runs</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Run A</th><th scope="col">Run B</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Codex responses</th><td>106</td><td>173</td></tr>
+            <tr><th scope="row">Codex tokens, including cached input</th><td>14.27M</td><td>24.95M</td></tr>
+            <tr><th scope="row">Estimated application cost</th><td>$13.17</td><td>$18.97</td></tr>
+          </tbody>
+        </table>
+        <p class="cost-note">Standard-rate equivalents from recorded usage, including allocated EC2 time. Shared scene preparation and independent evaluation are outside these figures.</p>
+        <p>I expected mesh generation to save some of the back-and-forth involved in writing Blender code. On this desk, the tool-enabled run cost $5.80 more. About $5.56 of that increase came from Codex. Image editing and search together accounted for about 22 cents. I still don’t have a good answer for how to keep the improvement and make the workflow cheap enough to use routinely.</p>
+
+        <h2>The product photo I’d try next</h2>
+        <p>A mouse and a keyboard often come with exactly the views my room scan is missing. A side photo of the right mouse might reveal the slope behind the wheel and the shape of the thumb rest. A clear keyboard photo might show the key profile, spacing and legends. I’d like the agent to find a plausible product, check identifying details against the scan, then feed a matching product photo into reconstruction alongside the room photos. I’d still take scale, placement and the object’s appearance in the room from the scan.</p>
+        <p>This run gives me a reason to try that experiment. The accepted mouse mesh used a photo from the room, and the keyboard was fitted to the capture. I haven’t yet isolated what an actual product image buys me. My next comparison would keep the crop, camera views and budget fixed, add the verified product view to one run, and compare the wheel, thumb grip and keycaps in a camera view neither run had seen.</p>
+      </article>
+    </main>
+    <footer class="home-footer shell">
+      <a href="../../">Fangze Xu</a>
+      <a href="https://github.com/PowderXu">GitHub</a>
+    </footer>
+  </body>
+</html>
