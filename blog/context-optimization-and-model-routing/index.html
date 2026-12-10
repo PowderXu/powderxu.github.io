@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Reconstructing an Office in 3D with LiteReality-Agent on Codex (Part 2) | Fangze Xu</title>
-    <meta name="description" content="One Office scan, two Codex agents, and a comparison of model routing, context, cost, and the desk each agent managed to build." />
+    <meta name="description" content="How much of the same office desk could two reconstruction agents build under a $28 budget limit?" />
     <link rel="icon" href="../../assets/favicon.svg" />
     <link rel="stylesheet" href="../../home.css" />
     <style>
@@ -42,35 +42,23 @@
           <p class="byline">Fangze Xu · <time datetime="2026-12-09">December 9, 2026</time></p>
           <h1>Reconstructing an Office in 3D with LiteReality-Agent on Codex (Part 2)</h1>
         </header>
-        <p>In one photo of my test office, the monitor has gone dark. One reconstruction misses the monitor entirely. The other gets its bezel, webcam and stand into place, then puts a bright landscape on the screen. The second agent used 2.83 times as many Codex tokens and cost about fifty cents less. Looking at that screen helped me make sense of the bill.</p>
+        <p>In <a href="../reconstructing-an-office-desk/">Part 1</a>, I asked two agents to improve an existing desk model. This time, both started from the same Office scan and coarse room layout. How much of the window desk could each reconstruct before reaching the same $28 budget limit?</p>
+        <p>A used Astra throughout. B kept Astra as editor and used the cheaper Sol model for individual objects. Each worker received just the evidence for its object, a script waited for renders, and B had extra reconstruction tools.</p>
         <figure>
           <a href="desk-comparison.jpg" aria-label="Enlarge the scan and both desk previews"><img src="desk-comparison.jpg" width="1902" height="762" alt="The scan shows a dark monitor, keyboard and mouse. A shows a bare desktop. B reproduces the monitor and stand but shows the wrong screen image." /></a>
-          <figcaption>The same held-out camera in all three panels. A was replayed from its frozen scene code. B saved this intermediate desk during its run.</figcaption>
+          <figcaption>Same held-out view. A’s preview was rendered from its frozen code after the run. B saved its preview during the run.</figcaption>
         </figure>
-        <h2>Why was a language model waiting for Blender?</h2>
-        <p>In <a href="../reconstructing-an-office-desk/">my previous experiment</a>, the agent started from an existing room and improved an office desk. In the upgraded run, 31 model responses went toward waiting for tools or collecting results. Those turns accounted for 4.57 million cached input tokens. A render advancing by another frame gave the agent nothing to decide.</p>
-        <p>This time I gave the scheduler that job. A render or mesh check gets a job ID. The program waits and returns the result or the error. I also changed what travels between agents. A worker modeling the monitor gets its reference views, camera calibration, placement constraints and open questions. Full-resolution photos and logs stay available on demand. When the desk is ready for review, the editor gets the current scene and a photo beside its render.</p>
-        <h2>One scan, two model budgets</h2>
-        <p>Both agents started with the original Office scan and its coarse RoomPlan layout on separate AWS L40S instances. Neither saw a previous model or a list of desk objects. I reserved three camera views for evaluation. A ran my Codex adaptation of LiteReality-Agent with Astra in every language-model role. B used Astra as the lead editor and Sol for individual objects, with the context changes above. B also had extra reconstruction tools and instructions. Both runs had the same budget limit.</p>
+        <p>A’s preview showed a bare desktop. B added the monitor, webcam and stand, but its screen showed the wrong image and the keyboard and mouse were missing. Neither run delivered a verified final 3D model before the budget ran out.</p>
         <table>
-          <thead><tr><th scope="col">Per run</th><th scope="col">A · Astra</th><th scope="col">B · Astra + Sol</th></tr></thead>
+          <thead><tr><th scope="col">At the budget limit</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Codex responses</th><td>373</td><td>938</td></tr>
+            <tr><th scope="row">Preview completeness, blind score out of 10</th><td>1</td><td>5</td></tr>
             <tr><th scope="row">Codex tokens</th><td>31.05M</td><td>88.03M</td></tr>
-            <tr><th scope="row">Cached input, included above</th><td>30.17M</td><td>85.53M</td></tr>
-            <tr><th scope="row">Codex at API rates</th><td>$23.62</td><td>$23.10</td></tr>
-            <tr><th scope="row">Including image and search calls</th><td>$23.95</td><td>$23.45</td></tr>
-            <tr><th scope="row">Elapsed time</th><td>39m 18s</td><td>45m 36s</td></tr>
-            <tr><th scope="row">Mean preview score, out of 10</th><td>1.88</td><td>6.00</td></tr>
+            <tr><th scope="row">Application cost</th><td>$23.95</td><td>$23.45</td></tr>
           </tbody>
         </table>
-        <p class="byline">Costs include interruptions and retries. I used recorded tokens at the API-equivalent rates for each model, plus metered image and search usage. Account-specific Codex credit debits were unavailable. EC2, local development and independent evaluation are excluded.</p>
-        <h2>Where the extra tokens went</h2>
-        <p>Of the roughly 57 million additional tokens in B, 55.35 million were cached input. Sol handled 822 of B’s 938 responses. In this run’s accounting, its uncached input, cached input and output each cost a quarter of the corresponding Astra rate. Repricing B’s exact token counts entirely at Astra rates gives <strong>$66.10</strong> for Codex. Its observed mix came to <strong>$23.10</strong>. The all-Astra agent we actually ran cost <strong>$23.62</strong> for Codex because it took a much shorter path.</p>
-        <p>The desk shows what B did with that room in the budget. Its editor finished 12 Blender jobs and two disk-reopen checks. Four Blender jobs failed. It made one search request and produced no TRELLIS candidate during editing. In the comparison above, B recovers the monitor but still leaves out the keyboard and mouse where they appear in the scan.</p>
-        <h2>What I would measure next</h2>
-        <p>Both agents hit the budget limit before delivering a verified final GLB. The blind scores describe previews: the evaluator saw the three reserved views twice, with A and B in swapped order. B produced a more recognizable intermediate desk for almost the same money, and took about six minutes longer to get there.</p>
-        <p>I still don’t know how much the context changes saved on their own. Model routing, tool access and handoffs changed together, and B had an extra restart after a metering timeout. Next time I would keep the model assignments and tools fixed and switch only the context policy. I’d count how often waiting wakes the model, how often a worker has to fetch evidence again, and how much we spend before the first desk passes verification. That last number is the one I’d want before pricing a reconstruction service.</p>
+        <p>B built more of the desk for roughly the same application cost. Of its 57 million extra tokens, 55 million were cached inputs. This comparison measures the combined effect of model choice, context and tools.</p>
+        <p class="byline">The $28 stop rule included GPU time and a reserve for external calls. Application cost uses API-equivalent Codex rates plus metered image and search fees, excluding the GPU.</p>
       </article>
     </main>
     <footer class="home-footer shell">
