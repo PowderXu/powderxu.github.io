@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What 57 Million Extra Tokens Bought on One Office Desk | Fangze Xu</title>
+    <meta name="description" content="One Office scan, two Codex agents, and a comparison of model routing, context, cost, and the desk each agent managed to build." />
+    <link rel="icon" href="../../assets/favicon.svg" />
+    <link rel="stylesheet" href="../../home.css" />
+    <style>
+      .post { max-width: 67ch; margin: 3.5rem auto 5rem; font-size: 1.1rem; line-height: 1.7; }
+      .post h1 { margin: .45rem 0 1.7rem; font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.05; }
+      .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
+      .post p + p { margin-top: .9rem; }
+      .byline, figcaption { color: var(--muted); font-size: .92rem; }
+      .post a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
+      figure { margin: 1.6rem 0; }
+      figure img { display: block; width: 100%; height: auto; }
+      figcaption { margin-top: .5rem; }
+      figure a { display: block; }
+      figcaption a { display: inline; }
+      @media (max-width: 760px) { .post { margin: 2rem auto 3rem; } }
+
+      .post table { width:100%; border-collapse:collapse; font-size:.94em; font-variant-numeric:tabular-nums; }
+      .post th, .post td { border-bottom:1px solid #b9b9b9; padding:.45em .25em; text-align:right; }
+      .post th:first-child { text-align:left; }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="home-header shell">
+      <a class="site-name" href="../../">Fangze Xu</a>
+      <nav aria-label="Main navigation">
+        <a href="../../#work">Work</a>
+        <a href="../">Blog</a>
+        <a href="../../assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+      </nav>
+    </header>
+    <main id="main" class="post shell">
+      <article>
+        <header>
+          <p class="byline">Fangze Xu · <time datetime="2026-12-09">December 9, 2026</time></p>
+          <h1>What 57 Million Extra Tokens Bought on One Office Desk</h1>
+        </header>
+        <p>In one photo of my test office, the monitor has gone dark. One reconstruction misses the monitor entirely. The other gets its bezel, webcam and stand into place, then puts a bright landscape on the screen. The second agent used 2.83 times as many Codex tokens and cost about fifty cents less. Looking at that screen helped me make sense of the bill.</p>
+        <figure>
+          <a href="desk-comparison.jpg" aria-label="Enlarge the scan and both desk previews"><img src="desk-comparison.jpg" width="1902" height="762" alt="The scan shows a dark monitor, keyboard and mouse. A shows a bare desktop. B reproduces the monitor and stand but shows the wrong screen image." /></a>
+          <figcaption>The same held-out camera in all three panels. A was replayed from its frozen scene code. B saved this intermediate desk during its run.</figcaption>
+        </figure>
+        <h2>Why was a language model waiting for Blender?</h2>
+        <p>In <a href="../reconstructing-an-office-desk/">my previous experiment</a>, the agent started from an existing room and improved an office desk. In the upgraded run, 31 model responses went toward waiting for tools or collecting results. Those turns accounted for 4.57 million cached input tokens. A render advancing by another frame gave the agent nothing to decide.</p>
+        <p>This time I gave the scheduler that job. A render or mesh check gets a job ID. The program waits and returns the result or the error. I also changed what travels between agents. A worker modeling the monitor gets its reference views, camera calibration, placement constraints and open questions. Full-resolution photos and logs stay available on demand. When the desk is ready for review, the editor gets the current scene and a photo beside its render.</p>
+        <h2>One scan, two model budgets</h2>
+        <p>Both agents started with the original Office scan and its coarse RoomPlan layout on separate AWS L40S instances. Neither saw a previous model or a list of desk objects. I reserved three camera views for evaluation. A ran my Codex adaptation of LiteReality-Agent with Astra in every language-model role. B used Astra as the lead editor and Sol for individual objects, with the context changes above. B also had extra reconstruction tools and instructions. Both runs had the same budget limit.</p>
+        <table>
+          <thead><tr><th scope="col">Per run</th><th scope="col">A · Astra</th><th scope="col">B · Astra + Sol</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Codex responses</th><td>373</td><td>938</td></tr>
+            <tr><th scope="row">Codex tokens</th><td>31.05M</td><td>88.03M</td></tr>
+            <tr><th scope="row">Cached input, included above</th><td>30.17M</td><td>85.53M</td></tr>
+            <tr><th scope="row">Codex at API rates</th><td>$23.62</td><td>$23.10</td></tr>
+            <tr><th scope="row">Including image and search calls</th><td>$23.95</td><td>$23.45</td></tr>
+            <tr><th scope="row">Elapsed time</th><td>39m 18s</td><td>45m 36s</td></tr>
+            <tr><th scope="row">Mean preview score, out of 10</th><td>1.88</td><td>6.00</td></tr>
+          </tbody>
+        </table>
+        <p class="byline">Costs include interruptions and retries. I used recorded tokens at the API-equivalent rates for each model, plus metered image and search usage. Account-specific Codex credit debits were unavailable. EC2, local development and independent evaluation are excluded.</p>
+        <h2>Where the extra tokens went</h2>
+        <p>Of the roughly 57 million additional tokens in B, 55.35 million were cached input. Sol handled 822 of B’s 938 responses. In this run’s accounting, its uncached input, cached input and output each cost a quarter of the corresponding Astra rate. Repricing B’s exact token counts entirely at Astra rates gives <strong>$66.10</strong> for Codex. Its observed mix came to <strong>$23.10</strong>. The all-Astra agent we actually ran cost <strong>$23.62</strong> for Codex because it took a much shorter path.</p>
+        <p>The desk shows what B did with that room in the budget. Its editor finished 12 Blender jobs and two disk-reopen checks. Four Blender jobs failed. It made one search request and produced no TRELLIS candidate during editing. In the comparison above, B recovers the monitor but still leaves out the keyboard and mouse where they appear in the scan.</p>
+        <h2>What I would measure next</h2>
+        <p>Both agents hit the budget limit before delivering a verified final GLB. The blind scores describe previews: the evaluator saw the three reserved views twice, with A and B in swapped order. B produced a more recognizable intermediate desk for almost the same money, and took about six minutes longer to get there.</p>
+        <p>I still don’t know how much the context changes saved on their own. Model routing, tool access and handoffs changed together, and B had an extra restart after a metering timeout. Next time I would keep the model assignments and tools fixed and switch only the context policy. I’d count how often waiting wakes the model, how often a worker has to fetch evidence again, and how much we spend before the first desk passes verification. That last number is the one I’d want before pricing a reconstruction service.</p>
+      </article>
+    </main>
+    <footer class="home-footer shell">
+      <a href="../../">Fangze Xu</a>
+      <a href="https://github.com/PowderXu">GitHub</a>
+    </footer>
+  </body>
+</html>
