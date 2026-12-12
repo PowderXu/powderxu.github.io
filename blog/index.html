@@ -7,45 +7,52 @@
     <meta name="description" content="Field notes from building and testing 3D reconstruction agents." />
     <link rel="icon" href="../assets/favicon.svg" />
     <link rel="stylesheet" href="../home.css" />
-    <style>
-      .post { max-width: 67ch; margin: 3.5rem auto 5rem; font-size: 1.1rem; line-height: 1.7; }
-      .post h1 { margin: .45rem 0 1.7rem; font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.05; }
-      .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
-      .post p + p { margin-top: .9rem; }
-      .byline, figcaption { color: var(--muted); font-size: .92rem; }
-      .post a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
-      figure { margin: 1.6rem 0; }
-      figure img { display: block; width: 100%; height: auto; }
-      figcaption { margin-top: .5rem; }
-      figure a { display: block; }
-      figcaption a { display: inline; }
-      @media (max-width: 760px) { .post { margin: 2rem auto 3rem; } }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="home-header shell">
-      <a class="site-name" href="../">Fangze Xu</a>
+      <a href="../" class="site-name">Fangze Xu</a>
       <nav aria-label="Main navigation">
         <a href="../#work">Work</a>
         <a href="./" aria-current="page">Blog</a>
-        <a href="../assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+        <a href="../assets/Fangze-Xu-Resume.pdf" download>Résumé</a>
       </nav>
+      <a class="header-contact" href="mailto:fzgundam98@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
     </header>
-    <main id="main" class="post shell">
-      <article>
-        <h1>Blog</h1>
-        <section><p class="byline"><time datetime="2026-12-09">December 9, 2026</time></p>
-          <h2><a href="context-optimization-and-model-routing/">Reconstructing an Office in 3D with LiteReality-Agent on Codex (Part 2)</a></h2>
-          <p>How much of the same desk could two agents reconstruct under a $28 budget limit?</p></section>
-        <section><p class="byline"><time datetime="2026-12-08">December 8, 2026</time></p>
-          <h2><a href="reconstructing-an-office-desk/">Reconstructing an Office in 3D with LiteReality-Agent on Codex</a></h2>
-          <p>Two reconstructions of the same desk show what extra tools bought in detail and what they cost.</p></section>
-      </article>
+    <main id="main" class="blog-index shell">
+      <h1>Writing &amp; experiments<span>.</span></h1>
+        <div class="post-list">
+          <a class="post-preview" href="context-optimization-and-model-routing/">
+            <div class="post-art comparison">
+              <img loading="lazy" src="context-optimization-and-model-routing/desk-comparison.jpg" alt="Reconstruction of a monitor on the office desk" />
+            </div>
+            <div>
+              <p class="byline"><time datetime="2026-12-09">Dec 9, 2026</time> · Part 2</p>
+              <h2>What 57 Million Extra Tokens Bought on One Office Desk</h2>
+              <p>Two agents, the same scan, and a $28 budget. What changed when I split the work across models?</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="post-preview" href="reconstructing-an-office-desk/">
+            <div class="post-art details">
+              <img loading="lazy" src="reconstructing-an-office-desk/object-details.jpg" alt="Detail of a computer mouse reconstructed from photos" />
+            </div>
+            <div>
+              <p class="byline"><time datetime="2026-12-08">Dec 8, 2026</time> · Part 1</p>
+              <h2>Reconstructing an Office in 3D with AI Agents</h2>
+              <p>I gave a coding agent new tools and measured how closely eight objects matched their photos.</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
     </main>
     <footer class="home-footer shell">
       <a href="../">Fangze Xu</a>
-      <a href="https://github.com/PowderXu">GitHub</a>
+      <div>
+        <a href="https://github.com/PowderXu">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn ↗</a
+        ><a href="mailto:fzgundam98@gmail.com">Email ↗</a>
+      </div>
     </footer>
   </body>
 </html>

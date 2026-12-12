@@ -3,15 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#10130f" />
+    <meta name="theme-color" content="#0c100f" />
     <meta
       name="description"
       content="Fangze Xu is a founding software engineer at ZW LLC building AI agents, retrieval systems, and inference infrastructure."
     />
     <link rel="icon" href="assets/favicon.svg" />
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="home.css" />
     <link rel="stylesheet" href="work.css" />
     <script type="module" src="work.js"></script>
+    <script type="module" src="hero-scene.js"></script>
     <title>Fangze Xu — Founding Software Engineer at ZW LLC</title>
   </head>
   <body>
@@ -21,56 +23,77 @@
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="blog/">Blog</a>
-        <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+        <a href="assets/Fangze-Xu-Resume.pdf" download>Résumé</a>
       </nav>
-      <a class="header-contact" href="mailto:fzgundam98@gmail.com"
-        >Get in touch</a
-      >
+      <a class="header-contact" href="mailto:fzgundam98@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="role">
-            <span aria-hidden="true"></span> Founding Software Engineer at ZW LLC
-          </p>
+          <p class="role">Founding Software Engineer at ZW LLC</p>
           <h1 id="hero-title">AI systems<br />in production<span>.</span></h1>
-        </div>
-        <div class="hero-details">
           <p class="hero-summary">
-            I’m Fangze Xu. I have 3+ years of startup experience building AI
-            agents, full-stack ML platforms, and LLM inference systems on AWS.
-            I work directly with customers to understand what they need, build
-            a prototype quickly, and test it on their real tasks before taking
-            it into production.
+            I’m Fangze Xu. I’ve spent 3+ years building AI agents, full‑stack ML
+            platforms, and LLM inference systems on AWS. I work with customers
+            to prototype ideas, test them on real tasks, and ship what works.
           </p>
           <div class="hero-actions">
-            <a class="primary" href="#work">Explore my work</a>
-            <a class="secondary" href="assets/Fangze-Xu-Resume.pdf" download>Download résumé (PDF)</a>
+            <a class="primary" href="#work">Explore my work
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+            </a>
+            <a class="secondary" href="assets/Fangze-Xu-Resume.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+              Résumé <small>PDF</small>
+            </a>
           </div>
         </div>
+
+        <figure class="hero-system" aria-label="How Z-Agent coordinates an ML study">
+          <div class="hero-map">
+            <canvas aria-hidden="true"></canvas>
+            <a href="#study-view" class="coordinator-label">Z-Agent <small>Coordinator</small></a>
+            <span data-decision aria-hidden="true"></span>
+            <a href="#full-stack" data-node="platform">Data platform</a>
+            <a href="#research-view" data-node="research">Research &amp; RAG</a>
+            <a href="#study-view" data-node="workers">ML workers</a>
+            <a href="#routing-view" data-node="routing">Model routing</a>
+          </div>
+          <figcaption>
+            <div class="hero-transfer">
+              <strong data-route>How Z-Agent runs an ML study</strong>
+              <span data-progress></span>
+            </div>
+            <p data-operation>Z-Agent looks up evidence, routes model calls, and compares parallel trials before reporting back to the data platform.</p>
+          </figcaption>
+        </figure>
       </section>
 
-      <section
-        id="work"
-        class="work-section work-gallery shell"
-        aria-labelledby="work-title"
-      >
-        <div class="work-index">
-          <div class="work-heading">
-            <h2 id="work-title">Work in motion<span>.</span></h2>
-            <p>Three projects from my work at ZW LLC.</p>
-          </div>
+      <section class="highlights shell" aria-label="Selected outcomes">
+        <a href="#study-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5"/><path d="M9.5 1.5h5M18 6.5l2-2M12 8v5l3 1.5"/></svg>
+          <strong>Weeks <span>→</span> Days</strong>
+          <span>To identify settings to test in one study</span>
+        </a>
+        <a href="#routing-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3.5"/><path d="M4 6v12c0 4.7 16 4.7 16 0V6M4 12c0 4.7 16 4.7 16 0"/></svg>
+          <strong>−22%</strong>
+          <span>Cost per successful task vs. one model</span>
+        </a>
+        <a href="#gpu-dispatch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3ZM12 14l4-5M5 11l1.4.5M8 6.8l.8 1.3M12 5v1.5M18 12l1.4-.5"/><circle cx="12" cy="14" r="1"/></svg>
+          <strong>+52%</strong>
+          <span>GPU throughput within latency targets</span>
+        </a>
+      </section>
+
+      <section class="work-section work-gallery shell" aria-labelledby="work-title">
+        <div class="work-index" id="work">
+          <h2 id="work-title">Selected work<span>.</span></h2>
           <nav class="work-projects" aria-label="Case studies">
-            <a class="agent-case" href="#agent-routing"
-              >AI agents <small>ML studies, research &amp; routing</small></a
-            >
-            <a class="platform-case" href="#full-stack"
-              >Full-stack platform <small>Dataset to prediction</small></a
-            >
-            <a class="gpu-case" href="#gpu-dispatch"
-              >GPU inference <small>Request dispatch</small></a
-            >
+            <a class="agent-case" href="#agent-routing">AI agents</a>
+            <a class="platform-case" href="#full-stack">Full-stack platform</a>
+            <a class="gpu-case" href="#gpu-dispatch">GPU inference</a>
           </nav>
         </div>
         <div class="work-cases">
@@ -79,18 +102,17 @@
             class="work-exhibit agent-case"
             aria-labelledby="agent-title"
           >
+            <header class="work-caption">
+              <p class="design-label">01 / System design</p>
+              <h3 id="agent-title" class="work-title">Z-Agent</h3>
+              <p class="work-explanation">
+                I built a research agent to help R&amp;DE teams decide what to try next in
+                product development. Z-Agent retrieves evidence from articles, reports,
+                and manuals, then runs ML studies and simulations on the team’s data
+                within a trial budget.
+              </p>
+            </header>
             <section class="system-design" aria-label="System design">
-              <header class="work-caption">
-                <p class="design-label">System design</p>
-                <h3 id="agent-title" class="work-title">Research agent for new product development</h3>
-                <p class="work-explanation">
-                  I built Z-Agent to help R&amp;DE teams decide what to investigate
-                  next when developing a new product. It gathers evidence from
-                  research articles, technical reports, and operating manuals.
-                  Using the team’s project data, it runs ML studies and simulations
-                  to compare options within the available experimental budget.
-                </p>
-              </header>
               <div
                 class="agent-views"
                 role="group"
@@ -125,14 +147,9 @@
                 <div class="study-heading">
                   <h4 class="case-subtitle">How Z-Agent runs an ML study</h4>
                   <p class="board-note">
-                    The coordinator turns a research question into a plan using
-                    reusable skills for machine learning, data analysis, and domains
-                    such as glass, optics, and ceramics. In each round, multiple
-                    coding workers test different ideas in parallel, each in its own
-                    sandbox. The coordinator compares their results on the same
-                    validation data. A finding from one worker can improve another
-                    worker’s approach, so the coordinator tests the combination in
-                    the next round.
+                    The coordinator plans trials using ML, data analysis, and domain skills.
+                    Workers run code in parallel Python sandboxes and compare results
+                    on the same validation data.
                   </p>
                 </div>
                 <figure
@@ -140,8 +157,7 @@
                   aria-label="Z-Agent system design in two illustrated rounds"
                 >
                   <div class="study-round">
-                    <p>Simulated study · example scores
-                    </p>
+                    <p>Simulated study · Two workers shown</p>
                     <h5 data-round-question>Can one worker’s finding improve another’s model?</h5>
                   </div>
                   <div class="work-visual" aria-hidden="true">
@@ -158,7 +174,6 @@
                     </div>
                   </div>
                   <figcaption>
-                    <p class="board-note">This view follows two workers from a larger parallel study.</p>
                     <div class="scene-step">
                       <div class="scene-step-heading">
                         <strong data-step-title>Two-round study</strong>
@@ -518,7 +533,6 @@
             <section class="project-impact" aria-label="Impact">
               <header>
                 <h4>Impact</h4>
-                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
               </header>
               <dl class="impact-metrics" data-impact-for="study-view">
                 <div>
@@ -598,17 +612,19 @@
             class="work-exhibit platform-case"
             aria-labelledby="platform-title"
           >
+            <header class="work-caption">
+              <p class="design-label">02 / System design</p>
+              <h3 id="platform-title" class="work-title">
+                Full-stack ML platform
+              </h3>
+              <p class="work-explanation">
+                I built a React workspace where teams prepare datasets, train
+                models, and make predictions. Flask and AppSync share access
+                rules backed by DynamoDB. SageMaker runs training jobs and EKS
+                keeps models ready for interactive predictions.
+              </p>
+            </header>
             <section class="system-design" aria-label="System design">
-              <header class="work-caption">
-                <p class="design-label">System design</p>
-                <h3 id="platform-title" class="work-title">
-                  An end-to-end ML platform
-                </h3>
-                <p class="work-explanation">
-                  I connected a React workspace to Flask APIs, SageMaker
-                  training jobs and preloaded models on EKS.
-                </p>
-              </header>
               <figure
                 class="architecture-board"
                 aria-label="Platform architecture"
@@ -794,7 +810,6 @@
             <section class="project-impact" aria-label="Impact">
               <header>
                 <h4>Impact</h4>
-                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
               </header>
               <dl class="impact-metrics">
                 <div>
@@ -826,15 +841,16 @@
             class="work-exhibit gpu-case"
             aria-labelledby="gpu-title"
           >
+            <header class="work-caption">
+              <p class="design-label">03 / System design</p>
+              <h3 id="gpu-title" class="work-title">GPU request dispatch</h3>
+              <p class="work-explanation">
+                I tuned prefill, decode, and request routing on Kubernetes.
+                Follow two requests as the router weighs queue depth and
+                cached prefixes across GPU replicas.
+              </p>
+            </header>
             <section class="system-design" aria-label="System design">
-              <header class="work-caption">
-                <p class="design-label">System design</p>
-                <h3 id="gpu-title" class="work-title">GPU inference serving</h3>
-                <p class="work-explanation">
-                  I tuned worker configuration and request routing on
-                  Kubernetes. Follow two requests across GPU replicas.
-                </p>
-              </header>
               <div class="work-visual" aria-hidden="true">
                 <canvas></canvas>
                 <div class="work-labels"></div>
@@ -842,6 +858,7 @@
                   <p>Request A → Router → GPU 0</p>
                   <p>Request B → Router → GPU 1</p>
                 </div>
+                <div class="queue-key"><span>Pending</span><span>A</span><span>B</span></div>
               </div>
               <div class="scene-step">
                 <div class="scene-step-heading">
@@ -879,10 +896,14 @@
                 </button>
               </div>
               <div class="dispatch-result" role="status" aria-atomic="true">
-                <p class="trace-heading">Starting queues</p>
-                <p data-queues>GPU 0: 0 pending · GPU 1: 0 pending</p>
-                <p class="trace-heading">Dispatch</p>
-                <strong data-routes>A → GPU 0 · B → GPU 1</strong>
+                <div>
+                  <p class="trace-heading">Starting queues</p>
+                  <p data-queues>GPU 0: 0 pending · GPU 1: 0 pending</p>
+                </div>
+                <div>
+                  <p class="trace-heading">Dispatch</p>
+                  <strong data-routes>A → GPU 0 · B → GPU 1</strong>
+                </div>
                 <p class="board-note" data-dispatch-note>
                   The two requests go to separate replicas.
                 </p>
@@ -908,7 +929,6 @@
             <section class="project-impact" aria-label="Impact">
               <header>
                 <h4>Impact</h4>
-                <a href="assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
               </header>
               <dl class="impact-metrics">
                 <div>
@@ -926,13 +946,40 @@
           </article>
         </div>
       </section>
+      <section class="writing shell" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing &amp; experiments<span>.</span></h2>
+        <div class="post-list">
+          <a class="post-preview" href="blog/context-optimization-and-model-routing/">
+            <div class="post-art comparison">
+              <img loading="lazy" src="blog/context-optimization-and-model-routing/desk-comparison.jpg" alt="Reconstruction of a monitor on the office desk" />
+            </div>
+            <div>
+              <p class="byline"><time datetime="2026-12-09">Dec 9, 2026</time> · Part 2</p>
+              <h3>What 57 Million Extra Tokens Bought on One Office Desk</h3>
+              <p>Two agents, the same scan, and a $28 budget. What changed when I split the work across models?</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="post-preview" href="blog/reconstructing-an-office-desk/">
+            <div class="post-art details">
+              <img loading="lazy" src="blog/reconstructing-an-office-desk/object-details.jpg" alt="Detail of a computer mouse reconstructed from photos" />
+            </div>
+            <div>
+              <p class="byline"><time datetime="2026-12-08">Dec 8, 2026</time> · Part 1</p>
+              <h3>Reconstructing an Office in 3D with AI Agents</h3>
+              <p>I gave a coding agent new tools and measured how closely eight objects matched their photos.</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
     </main>
     <footer class="home-footer shell">
       <span>Fangze Xu</span>
       <div>
-        <a href="https://github.com/PowderXu">GitHub</a
-        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn</a
-        ><a href="mailto:fzgundam98@gmail.com">Email</a>
+        <a href="https://github.com/PowderXu">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn ↗</a
+        ><a href="mailto:fzgundam98@gmail.com">Email ↗</a>
       </div>
     </footer>
   </body>

@@ -90,13 +90,13 @@ export const researchStages = {
 };
 
 const serviceNodes = [
-  ["React UI", "screen", -2.8, 0.6, "#85c9d4"],
+  ["React UI", "workspace", -2.8, 0.6, "#85c9d4"],
   ["Flask API", "chip", -0.5, -0.4],
   ["SageMaker", "rack", 2.4, -1.25],
   ["EKS worker", "rack", 2.4, 1.25],
 ];
 const resultNodes = [
-  ["React UI", "screen", -2.85, 0.8, "#85c9d4"],
+  ["React UI", "workspace", -2.85, 0.8, "#85c9d4"],
   ["Query cache", "stack", -1, -1.25, "#acd9b2"],
   ["Flask API", "chip", 0.95, 0.8],
   ["EKS worker", "rack", 2.7, -1.2],
@@ -116,7 +116,7 @@ export const platformStages = {
     title: "Upload validation",
     note: "The upload check identifies the incomplete row and returns field-level feedback to the React form.",
     nodes: [
-      ["React UI", "screen", -2.6, 0.65, "#85c9d4"],
+      ["React UI", "workspace", -2.6, 0.65, "#85c9d4"],
       ["Flask API", "chip", 0, -1.2],
       ["Validation", "document", 2.5, 0.65],
     ],
@@ -164,7 +164,7 @@ export const platformStages = {
     title: "Saved evaluation",
     note: "Open the existing run by its ID to inspect the stored model scores. The training job stays idle.",
     nodes: [
-      ["React UI", "screen", -2.6, 0.6, "#85c9d4"],
+      ["React UI", "workspace", -2.6, 0.6, "#85c9d4"],
       ["Run record", "disk", 0, -0.65],
       ["CV scores", "chart", 2.5, 0.6, "#acd9b2"],
     ],
@@ -210,6 +210,36 @@ const workloads = {
   prefix: { pending: [0, 1], prefixes: [null, "shared"] },
 };
 
+// Pending requests are gray. Each new block takes the color of its incoming path.
+function mountGpuQueues(THREE, objects, pending, steps) {
+  const shape = new THREE.BoxGeometry(0.35, 0.108, 0.31);
+  const nextSlot = [...pending];
+  function addBlock(gpu, slot, color) {
+    const block = new THREE.Mesh(shape, new THREE.MeshStandardMaterial({ color }));
+    block.position.set(-1.17, 0.14 + slot * 0.155, 0.47);
+    objects[gpu + 2].add(block);
+    return block;
+  }
+  pending.forEach((count, gpu) => {
+    for (let i = 0; i < count; i++) addBlock(gpu, i, 0x94a39f);
+  });
+  const arrivals = [];
+  steps.forEach((step, index) => {
+    const { stops, color } = step.routes[0];
+    if (stops[0] !== 1) return;
+    const gpu = stops.at(-1) - 2;
+    arrivals.push({ index, block: addBlock(gpu, nextSlot[gpu]++, color) });
+  });
+  return (step, progress) => {
+    const current = step ? steps.indexOf(step) : steps.length;
+    for (const { index, block } of arrivals) {
+      const time = current - index + progress;
+      block.scale.y = THREE.MathUtils.smoothstep(time, 0.58, 0.72);
+      block.visible = block.scale.y > 0;
+    }
+  };
+}
+
 export function simulateDispatch(workload) {
   const { pending, prefixes } = workloads[workload];
   const counts = [...pending];
@@ -249,6 +279,10 @@ export function simulateDispatch(workload) {
         transfer(`Dispatch ${request} to GPU ${gpu}`, reason, [1, 2 + gpu], color),
       ];
     }),
+    finalStepMs: 3300,
+    mountMarkers(THREE, objects) {
+      return mountGpuQueues(THREE, objects, pending, this.steps);
+    },
     paths: assignments.map(({ gpu }) => [0, 1, 2 + gpu]),
     note,
     queues: pending.map((n, gpu) => `GPU ${gpu}: ${n} pending`).join(" · "),

@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#263f35"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#f6f5f0">fx</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="#d5fa79">
+  <path d="M16 1 31 9 16 17 1 9z"/>
+  <path d="m1 13 15 8 15-8v5l-15 8-15-8z" fill="#abd564"/>
+  <path d="m1 21 15 8 15-8v3l-15 8-15-8z" fill="#72904b"/>
+</svg>

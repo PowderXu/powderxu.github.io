@@ -3,40 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Reconstructing an Office in 3D with LiteReality-Agent on Codex | Fangze Xu</title>
+    <title>Reconstructing an Office in 3D with AI Agents | Fangze Xu</title>
     <meta name="description" content="A desk, two Codex runs, and three visual comparisons of what extra reconstruction tools bought in detail and what they cost." />
     <link rel="icon" href="../../assets/favicon.svg" />
     <link rel="stylesheet" href="../../home.css" />
-    <style>
-      .post { max-width: 67ch; margin: 3.5rem auto 5rem; font-size: 1.1rem; line-height: 1.7; }
-      .post h1 { margin: .45rem 0 1.7rem; font-size: clamp(2.3rem, 5vw, 4.2rem); letter-spacing: -.045em; line-height: 1.05; }
-      .post h2 { margin: 2.2rem 0 .65rem; font-size: 1.5rem; line-height: 1.25; }
-      .post p + p { margin-top: .9rem; }
-      .byline, figcaption { color: var(--muted); font-size: .92rem; }
-      .post a { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
-      figure { margin: 1.6rem 0; }
-      figure img { display: block; width: 100%; height: auto; }
-      figcaption { margin-top: .5rem; }
-      figure a { display: block; }
-      figcaption a { display: inline; }
-      @media (max-width: 760px) { .post { margin: 2rem auto 3rem; } }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="home-header shell">
-      <a class="site-name" href="../../">Fangze Xu</a>
+      <a href="../../" class="site-name">Fangze Xu</a>
       <nav aria-label="Main navigation">
         <a href="../../#work">Work</a>
         <a href="../">Blog</a>
-        <a href="../../assets/Fangze-Xu-Resume.pdf" download>Download résumé</a>
+        <a href="../../assets/Fangze-Xu-Resume.pdf" download>Résumé</a>
       </nav>
+      <a class="header-contact" href="mailto:fzgundam98@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main" class="post shell">
       <article>
         <header>
           <p class="byline">Fangze Xu · <time datetime="2026-12-08">December 8, 2026</time></p>
-          <h1>Reconstructing an Office in 3D with LiteReality-Agent on Codex</h1>
+          <h1>Reconstructing an Office in 3D with AI Agents</h1>
         </header>
         <p>In LiteReality-Agent, a coding agent compares a render with photos of the room, edits the Blender code, and renders the scene again. Could that same agent reconstruct the room more accurately if I gave it new tools and skills to guide when and how it uses them? <a href="https://arxiv.org/abs/2610.01863">Paper</a> · <a href="https://github.com/LiteReality/LiteReality-Agent">Authors’ code</a></p>
 
@@ -69,12 +56,16 @@
         <h2>Future work</h2>
         <p><strong>Reconstructing clothing.</strong> Even with tuned fabric parameters, a simulated hoodie can fold, hang, and catch the light differently from the one in the photo. I want to test whether cloth-specific tools and skills can help the agent match those details.</p>
         <p><strong>Cost.</strong> At nearly $19 to refine a single desk model, this workflow is still too expensive for commercial use. Next I want to measure how much goes into writing the modeling code and how much goes into checking the results after each revision.</p>
-        <h2><a href="https://powderxu.github.io/blog/context-optimization-and-model-routing/">What 57 Million Extra Tokens Bought on One Office Desk</a></h2>
+        <h2><a href="../context-optimization-and-model-routing/">What 57 Million Extra Tokens Bought on One Office Desk</a></h2>
       </article>
     </main>
     <footer class="home-footer shell">
       <a href="../../">Fangze Xu</a>
-      <a href="https://github.com/PowderXu">GitHub</a>
+      <div>
+        <a href="https://github.com/PowderXu">GitHub ↗</a
+        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn ↗</a
+        ><a href="mailto:fzgundam98@gmail.com">Email ↗</a>
+      </div>
     </footer>
   </body>
 </html>

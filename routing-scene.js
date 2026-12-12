@@ -97,7 +97,8 @@ export function createRoutingScene(visual, initialRoute, writeStep, onCycleEnd) 
     const legMs = 2800;
     let previousLeg = -1;
     function draw(now) {
-      const elapsed = now - start;
+      // A frame timestamp can precede a selection made during that frame.
+      const elapsed = Math.max(0, now - start);
       const index = Math.floor(elapsed / legMs);
       if (index >= steps.length) {
         pulse.visible = false;

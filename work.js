@@ -162,8 +162,8 @@ function selectCase(id) {
   }
 }
 
-function selectFromLocation() {
-  const viewId = location.hash.slice(1);
+function selectDestination(hash) {
+  const viewId = hash.slice(1);
   if (["study-view", "research-view", "routing-view"].includes(viewId)) {
     selectCase("agent-routing");
     selectAgentView(viewId);
@@ -175,12 +175,12 @@ function selectFromLocation() {
 }
 
 // Reveal the destination before the browser follows its fragment link.
-for (const link of links) {
+for (const link of document.querySelectorAll('main a[href^="#"]')) {
   link.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
       return;
-    selectCase(link.hash.slice(1));
+    selectDestination(link.hash);
   });
 }
-window.addEventListener("hashchange", selectFromLocation);
-selectFromLocation();
+window.addEventListener("hashchange", () => selectDestination(location.hash));
+selectDestination(location.hash);

@@ -1,12 +1,17 @@
 import * as THREE from "./vendor/three.module.min.js";
+import { roundedBox, glowTexture } from "./scene-parts.js";
+
+const shadowTexture = glowTexture();
 
 function finish(color) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.54 });
+  return new THREE.MeshStandardMaterial({ color, metalness: 0.15, roughness: 0.4 });
 }
 
 function block(group, surface, [width, height, depth], [x, y, z]) {
   const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(width, height, depth),
+    Math.min(width, height, depth) > 0.06
+      ? roundedBox(width, height, depth)
+      : new THREE.BoxGeometry(width, height, depth),
     surface,
   );
   mesh.position.set(x, y, z);
@@ -19,36 +24,59 @@ function addGpuCard(object, enamel, silver, face) {
   block(object, face, [1.5, 0.18, 0.68], [0, 0.43, 0]);
   block(object, silver, [0.08, 0.45, 0.92], [-0.84, 0.41, 0]);
   const fanHub = new THREE.CylinderGeometry(0.087, 0.087, 0.07, 16);
+  const rotors = [];
   for (const x of [-0.37, 0.37]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.296, 0.016, 8, 42), silver);
+    ring.position.set(x, 0.538, 0);
+    ring.rotation.x = Math.PI / 2;
+    object.add(ring);
+    const rotor = new THREE.Group();
+    rotor.position.set(x, 0.55, 0);
+    object.add(rotor);
+    rotors.push(rotor);
     const hub = new THREE.Mesh(fanHub, silver);
     hub.position.set(x, 0.57, 0);
     object.add(hub);
     for (let i = 0; i < 7; i++) {
       const angle = (i * Math.PI * 2) / 7;
       const blade = block(
-        object,
+        rotor,
         enamel,
-        [0.15, 0.045, 0.08],
-        [x + 0.175 * Math.cos(angle), 0.55, 0.175 * Math.sin(angle)],
+        [0.177, 0.045, 0.084],
+        [0.175 * Math.cos(angle), 0, 0.175 * Math.sin(angle)],
       );
       blade.rotation.y = -angle + 0.45;
     }
   }
+  return rotors;
 }
 
 export function objectFor(kind, color) {
   const object = new THREE.Group();
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.45, 1.95),
+    new THREE.MeshBasicMaterial({
+      map: shadowTexture, color: 0x000000, transparent: true, opacity: 0.93, depthWrite: false,
+    }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.006;
+  object.add(shadow);
+  let rotors;
   const enamel = finish(color);
   const silver = finish(0xc8d4cb);
-  const face = finish(0x142321);
+  const face = finish(0x0f181a);
   const baseMaterial = new THREE.MeshStandardMaterial({
-    color: 0x26302e,
+    color: 0x1c282a,
     emissive: color,
     emissiveIntensity: 0.07,
     roughness: 0.48,
   });
   const base = block(object, baseMaterial, [1.13, 0.17, 0.92], [0, 0.09, 0]);
 
+  const trim = block(object, enamel, [1.05, 0.035, 0.84], [0, 0.047, 0]);
+  base.position.y = 0.12;
+  base.scale.y = 0.74;
   switch (kind) {
     case "table":
     case "row": {
@@ -78,7 +106,7 @@ export function objectFor(kind, color) {
     }
     case "sandbox": {
       // The Python chamber shares its base with the data and skill mounts.
-      base.scale.x = 1.4;
+      trim.scale.x = base.scale.x = 1.4;
       for (let i = 0; i < 3; i++) {
         const disk = new THREE.Mesh(
           new THREE.CylinderGeometry(0.14, 0.14, 0.09, 20), silver,
@@ -112,7 +140,8 @@ export function objectFor(kind, color) {
       break;
     }
     case "gpu":
-      addGpuCard(object, enamel, silver, face);
+      base.scale.x = trim.scale.x = 1.52;
+      rotors = addGpuCard(object, enamel, silver, face);
       break;
     case "terms":
       // A row of posting lists, with tabs like an index file.
@@ -144,6 +173,20 @@ export function objectFor(kind, color) {
         sample.position.set(x, y, z);
         object.add(sample);
       }
+      break;
+    }
+    case "workspace": {
+      base.scale.x = trim.scale.x = 1.32;
+      block(object, silver, [0.24, 0.32, 0.1], [0, 0.35, 0]);
+      block(object, silver, [1.37, 0.88, 0.12], [0, 0.79, -0.04]);
+      block(object, face, [1.28, 0.79, 0.02], [0, 0.79, 0.03]);
+      for (let i = 0; i < 5; i++)
+        block(object, silver, [0.2, 0.03, 0.008], [-0.45, 1.07 - i * 0.105, 0.048]);
+      block(object, enamel, [0.31, 0.096, 0.012], [0.36, 0.525, 0.054]);
+      const keyboard = block(object, silver, [0.91, 0.041, 0.24], [0, 0.226, 0.254]);
+      keyboard.rotation.x = 0.1;
+      for (const [i, h] of [0.12, 0.26, 0.22, 0.38, 0.48].entries())
+        block(object, enamel, [0.105, h, 0.014], [-0.17 + i * 0.156, 0.635 + h / 2, 0.053]);
       break;
     }
     case "screen":
@@ -233,7 +276,7 @@ export function objectFor(kind, color) {
     if (!object.children.some((mesh) => mesh.material === surface))
       surface.dispose();
   }
-  return { object, base };
+  return { object, base, rotors };
 }
 
 function dispose(group) {
@@ -254,37 +297,41 @@ export function createWorkStage(visual) {
     alpha: true,
     antialias: true,
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera();
   const isStudy = visual.closest(".study-system") !== null;
   const depth = isStudy ? 5.6 : 3.95;
-  camera.position.set(2.3, isStudy ? 14 : 9.5, 13);
-  camera.lookAt(0, 0.12, 0);
-  camera.updateMatrixWorld();
-  scene.add(new THREE.HemisphereLight(0xf0f8ff, 0x39484f, 1.75));
-  const key = new THREE.DirectionalLight(0xffedd1, 2.35);
+  scene.add(new THREE.HemisphereLight(0xf0f8ff, 0x39484f, 1.52));
+  const key = new THREE.DirectionalLight(0xfffae9, 2.17);
   key.position.set(-4, 7, 5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xb9c9fc, 1.35);
+  const rim = new THREE.DirectionalLight(0xb9c9fc, 2.35);
   rim.position.set(3, 3, -6);
   scene.add(rim);
 
-  const board = finish(0x293530);
+  const board = finish(0x17211f);
   block(scene, board, [7.35, 0.18, depth], [0, -0.1, 0]);
-  block(scene, finish(0x68756b), [7.28, 0.04, depth - 0.08], [0, -0.21, 0]);
+  block(scene, finish(0x4f665f), [7.28, 0.04, depth - 0.08], [0, -0.21, 0]);
   block(scene, finish(0x1c2523), [7.19, 0.12, depth - 0.15], [0, -0.29, 0]);
-  const grid = new THREE.GridHelper(7.2, 22, 0x4a5c51, 0x394a40);
+  const grid = new THREE.GridHelper(7.2, 22, 0x34443c, 0x283831);
   grid.scale.z = (depth - 0.2) / 7.2;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.64;
   scene.add(grid);
 
   const projected = new THREE.Vector3();
   function resize(nodes) {
     const { clientWidth: width, clientHeight: height } = visual;
     if (!width || !height) return;
+    // A steeper view separates the three rows of study labels on phones.
+    const narrowStudy = isStudy && width < 490;
+    camera.position.set(narrowStudy ? 1.65 : 2.3, narrowStudy ? 17 : isStudy ? 14 : 9.5, 13);
+    camera.lookAt(0, 0.12, 0);
+    camera.updateMatrixWorld();
     const aspect = width / height;
-    const halfHeight = Math.max(2, depth * 0.45, 4.1 / aspect);
+    const halfHeight = Math.max(2.08, depth * 0.48, 4.23 / aspect);
     camera.left = -halfHeight * aspect;
     camera.right = halfHeight * aspect;
     camera.top = halfHeight;
@@ -348,7 +395,8 @@ export function createWorkScene(panel, motion, showStep) {
     const totalDuration = finalStepMs + lastStep * stagger;
     let activeTransfer;
     function draw(now) {
-      const elapsed = now - start;
+      // A frame timestamp can precede a selection made during that frame.
+      const elapsed = Math.max(0, now - start);
       const playing = !motion.matches && elapsed < totalDuration;
       const index = motion.matches
         ? -1
@@ -379,7 +427,10 @@ export function createWorkScene(panel, motion, showStep) {
         pulse.visible = playing && routeTime >= 0 && routeTime < duration;
         if (pulse.visible) path.getPoint(routeTime / duration, pulse.position);
       });
-      nodes.forEach(({ base, object }) => {
+      nodes.forEach(({ base, object, rotors }) => {
+        if (rotors) {
+          for (const rotor of rotors) rotor.rotation.y = elapsed * 0.003;
+        }
         const reached = pulses.some(
           ({ pulse }) =>
             pulse?.visible && pulse.position.distanceTo(object.position) < 0.68,
@@ -413,7 +464,7 @@ export function createWorkScene(panel, motion, showStep) {
     const activeNodes = new Set(routes.flatMap(({ stops }) => stops));
     nodes = demo.nodes.map(([name, kind, x, z, nodeColor = color], index) => {
       const active = activeNodes.has(index);
-      const { object, base } = objectFor(kind, active ? nodeColor : 0x46534c);
+      const { object, base, rotors } = objectFor(kind, nodeColor);
       object.position.set(x, 0, z);
       objects.add(object);
       const label = document.createElement("span");
@@ -421,12 +472,12 @@ export function createWorkScene(panel, motion, showStep) {
       if (!active) label.className = "inactive";
       label.textContent = name;
       labels.append(label);
-      return { object, base, label };
+      return { object, base, label, rotors };
     });
     updateMarkers = demo.mountMarkers?.(THREE, nodes.map((node) => node.object));
     updateMarkers?.(motion.matches ? undefined : demo.steps[0], 0);
 
-    const pulseShape = new THREE.BoxGeometry(0.22, 0.16, 0.12);
+    const pulseShape = roundedBox(0.22, 0.16, 0.14);
     const segments = new Map();
     pulses = routes.map((route) => {
       const { stops } = route;

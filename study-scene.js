@@ -40,7 +40,7 @@ export function compareStudyPredictions(rows) {
   return { baseline, candidate, improved: candidate < baseline };
 }
 
-const result = compareStudyPredictions(validation);
+export const studyScores = compareStudyPredictions(validation);
 const baselineTrial = { color: green, stops: [coordinator, workerA, sandboxA] };
 const flagTrial = { color: violet, stops: [coordinator, workerB, sandboxB] };
 const baselineResult = { color: green, stops: [sandboxA, workerA, coordinator] };
@@ -107,13 +107,13 @@ const steps = [
     question: "Which model makes smaller prediction errors?",
     routes: [baselineResult, flagResult],
     view: "scored",
-    caption: `On the same ${validation.length} validation rows, A’s baseline scores ${result.baseline.toFixed(1)} MAE. Adding B’s flag gives ${result.candidate.toFixed(1)} MAE.`,
+    caption: `On the same ${validation.length} validation rows, A’s baseline scores ${studyScores.baseline.toFixed(1)} MAE. Adding B’s flag gives ${studyScores.candidate.toFixed(1)} MAE.`,
   },
   {
     title: "Select and return the result",
     question: "Which model should the user try?",
     routes: [{ color: mint, stops: [coordinator, ui], traceOnly: true }],
-    focus: [coordinator, result.improved ? workerB : workerA, ui],
+    focus: [coordinator, studyScores.improved ? workerB : workerA, ui],
     view: "sending",
     caption: "Only a lower error replaces the baseline. The report carries both scores and the saved predictions.",
   },
@@ -174,7 +174,7 @@ function mountStudyReport(THREE, objects, scores, maxScore) {
 }
 
 function mountStudyMarkers(THREE, objects) {
-  const scores = [result.baseline, result.candidate];
+  const scores = [studyScores.baseline, studyScores.candidate];
   const maxScore = Math.max(...scores, 1);
   const workers = [workerA, workerB];
   const bars = workers.map((worker, i) => {
@@ -214,7 +214,7 @@ function mountStudyMarkers(THREE, objects) {
     }
 
     const ringStrength = ease("running", 0, 0.25) * remaining;
-    const candidateShare = result.improved ? ease("sending", 0, 0.23) : 0;
+    const candidateShare = studyScores.improved ? ease("sending", 0, 0.23) : 0;
     rings.forEach((ring, i) => {
       const strength = (i === 0 ? 1 - candidateShare : candidateShare) * ringStrength;
       ring.material.opacity = strength;
