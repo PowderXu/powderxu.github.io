@@ -25,83 +25,68 @@
           <p class="byline">Fangze Xu · <time datetime="2026-12-15">December 15, 2026</time></p>
           <h1>What 2.45 Million Tokens Bought for the Whole Office</h1>
         </header>
-        <p>One window in <a href="../context-optimization-and-model-routing/">Part 2</a> took 180 model responses. The agent building it used 77. Coordinating and reviewing the work took the other 103.</p>
-        <p>I’d ended that post wondering how to get my agents to write less Blender code. The window made me wonder why each object needed its own conversation.</p>
-        <p>This time one agent surveyed the office and one editor built the whole room in Blender. Together they used <strong>2.28 million cached input tokens, down 97% from 85.53 million</strong> in B, the better of my two desk runs. Here’s the same desk.</p>
-        <figure>
-          <a href="same-desk.jpg" aria-label="Enlarge the scan, Part 2 preview and new reconstruction">
-            <img src="same-desk.jpg" width="1902" height="762" alt="The photo shows a keyboard, wrist rest and mouse on bare wood. The middle preview misses all three. The new model has all three, though its mouse looks like a smooth gray oval." />
-          </a>
-          <figcaption>Same crop of held-out frame 22. From left to right, the scan, Part 2’s last B preview and the new model reopened in Blender. <a href="https://github.com/LiteReality/example-scans">Office scan by LiteReality</a>.</figcaption>
-        </figure>
-        <p>Part 2’s B run hit its budget limit with a desk preview. This time I could open the whole office in Blender and move the mouse without moving the desk. Look at the thumb rest on the mouse in <a href="../reconstructing-an-office-desk/">Part 1</a>, though. This one looks like a pebble.</p>
+        <p>On the same <a href="https://github.com/LiteReality/example-scans">Office scan</a>, one survey agent and one Blender editor produced an editable room with <strong>97.3% fewer cached input tokens</strong> than my earlier desk reconstruction.</p>
 
-        <h2>From object agents to one room editor</h2>
-        <p>In B, I’d already narrowed each worker’s context to its own object. Astra coordinated the desk work and the cheaper Sol model handled individual objects. Each worker could write code, render its work and try again. As those conversations grew, each new response pulled in much of the earlier work.</p>
-        <p>I added up the logs for two tables, a door and that window. The workers used 291 responses. Coordination and review took another 361. Together those four jobs accounted for 65.58 million cached input tokens and $11.96 in model costs.</p>
+        <h2 id="problem">1. Repeated context in object-level editing</h2>
+        <p>In <a href="../context-optimization-and-model-routing/">Part 2</a>, run B assigned each Sol worker a single object. One window took 77 model responses to build and 103 to coordinate and review. A revision could bring back both the worker’s and the reviewer’s histories.</p>
+        <figure>
+          <a href="same-desk.jpg" aria-label="Enlarge the scan and both reconstructions">
+            <img src="same-desk.jpg" width="1902" height="762" alt="The photo shows a keyboard, wrist rest and mouse. The Part 2 preview omits all three. Part 3 includes them, but the mouse has a simplified shape." />
+          </a>
+          <figcaption><strong>Figure 1. Desk at held-out frame 22.</strong> The keyboard and mouse in the photo (left) are missing from B’s final preview (center). The new model (right) includes both.</figcaption>
+        </figure>
+
+        <h2 id="method">2. A shared inventory and one room editor</h2>
+        <p><strong>Survey.</strong> I held out frames 15, 20 and 22. From 56 unlabeled photos, GPT-6.3 Astra returned 180 object candidates and 676 observations in one response.</p>
+        <p><strong>Measurement.</strong> A script combined SAM 2.1 masks, depth and camera poses to record each object’s location, visible dimensions and source frames.</p>
         <figure id="agent-context">
           <a href="agent-context.png" aria-label="Enlarge the comparison of the two agent workflows">
             <picture>
               <source media="(max-width: 600px)" srcset="agent-context-mobile.png" width="1044" height="2712" />
-              <img src="agent-context.png" width="2112" height="1848" loading="lazy" alt="In B’s four initial jobs, workers used 29.15 million cached tokens and coordination and review used 36.43 million. In Part 3 a fresh editor read measurements and frame IDs without inheriting the survey transcript, then checked several objects together. Across each full run, cached input fell from 85.53 million to 2.28 million tokens." />
+              <img src="agent-context.png" width="2112" height="1848" loading="lazy" alt="Four initial jobs in B used 29.15 million cached tokens for modeling and 36.43 million for coordination and review. In Part 3 a fresh editor read the inventory and checked its own renders. Total cached input fell from 85.53 million to 2.28 million tokens." />
             </picture>
           </a>
-          <figcaption><strong>Agent architecture and cached input.</strong> Solid arrows show data flow. Dashed arrows show feedback. The colored boxes count cached tokens across calls. In (a) they cover four initial jobs. In (b) the editor checks its own renders and revises several objects in one session. The table covers both full runs, including B’s retry. <a href="agent-context.pdf" download>Vector PDF</a>.</figcaption>
+          <figcaption><strong>Figure 2. Agent architecture.</strong> Solid arrows show data flow. Dashed arrows show feedback. Panel (a) covers four initial jobs. Totals include B’s retry. <a href="agent-context.pdf" download>Vector PDF</a>.</figcaption>
         </figure>
-        <p>The change I cared about is the little file in (b). I could open it in a text editor. So could the agent, without loading the survey conversation.</p>
-        <p><strong>Survey the room once.</strong> I gave GPT-6.3 Astra 56 of the 59 photos, with no object names or boxes. In one response it listed 180 candidates and marked 676 sightings across the photos. The four black chairs around the meeting table got separate IDs, 148 through 151.</p>
-        <p><strong>Put the measurements in a file.</strong> A script used SAM 2.1 to trace objects in the photos, then combined depth readings with camera positions to estimate where they sat. The editor could look up a chair’s estimated center, visible dimensions and source photos in one row. For chair 148, the row pointed to frames 35, 40, 51 and 47.</p>
-        <p><strong>Give one editor the room.</strong> A fresh Astra session got the inventory, the RoomPlan layout and access to the original photos and depth maps. I asked it to skip clothing. The editor wrote one Blender loop for the four chairs, giving each its own position and angle. It could check all four against the same photo.</p>
-        <figure>
-          <a href="office.jpg" aria-label="Enlarge three views of the reconstructed office">
-            <img src="office.jpg" width="1902" height="882" loading="lazy" alt="Three renders of the same room show the desk by the heater, four black chairs around a round table, and a shelf of photographs above the blue carpet." />
-          </a>
-          <figcaption>Three views of the same 3D file (GLB). The editor saw frames 35 and 58. I held out frame 15.</figcaption>
-        </figure>
-        <p>The editor sampled the carpet, upholstery and wood from the photos to make repeating textures. It reopened the 3D file, paired renders with six photos and checked its edits. Building, rendering and revising the whole room took 40 responses.</p>
-        <p>In Part 2 I called the screen image wrong. The new editor copied the wallpaper from frame 14. It matches the lit screen in frame 15. By frame 22 the real screen is dark. Which frame should a static model match?</p>
+        <p><strong>Editing.</strong> A fresh Astra session read the inventory, RoomPlan layout and scan without loading the survey history. It placed four chairs in one Blender loop and checked them together in one render.</p>
 
-        <h2>Why the context got cheaper</h2>
-        <p>On the editor’s last turn, Codex counted 85,845 input tokens. It had seen 84,478 of them before. Only 1,367 were new. That’s what cached input means here. Each time the editor ran a tool and came back to read the result, the model could reuse earlier context at a lower rate. Those tokens still counted.</p>
-        <table>
-          <thead><tr><th scope="col">From the scan</th><th scope="col">Part 2 · B</th><th scope="col">Part 3</th></tr></thead>
+        <h2 id="efficiency">3. Token use, cost and runtime</h2>
+        <p>Two factors explain the drop in cached input. <strong>The number of responses fell 95.6%</strong> and cached tokens per response fell 39.0%. Uncached input per response rose from 2,277 to 2,983 tokens.</p>
+        <table aria-label="Token use, application cost and elapsed time for both runs">
+          <thead><tr><th scope="col">Full run</th><th scope="col">Part 2 B</th><th scope="col">Part 3</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Model responses</th><td>938</td><td>41</td></tr>
-            <tr><th scope="row">Codex tokens</th><td>88.03M</td><td>2.45M</td></tr>
-            <tr><th scope="row">Cached input tokens</th><td>85.53M</td><td>2.28M</td></tr>
+            <tr><th scope="row">Responses</th><td>938</td><td>41</td></tr>
+            <tr><th scope="row">Cached input</th><td>85.53M</td><td>2.28M</td></tr>
             <tr><th scope="row">Uncached input</th><td>2.14M</td><td>122,306</td></tr>
             <tr><th scope="row">Output</th><td>370,180</td><td>45,253</td></tr>
+            <tr><th scope="row">Total tokens</th><td>88.03M</td><td>2.45M</td></tr>
             <tr><th scope="row">Application cost</th><td>$23.45</td><td>$3.70</td></tr>
-            <tr><th scope="row">Time</th><td>45m 36s</td><td>22m 52s</td></tr>
+            <tr><th scope="row">Elapsed time</th><td>45m 36s</td><td>22m 52s</td></tr>
           </tbody>
         </table>
-        <p>One number went up. The model read an average of <em>2,983 uncached tokens per response</em>, up from 2,277 in B. Cached input per response fell 39%, from 91,181 to 55,616.</p>
-        <p>I’d spent a lot of time trimming what went into each prompt. What I’d missed was how often the model had to read that history. Across the entire run, 938 responses became 41, one for the survey and 40 for the editor.</p>
-        <p>Cached input accounted for 97% of the tokens I saved. Those tokens were also the cheapest. Application cost fell 84%. The run took <strong>22 minutes and 52 seconds</strong> on one AWS L40S. I estimated <strong>$4.56</strong> including GPU time, or $5.82 with the work to adapt the calibration tool.</p>
-        <p>Both runs started with the same scan. B targeted the window desk and its count includes a retry. This run targeted the whole room. I changed the models and tools as well as the division of work, so I can’t say how much the new architecture saved on its own.</p>
-        <p class="byline">Application cost uses API-equivalent Codex rates plus image and search fees, excluding the GPU. Part 3 used my ChatGPT subscription and no paid APIs. I counted $3.701 for Codex and $0.855 for EC2. The table excludes the separate calibration tool session (897,503 tokens, $1.26 including compute). I excluded desktop development, idle time, storage and transfer.</p>
+        <p>Estimated application cost fell <strong>84.2%</strong>. GPU time on one AWS L40S brought Part 3 to <strong>$4.56</strong>. Counting the separate calibration tool adaptation raises the estimate to $5.82.</p>
+        <p class="byline">Application cost uses API-equivalent Codex rates plus image and search fees. Part 3 used my ChatGPT subscription with no paid API calls. Estimates exclude desktop development, idle time, storage and transfer.</p>
+        <p>B targeted the desk and Part 3 targeted the whole room. The models and tools also changed, so the comparison cannot isolate the effect of architecture.</p>
 
-        <h2>Where the model put the heater cord</h2>
-        <p>In a fresh Blender session, a script moved each of the 196 meshes and put it back. None dragged another mesh along. That tells me I can edit the room. How much of it did I get right?</p>
-        <p>I went back to 60 items I’d marked in earlier experiments, each in two photos. I counted a hit when the right mesh came within two pixels of the mark in <em>both</em> photos. The first export passed 51 of 60. After a script fitted groups of objects to the measured depth, the count reached 52. The extra hit was a coat hook.</p>
+        <h2 id="quality">4. Reconstruction quality</h2>
+        <p>The reconstruction excluded clothing. After reopening the GLB in Blender, a script moved and reset each of the <strong>196 meshes</strong> without displacing any other mesh.</p>
+        <figure>
+          <a href="office.jpg" aria-label="Enlarge three views of the reconstructed office">
+            <img src="office.jpg" width="1902" height="882" loading="lazy" alt="The reconstructed desk, four chairs around the meeting table and the window wall, rendered from the same 3D file." />
+          </a>
+          <figcaption><strong>Figure 3. Three views of the same model.</strong> Frame 15 was held out. Frames 35 and 58 were available during modeling.</figcaption>
+        </figure>
+        <p><strong>Depth agreement.</strong> Across three held-out views, the mean share of high-confidence depth samples within 5 cm of the model rose from 80.21% to <strong>80.41%</strong> after fitting. <a href="camera-scores.csv" download>Per-camera results</a>.</p>
+        <p><strong>Object placement.</strong> A mesh passed if it projected within two pixels of its annotated location in both photos. Fitting raised the count from 51 to <strong>52 of 60</strong>.</p>
         <figure>
           <a href="heater-cord.png" aria-label="Enlarge the two projected heater cord measurements">
-            <img src="heater-cord.png" width="1842" height="605" loading="lazy" alt="Two close-ups of the model’s projected cord. The nearest white pixel is 10.4 pixels from the marked location in frame 19 and 2.8 pixels away in frame 21. Both orange circles fall on blue carpet." />
+            <img src="heater-cord.png" width="1842" height="605" loading="lazy" alt="In frames 19 and 21 the white projection of the cord misses both orange reference points, which fall on the carpet." />
           </a>
-          <figcaption>The heater cord appears in white. Orange marks its position in each photo, with a two-pixel tolerance on a 192 × 256 grid. Both photos were available to the editor.</figcaption>
+          <figcaption><strong>Figure 4. Heater cord localization.</strong> The projected cord (white) missed the reference marks (orange) by 10.4 and 2.8 pixels on a 192 × 256 grid. Both views were available to the editor.</figcaption>
         </figure>
-        <p>The agent found the heater, modeled the plug and ran a cord to the floor. When I checked which surface the model put at the two marks, I got carpet twice.</p>
-        <p>Across the three held-out cameras, the share of high-confidence depth readings within 5 cm of the model rose from 80.21% to 80.41% after fitting. A wall gets thousands of chances to count toward that score. A cord gets very few. <a href="camera-scores.csv" download>Depth results by camera</a>.</p>
-
-        <h2>Would another angle help?</h2>
-        <p>In a separate test, I started with the same five rough models each time. With photos alone, the monitor, desk, heater, chair and mouse averaged 0.656 silhouette overlap (IoU) against the photo masks in the three held-out views. Adding three views from <a href="https://worldlabs.ai/blog/atlas-paper">World Labs’ Atlas</a> gave 0.642. Cropping those views around the objects gave 0.634.</p>
-        <p>I ran each version once. I left generated views out of the $4.56 run.</p>
-
-        <h2>Future work</h2>
-        <p><strong>Test the handoff.</strong> I’ll give both versions the same inventory, photos, model and tools. One editor will build the meeting area. In the other run I’ll split the same work across object agents. I’ll count every review and check the chairs from the same cameras.</p>
-        <p><strong>Show the editor the miss.</strong> I made this diagram after the run. I’ll try <a href="https://arxiv.org/abs/2612.15487">AHa-3D’s</a> outline and depth overlays during editing. I’ll keep the marks hidden and count how many of the eight misses I fix and how many of the 52 hits I lose.</p>
-        <p><strong>Retry only the failures.</strong> <a href="https://arxiv.org/abs/2612.03734">Splagent</a> revisits a 3D Gaussian scene when an object fails inspection. I’ll compare that with picking a better original photo. At $4.56 I have 44 cents left. Can I get the thumb rest back for that?</p>
-        <p><strong>Try a room I haven’t seen.</strong> I’ve looked at this desk for three posts. I’ll freeze the tools and hold out a continuous stretch of the next scan. The target is still $5 and one hour, including failed attempts.</p>
+        <p>A wall contributes thousands of depth samples. A misplaced cord barely affects that score, yet fails the object test.</p>
+        <p class="byline">In a separate five-object test, adding <a href="https://worldlabs.ai/blog/atlas-paper">Atlas</a> views did not improve mean silhouette overlap (IoU). Photos alone scored 0.656, full views 0.642 and crops 0.634, with one run each.</p>
+        <p><strong>Next experiment.</strong> Can one editor match the placement accuracy of object agents when both use the same inventory, model, tools and cameras?</p>
       </article>
     </main>
     <footer class="home-footer shell">
