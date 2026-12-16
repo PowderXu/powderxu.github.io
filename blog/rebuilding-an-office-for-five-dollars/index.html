@@ -25,15 +25,16 @@
           <p class="byline">Fangze Xu · <time datetime="2026-12-15">December 15, 2026</time></p>
           <h1>What 2.45 Million Tokens Bought for the Whole Office</h1>
         </header>
-        <p>On the same <a href="https://github.com/LiteReality/example-scans">Office scan</a>, one survey agent and one Blender editor produced an editable room with <strong>97.3% fewer cached input tokens</strong> than my earlier desk reconstruction.</p>
+        <p>I built this study on <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent</a> by Huang et al. (2026). Their agent edits <code>Room.py</code> and compares Blender renders with photos from matching viewpoints. Both runs used the authors’ <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">public Office test scene</a>.</p>
+        <p>I kept that feedback loop and changed how agents share observations. My whole-room run used <strong>97.3% fewer cached input tokens</strong> than my Part 2 desk run.</p>
 
         <h2 id="problem">1. Repeated context in object-level editing</h2>
-        <p>In <a href="../context-optimization-and-model-routing/">Part 2</a>, run B assigned each Sol worker a single object. One window took 77 model responses to build and 103 to coordinate and review. A revision could bring back both the worker’s and the reviewer’s histories.</p>
+        <p>In <a href="../context-optimization-and-model-routing/">Part 2</a>, I adapted the authors’ <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">open-source implementation</a> for run B. I assigned each Sol worker one object. One window took 77 model responses to build and 103 to coordinate and review. A revision could bring back both the worker’s and the reviewer’s histories.</p>
         <figure>
           <a href="same-desk.jpg" aria-label="Enlarge the scan and both reconstructions">
             <img src="same-desk.jpg" width="1902" height="762" alt="The photo shows a keyboard, wrist rest and mouse. The Part 2 preview omits all three. Part 3 includes them, but the mouse has a simplified shape." />
           </a>
-          <figcaption><strong>Figure 1. Desk at held-out frame 22.</strong> The keyboard and mouse in the photo (left) are missing from B’s final preview (center). The new model (right) includes both.</figcaption>
+          <figcaption><strong>Figure 1. Desk at held-out frame 22.</strong> The keyboard and mouse in LiteReality’s scan (left) are missing from my Part 2 preview (center). My Part 3 model (right) includes both.</figcaption>
         </figure>
 
         <h2 id="method">2. A shared inventory and one room editor</h2>
@@ -66,7 +67,7 @@
         </table>
         <p>Estimated application cost fell <strong>84.2%</strong>. GPU time on one AWS L40S brought Part 3 to <strong>$4.56</strong>. Counting the separate calibration tool adaptation raises the estimate to $5.82.</p>
         <p class="byline">Application cost uses API-equivalent Codex rates plus image and search fees. Part 3 used my ChatGPT subscription with no paid API calls. Estimates exclude desktop development, idle time, storage and transfer.</p>
-        <p>B targeted the desk and Part 3 targeted the whole room. The models and tools also changed, so the comparison cannot isolate the effect of architecture.</p>
+        <p>The table reports my own measurements for Part 2 B and Part 3. The task, models and tools also changed, so the comparison cannot isolate the effect of architecture.</p>
 
         <h2 id="quality">4. Reconstruction quality</h2>
         <p>The reconstruction excluded clothing. After reopening the GLB in Blender, a script moved and reset each of the <strong>196 meshes</strong> without displacing any other mesh.</p>
@@ -87,6 +88,11 @@
         <p>A wall contributes thousands of depth samples. A misplaced cord barely affects that score, yet fails the object test.</p>
         <p class="byline">In a separate five-object test, adding <a href="https://worldlabs.ai/blog/atlas-paper">Atlas</a> views did not improve mean silhouette overlap (IoU). Photos alone scored 0.656, full views 0.642 and crops 0.634, with one run each.</p>
         <p><strong>Next experiment.</strong> Can one editor match the placement accuracy of object agents when both use the same inventory, model, tools and cameras?</p>
+
+        <p class="byline" id="references"><strong>References</strong><br />
+          Huang, Z., Li, Y., Chiu, J., Lyu, X., Zhou, M., Yao, Y., Lasenby, J., &amp; Wu, S. (2026). <cite>LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction</cite>. <a href="https://arxiv.org/abs/2610.01863">arXiv:2610.01863</a>.<br />
+          <a href="https://litereality.github.io/agent/">Project</a> · <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">Source code (28ffe1f)</a> · <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">Office scan (3f2ca5d)</a>
+        </p>
       </article>
     </main>
     <footer class="home-footer shell">
