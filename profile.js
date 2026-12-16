@@ -1,4 +1,4 @@
-// Facts from Fangze's AIK résumé. Keep this aligned with the visible résumé.
+// Facts from Fangze's AIKU résumé. Keep this aligned with the visible résumé.
 export const profile = {
   name: "Fangze Xu",
   title: "Founding Software Engineer (AI/ML)",
@@ -36,6 +36,7 @@ export const profile = {
   ],
   education: [
     "Duke University, M.E. in Electrical & Computer Engineering, September 2021–May 2023",
+    "University of Electronic Science and Technology of China (UESTC), B.Eng. in Electronic Information Engineering, September 2017–July 2021",
   ],
   skills: [
     "Python",
@@ -106,10 +107,10 @@ const faq = [
     label: "Inference experience",
   },
   {
-    keys: ["duke", "education", "university", "school", "教育", "学历", "杜克"],
-    text: "Fangze earned an M.E. in Electrical & Computer Engineering at Duke University from 2021 to 2023.",
-    zh: "Fangze 于 2021–2023 年在杜克大学获得电子与计算机工程硕士学位。",
-    href: "#about",
+    keys: ["duke", "uestc", "education", "university", "school", "undergraduate", "bachelor", "教育", "学历", "杜克", "本科", "电子科技大学"],
+    text: "Fangze earned a B.Eng. in Electronic Information Engineering from the University of Electronic Science and Technology of China (UESTC) in 2021 and an M.E. in Electrical & Computer Engineering from Duke University in 2023.",
+    zh: "Fangze 于 2021 年获得电子科技大学电子信息工程学士学位，2023 年获得杜克大学电气与计算机工程硕士学位。",
+    href: "/#education",
     label: "Education",
   },
   {
