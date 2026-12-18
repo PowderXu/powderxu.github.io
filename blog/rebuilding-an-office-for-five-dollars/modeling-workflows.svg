@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 626" width="900" height="626" role="img" aria-labelledby="title description">
+  <title id="title">Office reconstruction workflows and estimated cost per run</title>
+  <desc id="description">V2 gave the full survey to four object jobs and a room editor. V3 narrowed their inputs and saved $4.24. V4 sent a measured inventory to one room editor that built and revised objects together. The whole V4 workflow saved $50.04 relative to V3.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:18px;fill:#172d2b;font-variant-numeric:tabular-nums}
+      .label{font-size:21px;font-weight:650}
+      .total{font-size:22px;font-weight:650;text-anchor:end}
+      .delta{font-size:18px;fill:#12634e;text-anchor:end;font-weight:600}
+      .middle{text-anchor:middle}
+      .name{font-weight:650;font-size:19px}
+      .note{fill:#485d56;font-size:17px}
+      .caption{fill:#476058;font-size:16px}
+      .rule{stroke:#c7d3cc}
+      .input{fill:#fff;stroke:#95a89f;stroke-width:1.4}
+      .objects{fill:#e3edf7;stroke:#7293b0;stroke-width:1.4}
+      .room{fill:#d8efe6;stroke:#508a77;stroke-width:1.4}
+      .arrow,.again{fill:none;stroke:#475e56;stroke-width:1.8;marker-end:url(#head)}
+      .again{stroke-dasharray:6 4}
+    </style>
+    <marker id="head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="#475e56"/>
+    </marker>
+    <g id="separate">
+      <rect x="28" y="0" width="227" height="96" rx="5" class="input"/>
+      <path d="M256 48H302" class="arrow"/>
+      <rect x="305" y="0" width="231" height="96" rx="5" class="objects"/>
+      <path d="M487 0V-17H354V-3" class="again"/>
+      <path d="M537 48H637" class="arrow"/>
+      <rect x="640" y="0" width="232" height="96" rx="5" class="room"/>
+      <path d="M822 0V-17H689V-3" class="again"/>
+      <g class="middle">
+        <text x="420" y="28" class="name">4 object jobs</text>
+        <text x="420" y="54" class="note">2 tables, door, window</text>
+        <text x="587" y="38" class="caption">First scene</text>
+        <text x="756" y="28" class="name">Room editor</text>
+        <text x="756" y="54" class="note">Render and revise</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="900" height="626" fill="#f6f8f5"/>
+  <g transform="translate(0 0)">
+    <text x="28" y="38" class="label">V2 · 3D measurements</text>
+    <text x="872" y="38" class="total">$59.80</text>
+    <use href="#separate" y="72"/>
+    <g class="middle">
+      <text x="141" y="100" class="name">Full survey</text>
+      <text x="141" y="126" class="note">All observations per job</text>
+      <text x="141" y="151" class="note">3D data available</text>
+      <text x="420" y="151">552 responses</text>
+      <text x="756" y="151">213 responses</text>
+    </g>
+  </g>
+  <path class="rule" d="M28 188H872"/>
+  <g transform="translate(0 188)">
+    <text x="28" y="38" class="label">V3 · Shorter context</text>
+    <text x="757" y="38" class="delta">$4.24 less  (7.1%)</text>
+    <text x="872" y="38" class="total">$55.56</text>
+    <use href="#separate" y="72"/>
+    <g class="middle">
+      <text x="141" y="100" class="name">Selected evidence</text>
+      <text x="141" y="126" class="note">Up to 8 nearby candidates</text>
+      <text x="141" y="151" class="note">Summary for room editor</text>
+      <text x="420" y="151">532 responses</text>
+      <text x="756" y="151">174 responses</text>
+    </g>
+  </g>
+  <path class="rule" d="M28 376H872"/>
+  <g transform="translate(0 376)">
+    <text x="28" y="38" class="label">V4 · Unified editor</text>
+    <text x="757" y="38" class="delta">$50.04 less  (90.1%)</text>
+    <text x="872" y="38" class="total">$5.52</text>
+    <rect x="28" y="72" width="227" height="96" rx="5" class="input"/>
+    <path d="M256 120H302" class="arrow"/>
+    <rect x="305" y="72" width="567" height="96" rx="5" class="room"/>
+    <path d="M756 72V55H420V69" class="again"/>
+    <g class="middle">
+      <text x="141" y="100" class="name">Shared inventory</text>
+      <text x="141" y="126" class="note">3D measurements</text>
+      <text x="141" y="151" class="note">Source frames</text>
+      <text x="588" y="100" class="name">One room editor</text>
+      <text x="588" y="126" class="note">Build objects, render the room and revise in Blender</text>
+      <text x="588" y="151">45 responses</text>
+    </g>
+  </g>
+  <path class="rule" d="M28 564H872"/>
+  <path d="M28 594H70" class="arrow"/>
+  <text x="82" y="600" class="caption">Pass evidence or scene</text>
+  <path d="M282 594H324" class="again"/>
+  <text x="336" y="600" class="caption">Repeat within a job</text>
+  <text x="872" y="600" text-anchor="end" class="caption">Cost per run · model use + GPU time</text>
+</svg>

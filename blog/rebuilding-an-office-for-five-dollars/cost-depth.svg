@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="460" viewBox="0 0 840 460" role="img" aria-labelledby="t d">
+<title id="t">Pareto frontier for estimated reconstruction cost and held-out depth agreement</title>
+<desc id="d">Of seven Office results, three offer the best depth agreement at their respective budgets. V5 reaches 82.01% at $5.49. V6 continues from V5 and reaches 82.63% at a cumulative $14.05. V3 reaches 83.53% at $55.56.</desc>
+<style>text{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:16px;fill:#475950}
+.axis{font-size:18px;fill:#223833;font-weight:600}.label{font-size:18px;fill:#243d59;font-weight:600}.green{fill:#11654f}
+</style>
+<rect width="840" height="460" fill="#f6f8f5"/>
+<text x="32" y="36" class="axis">Depth agreement within 5 cm</text>
+<path d="M420 29h56" stroke="#237d65" stroke-width="2.4" stroke-dasharray="6 4"/>
+<path d="M448 21l8 8-8 8-8-8Z" stroke="#f6f8f5" stroke-width="1.5" fill="#18775c"/>
+<text x="487" y="35">Pareto frontier</text>
+<circle cx="661" cy="29" r="6.5" fill="#375f88"/>
+<text x="678" y="35">Other results</text>
+<text x="69" text-anchor="end" y="346">74%</text><path d="M83 340H783" stroke="#d3ded8"/>
+<text x="69" text-anchor="end" y="290">76%</text><path d="M83 284H783" stroke="#d3ded8"/>
+<text x="69" text-anchor="end" y="234">78%</text><path d="M83 228H783" stroke="#d3ded8"/>
+<text x="69" text-anchor="end" y="178">80%</text><path d="M83 172H783" stroke="#d3ded8"/>
+<text x="69" text-anchor="end" y="122">82%</text><path d="M83 116H783" stroke="#d3ded8"/>
+<text x="69" text-anchor="end" y="66">84%</text><path d="M83 60H783" stroke="#d3ded8"/>
+<text x="83" text-anchor="middle" y="370">$0</text><path d="M83 60V340" stroke="#dce4de"/>
+<text x="183" text-anchor="middle" y="370">$10</text><path d="M183 60V340" stroke="#dce4de"/>
+<text x="283" text-anchor="middle" y="370">$20</text><path d="M283 60V340" stroke="#dce4de"/>
+<text x="383" text-anchor="middle" y="370">$30</text><path d="M383 60V340" stroke="#dce4de"/>
+<text x="483" text-anchor="middle" y="370">$40</text><path d="M483 60V340" stroke="#dce4de"/>
+<text x="583" text-anchor="middle" y="370">$50</text><path d="M583 60V340" stroke="#dce4de"/>
+<text x="683" text-anchor="middle" y="370">$60</text><path d="M683 60V340" stroke="#dce4de"/>
+<text x="783" text-anchor="middle" y="370">$70</text><path d="M783 60V340" stroke="#dce4de"/>
+<path d="M83 60V340H783" stroke="#809088" fill="none"/>
+<text x="433" y="405" class="axis" text-anchor="middle">Estimated model and GPU cost (USD)</text>
+<text x="433" y="438" text-anchor="middle">† V6 continued from the V5 checkpoint. Its $14.05 total includes V5.</text>
+<path d="M137.90 115.65H223.46V98.39H638.64V73.06H783" fill="none" stroke="#237d65" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="720.60" cy="229.42" r="7.5" fill="#375f88" stroke="#f6f8f5" stroke-width="2"/>
+<text x="735.60" y="235.42" text-anchor="start" class="label">V0</text>
+<circle cx="667.78" cy="277.68" r="7.5" fill="#375f88" stroke="#f6f8f5" stroke-width="2"/>
+<text x="652.78" y="283.68" text-anchor="end" class="label">V1</text>
+<circle cx="681.04" cy="80.87" r="7.5" fill="#375f88" stroke="#f6f8f5" stroke-width="2"/>
+<text x="694.04" y="96.87" class="label">V2</text>
+<circle cx="138.19" cy="151.37" r="7.5" fill="#375f88" stroke="#f6f8f5" stroke-width="2"/>
+<text x="153.19" y="164" class="label">V4</text>
+<path d="M137.90 106.65l9 9-9 9-9-9Z" stroke="#f6f8f5" stroke-width="1.5" fill="#18775c"/>
+<text x="153" y="137" class="label green">V5 · $5.49 / 82.01%</text>
+<path d="M223.46 89.39l9 9-9 9-9-9Z" stroke="#f6f8f5" stroke-width="1.5" fill="#18775c"/>
+<text x="223.46" y="82" text-anchor="middle" class="label green">V6† · $14.05 / 82.63%</text>
+<path d="M638.64 64.06l9 9-9 9-9-9Z" stroke="#f6f8f5" stroke-width="1.5" fill="#18775c"/>
+<text x="622" y="80" text-anchor="end" class="label green">V3 · $55.56 / 83.53%</text>
+</svg>

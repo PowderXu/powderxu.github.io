@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 333" width="900" height="333" role="img" aria-labelledby="title desc">
+<title id="title">Anonymous review of held-out views and estimated reconstruction cost</title>
+<desc id="desc">Mean scores on a scale from zero to ten. V6 scored 8.53 after two rounds of visual refinement. V5 scored 7.20 after depth alignment.</desc>
+<style>
+text{font:17px 'Helvetica Neue',Arial,sans-serif;fill:#3d5552;font-variant-numeric:tabular-nums}
+.strong{font-weight:650;fill:#1c3632}.num{font-size:20px;fill:#1a3952;font-weight:600;text-anchor:end}
+.axis{text-anchor:middle;font-size:16px}.accent{fill:#11684f}.name{font-size:18px}.muted{fill:#506563;font-size:16px}
+</style>
+<rect width="900" height="333" fill="#f6f8f5"/>
+
+<text x="25" y="37" class="strong">Workflow</text>
+<text x="278" y="37" class="strong">Mean visual score / 10</text>
+<text x="756" y="37" class="strong" text-anchor="end">Est. cost</text>
+<text x="872" y="37" class="strong" text-anchor="end">Time</text>
+<path d="M22 54H878 M22 110H878 M22 166H878 M22 222H878" stroke="#ccd9d3"/>
+<rect x="16" y="223" width="868" height="56" fill="#e0efe8"/>
+<g transform="translate(0 82)">
+<text x="25" y="6" class="strong name">V0</text>
+<text x="70" y="6" class="name">Adapted baseline</text>
+<rect x="278" y="-7" width="270" height="14" fill="#d5dfdd"/>
+<rect x="278" y="-7" width="193.50" height="14" fill="#385f86"/>
+<text x="623" y="7" class="num">7.17</text>
+<text x="756" y="7" class="num">$63.76</text>
+<text x="872" y="7" class="num">132:09</text>
+</g>
+<g transform="translate(0 138)">
+<text x="25" y="6" class="strong name">V4</text>
+<text x="70" y="6" class="name">Unified editor</text>
+<rect x="278" y="-7" width="270" height="14" fill="#d5dfdd"/>
+<rect x="278" y="-7" width="189.90" height="14" fill="#385f86"/>
+<text x="623" y="7" class="num">7.03</text>
+<text x="756" y="7" class="num">$5.52</text>
+<text x="872" y="7" class="num">44:19</text>
+</g>
+<g transform="translate(0 194)">
+<text x="25" y="6" class="strong name">V5</text>
+<text x="70" y="6" class="name">Depth alignment</text>
+<rect x="278" y="-7" width="270" height="14" fill="#d5dfdd"/>
+<rect x="278" y="-7" width="194.40" height="14" fill="#385f86"/>
+<text x="623" y="7" class="num">7.20</text>
+<text x="756" y="7" class="num">$5.49</text>
+<text x="872" y="7" class="num">43:44</text>
+</g>
+<g transform="translate(0 250)">
+<text x="25" y="6" class="strong name accent">V6</text>
+<text x="70" y="6" class="name accent">Visual refinement</text>
+<rect x="278" y="-7" width="270" height="14" fill="#d5dfdd"/>
+<rect x="278" y="-7" width="230.40" height="14" fill="#11684f"/>
+<text x="623" y="7" class="num accent">8.53</text>
+<text x="756" y="7" class="num accent">$14.05</text>
+<text x="872" y="7" class="num accent">72:21</text>
+</g>
+<text x="25" y="311" class="muted">Three held-out desk views  ·  Time in minutes and seconds  ·  V6 totals include V5 and both revisions</text>
+</svg>

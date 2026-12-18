@@ -1,107 +1,326 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What 2.45 Million Tokens Bought for the Whole Office | Fangze Xu</title>
-    <meta name="description" content="How I changed the way my 3D agents shared context and cut cached input from 85.53 million tokens to 2.28 million on the same Office scan." />
-    <link rel="icon" href="../../assets/favicon.svg" />
-    <link rel="stylesheet" href="../../home.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="home-header shell">
-      <a href="../../" class="site-name">Fangze Xu</a>
-      <nav aria-label="Main navigation">
-        <a href="../../#work">Work</a>
-        <a href="../">Blog</a>
-        <a href="../../assets/Fangze-Xu-Resume.pdf" download>Résumé</a>
-      </nav>
-      <a class="header-contact" href="mailto:fzgundam98@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
-    </header>
-    <main id="main" class="post shell">
-      <article>
-        <header>
-          <p class="byline">Fangze Xu · <time datetime="2026-12-15">December 15, 2026</time></p>
-          <h1>What 2.45 Million Tokens Bought for the Whole Office</h1>
-        </header>
-        <p>I built this study on <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent</a> by Huang et al. (2026). Their agent edits <code>Room.py</code> and compares Blender renders with photos from matching viewpoints. Both runs used the authors’ <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">public Office test scene</a>.</p>
-        <p>I kept that feedback loop and changed how agents share observations. My whole-room run used <strong>97.3% fewer cached input tokens</strong> than my Part 2 desk run.</p>
-
-        <h2 id="problem">1. Repeated context in object-level editing</h2>
-        <p>In <a href="../context-optimization-and-model-routing/">Part 2</a>, I adapted the authors’ <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">open-source implementation</a> for run B. I assigned each Sol worker one object. One window took 77 model responses to build and 103 to coordinate and review. A revision could bring back both the worker’s and the reviewer’s histories.</p>
-        <figure>
-          <a href="same-desk.jpg" aria-label="Enlarge the scan and both reconstructions">
-            <img src="same-desk.jpg" width="1902" height="762" alt="The photo shows a keyboard, wrist rest and mouse. The Part 2 preview omits all three. Part 3 includes them, but the mouse has a simplified shape." />
-          </a>
-          <figcaption><strong>Figure 1. Desk at held-out frame 22.</strong> The keyboard and mouse in LiteReality’s scan (left) are missing from my Part 2 preview (center). My Part 3 model (right) includes both.</figcaption>
-        </figure>
-
-        <h2 id="method">2. A shared inventory and one room editor</h2>
-        <p><strong>Survey.</strong> I held out frames 15, 20 and 22. From 56 unlabeled photos, GPT-6.3 Astra returned 180 object candidates and 676 observations in one response.</p>
-        <p><strong>Measurement.</strong> A script combined SAM 2.1 masks, depth and camera poses to record each object’s location, visible dimensions and source frames.</p>
-        <figure id="agent-context">
-          <a href="agent-context.png" aria-label="Enlarge the comparison of the two agent workflows">
-            <picture>
-              <source media="(max-width: 600px)" srcset="agent-context-mobile.png" width="1044" height="2712" />
-              <img src="agent-context.png" width="2112" height="1848" loading="lazy" alt="Four initial jobs in B used 29.15 million cached tokens for modeling and 36.43 million for coordination and review. In Part 3 a fresh editor read the inventory and checked its own renders. Total cached input fell from 85.53 million to 2.28 million tokens." />
-            </picture>
-          </a>
-          <figcaption><strong>Figure 2. Agent architecture.</strong> Solid arrows show data flow. Dashed arrows show feedback. Panel (a) covers four initial jobs. Totals include B’s retry. <a href="agent-context.pdf" download>Vector PDF</a>.</figcaption>
-        </figure>
-        <p><strong>Editing.</strong> A fresh Astra session read the inventory, RoomPlan layout and scan without loading the survey history. It placed four chairs in one Blender loop and checked them together in one render.</p>
-
-        <h2 id="efficiency">3. Token use, cost and runtime</h2>
-        <p>Two factors explain the drop in cached input. <strong>The number of responses fell 95.6%</strong> and cached tokens per response fell 39.0%. Uncached input per response rose from 2,277 to 2,983 tokens.</p>
-        <table aria-label="Token use, application cost and elapsed time for both runs">
-          <thead><tr><th scope="col">Full run</th><th scope="col">Part 2 B</th><th scope="col">Part 3</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Responses</th><td>938</td><td>41</td></tr>
-            <tr><th scope="row">Cached input</th><td>85.53M</td><td>2.28M</td></tr>
-            <tr><th scope="row">Uncached input</th><td>2.14M</td><td>122,306</td></tr>
-            <tr><th scope="row">Output</th><td>370,180</td><td>45,253</td></tr>
-            <tr><th scope="row">Total tokens</th><td>88.03M</td><td>2.45M</td></tr>
-            <tr><th scope="row">Application cost</th><td>$23.45</td><td>$3.70</td></tr>
-            <tr><th scope="row">Elapsed time</th><td>45m 36s</td><td>22m 52s</td></tr>
-          </tbody>
-        </table>
-        <p>Estimated application cost fell <strong>84.2%</strong>. GPU time on one AWS L40S brought Part 3 to <strong>$4.56</strong>. Counting the separate calibration tool adaptation raises the estimate to $5.82.</p>
-        <p class="byline">Application cost uses API-equivalent Codex rates plus image and search fees. Part 3 used my ChatGPT subscription with no paid API calls. Estimates exclude desktop development, idle time, storage and transfer.</p>
-        <p>The table reports my own measurements for Part 2 B and Part 3. The task, models and tools also changed, so the comparison cannot isolate the effect of architecture.</p>
-
-        <h2 id="quality">4. Reconstruction quality</h2>
-        <p>The reconstruction excluded clothing. After reopening the GLB in Blender, a script moved and reset each of the <strong>196 meshes</strong> without displacing any other mesh.</p>
-        <figure>
-          <a href="office.jpg" aria-label="Enlarge three views of the reconstructed office">
-            <img src="office.jpg" width="1902" height="882" loading="lazy" alt="The reconstructed desk, four chairs around the meeting table and the window wall, rendered from the same 3D file." />
-          </a>
-          <figcaption><strong>Figure 3. Three views of the same model.</strong> Frame 15 was held out. Frames 35 and 58 were available during modeling.</figcaption>
-        </figure>
-        <p><strong>Depth agreement.</strong> Across three held-out views, the mean share of high-confidence depth samples within 5 cm of the model rose from 80.21% to <strong>80.41%</strong> after fitting. <a href="camera-scores.csv" download>Per-camera results</a>.</p>
-        <p><strong>Object placement.</strong> A mesh passed if it projected within two pixels of its annotated location in both photos. Fitting raised the count from 51 to <strong>52 of 60</strong>.</p>
-        <figure>
-          <a href="heater-cord.png" aria-label="Enlarge the two projected heater cord measurements">
-            <img src="heater-cord.png" width="1842" height="605" loading="lazy" alt="In frames 19 and 21 the white projection of the cord misses both orange reference points, which fall on the carpet." />
-          </a>
-          <figcaption><strong>Figure 4. Heater cord localization.</strong> The projected cord (white) missed the reference marks (orange) by 10.4 and 2.8 pixels on a 192 × 256 grid. Both views were available to the editor.</figcaption>
-        </figure>
-        <p>A wall contributes thousands of depth samples. A misplaced cord barely affects that score, yet fails the object test.</p>
-        <p class="byline">In a separate five-object test, adding <a href="https://worldlabs.ai/blog/atlas-paper">Atlas</a> views did not improve mean silhouette overlap (IoU). Photos alone scored 0.656, full views 0.642 and crops 0.634, with one run each.</p>
-        <p><strong>Next experiment.</strong> Can one editor match the placement accuracy of object agents when both use the same inventory, model, tools and cameras?</p>
-
-        <p class="byline" id="references"><strong>References</strong><br />
-          Huang, Z., Li, Y., Chiu, J., Lyu, X., Zhou, M., Yao, Y., Lasenby, J., &amp; Wu, S. (2026). <cite>LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction</cite>. <a href="https://arxiv.org/abs/2610.01863">arXiv:2610.01863</a>.<br />
-          <a href="https://litereality.github.io/agent/">Project</a> · <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">Source code (28ffe1f)</a> · <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">Office scan (3f2ca5d)</a>
-        </p>
-      </article>
-    </main>
-    <footer class="home-footer shell">
-      <a href="../../">Fangze Xu</a>
-      <div>
-        <a href="https://github.com/PowderXu">GitHub ↗</a
-        ><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn ↗</a
-        ><a href="mailto:fzgundam98@gmail.com">Email ↗</a>
-      </div>
-    </footer>
-  </body>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Rethinking Agent Architecture for Cost-Efficient 3D Reconstruction | Fangze Xu</title>
+<meta content="Six reconstructions and two rounds of visual refinement on one Office scan. How task context, room editing and visual review changed token use, cost and geometric accuracy." name="description"/>
+<link href="../../assets/favicon.svg" rel="icon"/>
+<link href="../../home.css" rel="stylesheet"/>
+<link href="office-study.css" rel="stylesheet"/></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="home-header shell">
+<a class="site-name" href="../../">Fangze Xu</a>
+<nav aria-label="Main navigation">
+<a href="../../#work">Work</a>
+<a href="../../blog/">Blog</a>
+<a download="" href="../../assets/Fangze-Xu-Resume.pdf">Résumé</a>
+</nav>
+<a class="header-contact" href="mailto:fzgundam98@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+</header>
+<main class="post shell" id="main">
+<article><p class="byline">Fangze Xu · Reconstructing an Office, Part 3 · <time datetime="2026-12-18">December 18, 2026</time></p>
+<h1>Rethinking Agent Architecture for Cost‑Efficient 3D Reconstruction</h1>
+<p class="abstract"><strong>Abstract.</strong> We investigate how agent architecture and context management affect the cost, latency, and accuracy of 3D indoor reconstruction. Using six workflow variants based on <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent</a>, we evaluate context reduction, unified scene construction, geometric alignment, and visual refinement on the same Office scan. Compared with the adapted baseline, the refined workflow reduced estimated cost by <strong>78.0%</strong>, latency by <strong>45.2%</strong>, and token consumption by <strong>88.1%</strong>. The mean blind visual score improved from <strong>7.17 to 8.53</strong> across three held-out views, while both workflows passed 50 of 60 placement checks.</p>
+<h2 id="problem">1. How context grew over 146 responses</h2>
+<p class="lead">My baseline took <strong>146 model responses</strong> to build one office window. The revised workflow used <strong>143</strong> for the whole office, including two rounds of visual refinement.</p>
+<p>In <a href="../../blog/context-optimization-and-model-routing/">Part 2</a>, separate object jobs accumulated their own code, renders and feedback. How much of that history did each new edit need?</p>
+<p>In my adapted baseline (V0), the window job averaged <strong>35,709 cached input tokens</strong> per response over its first ten turns and <strong>149,545</strong> over its last ten. Cached input alone accounted for $6.31 of the window’s $9.03 model cost. Four object jobs consumed 61.8% of all tokens before room editing began.</p>
+<figure id="fig1"><img alt="The scan shows a keyboard, wrist rest and mouse. Part 2 omits all three. The first Part 3 run restores them, with a simplified mouse." src="same-desk.jpg"/><figcaption><strong>Figure 1. An early comparison with Part 2.</strong> This pilot run preceded the ablation study. It recovered the keyboard and mouse. Both models showed a lit monitor where the photograph showed a dark screen.</figcaption></figure>
+<h2 id="method">2. What the room editor receives</h2>
+<p><a href="https://arxiv.org/html/2610.01863v1#S3.SS2">Huang et al.</a> split reconstruction into two stages. During <strong>initialization</strong>, a layout agent organizes the scene. Coding agents or TRELLIS.2 build objects for the first <code>Room.py</code>. During <strong>authoring</strong>, the room editor renders the scene, compares it with the scan and revises the code.</p>
+<p>V1 added a visual survey. V2 combined SAM 2.1 masks, depth and camera poses to estimate object dimensions. I then changed the workflow in two steps.</p>
+<p><strong>V2 → V3 · Shorter context.</strong> V2 sent the full survey to every job. V3 sent each object worker up to eight nearby candidates and the room editor a compact measurement list. Both retained access to the full survey.</p>
+<p><strong>V3 → V4 · Unified editor.</strong> I passed the measured inventory, RoomPlan and source views directly to the room editor. It built the window, blinds and radiator in the same wall coordinates and checked their alignment in one render.</p>
+<figure id="fig2"><label class="zoom"><input type="checkbox"/> Enlarge and scroll horizontally</label><div class="chart" tabindex="0"><img alt="V2 and V3 keep four object coding jobs and a room editor. V3 narrows the evidence sent to each job. V4 gives a measured inventory to one editor that builds and revises the room." src="modeling-workflows.svg"/></div><figcaption><strong>Figure 2. Follow the window.</strong> V2 serves as the reference configuration because it includes the visual survey and 3D measurements shared by all three variants. The window had its own editing history in V3 and shared the room’s history in V4. Boxes count modeling responses. Costs include all calls and GPU time.</figcaption></figure>
+<h2 id="experiment">3. Cumulative Ablation Study</h2>
+<p>I ran <strong>V0–V5 independently</strong> from the <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">Office scan</a> and RoomPlan. Each run used GPT-6.3 Astra and 56 modeling frames, with no shared generated assets. I reserved frames 15, 20 and 22 for evaluation. <strong>V6 continued from V5.</strong></p>
+<p>V0 adapted the <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">published workflow</a> for my ChatGPT subscription. Separate API charges were <strong>$0</strong>. All dollar figures estimate usage at fixed rates.</p>
+<div class="tablewrap" id="table-1" tabindex="0"><table aria-label="Trials on Office, six independent runs and a continuation of V5">
+<thead>
+<tr>
+<th scope="col">Run</th>
+<th scope="col">Workflow</th>
+<th scope="col">Tokens</th>
+<th scope="col">Time</th>
+<th scope="col">Cost¹</th>
+<th scope="col">Depth²</th>
+<th scope="col">Placed³</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">V0</th>
+<td>Adapted baseline</td>
+<td>90.33M</td>
+<td>132:09</td>
+<td>$63.76</td>
+<td>77.95%</td>
+<td>50</td>
+</tr>
+<tr>
+<th scope="row">V1</th>
+<td>Visual survey</td>
+<td>85.11M</td>
+<td>127:07</td>
+<td>$58.48</td>
+<td>76.23%</td>
+<td>47</td>
+</tr>
+<tr>
+<th scope="row">V2</th>
+<td>3D measurements</td>
+<td>85.37M</td>
+<td>130:07</td>
+<td>$59.80</td>
+<td>83.25%</td>
+<td>51</td>
+</tr>
+<tr>
+<th scope="row">V3</th>
+<td>Shorter context</td>
+<td>77.57M</td>
+<td>125:33</td>
+<td>$55.56</td>
+<td>83.53%</td>
+<td>47</td>
+</tr>
+<tr>
+<th scope="row">V4</th>
+<td>Unified editor</td>
+<td>2.86M</td>
+<td>44:19</td>
+<td>$5.52</td>
+<td>80.74%</td>
+<td>51</td>
+</tr>
+<tr>
+<th scope="row">V5</th>
+<td>Depth alignment</td>
+<td>2.96M</td>
+<td>43:44</td>
+<td>$5.49</td>
+<td>82.01%</td>
+<td>49</td>
+</tr>
+<tr>
+<th scope="row">V6†</th>
+<td>Visual refinement</td>
+<td>10.77M</td>
+<td>72:21</td>
+<td>$14.05</td>
+<td>82.63%</td>
+<td>50</td>
+</tr>
+</tbody>
+</table></div>
+<p class="byline"><strong>Table 1. Six independent runs and one continuation.</strong><br/>
+<strong>† V6 resumed the frozen V5 checkpoint.</strong> Its tokens, time and cost include V5.<br/>
+Time includes queues and recovery (minutes and seconds). ¹ Model and GPU estimates. ² Mean depth agreement within 5 cm on three held-out views. ³ Placement checks passed out of 60.</p>
+<p><strong>What counted as a result?</strong> V0–V3 failed the original release checks. I exported the last usable scenes, rolling V3 back first. V4 and V5 used separate rebuild and geometry checks. The table measures time to each recorded export.</p>
+<h3 id="v2-v3">V2 → V3 · Shorter context</h3>
+<p>V3 saved <strong>$4.24 (7.1%)</strong> and <strong>4m 33s</strong>. Of 7.80 million tokens saved, cached input accounted for 7.70 million ($3.08). Depth agreement rose 0.28 percentage points.</p>
+<p>For the window, the first prompt shrank <strong>45.0%</strong> (43,412 to 23,871 bytes). The response count rose from 127 to 128. Total tokens fell just <strong>1.7%</strong>, from 14.53 million to 14.28 million. Both final turns carried about 164,000 cached tokens.</p>
+<p>The two table jobs diverged. <code>Table1</code> took 68 fewer responses and saved $4.26. <code>Table0</code> took 53 more and cost an extra $2.25.</p>
+<h3 id="v3-v4">V3 → V4 · Unified editor</h3>
+<p>V4 saved <strong>$50.04 (90.1%)</strong> and <strong>81m 14s</strong>. In V3, four object jobs took 532 responses before the room editor spent another 174. V4 used one survey response and 45 editor responses. Total usage fell by 74.71 million tokens. Reduced cached input alone saved $29.29.</p>
+<div class="tablewrap" tabindex="0"><table aria-label="Model and GPU cost in V2, V3 and V4 with savings between adjacent runs" class="role-costs">
+<thead>
+<tr>
+<th scope="col">Estimated cost</th>
+<th scope="col">V2</th>
+<th scope="col">V3</th>
+<th scope="col">V4</th>
+<th scope="col">Saved <span>V2→3</span></th>
+<th scope="col">Saved <span>V3→4</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Object jobs</th>
+<td>$34.48</td>
+<td>$31.88</td>
+<td>—</td>
+<td>$2.60</td>
+<td>$31.88</td>
+</tr>
+<tr>
+<th scope="row">Room editor</th>
+<td>$16.59</td>
+<td>$14.79</td>
+<td>$3.03</td>
+<td>$1.79</td>
+<td>$11.76</td>
+</tr>
+<tr>
+<th scope="row">Survey and other calls</th>
+<td>$3.88</td>
+<td>$4.20</td>
+<td>$0.84</td>
+<td>−$0.32</td>
+<td>$3.36</td>
+</tr>
+<tr>
+<th scope="row"><strong>Model subtotal</strong></th>
+<td><strong>$54.94</strong></td>
+<td><strong>$50.87</strong></td>
+<td><strong>$3.86</strong></td>
+<td><strong>$4.07</strong></td>
+<td><strong>$47.01</strong></td>
+</tr>
+<tr>
+<th scope="row">L40S time</th>
+<td>$4.86</td>
+<td>$4.69</td>
+<td>$1.66</td>
+<td>$0.17</td>
+<td>$3.04</td>
+</tr>
+<tr>
+<th scope="row"><strong>Total</strong></th>
+<td><strong>$59.80</strong></td>
+<td><strong>$55.56</strong></td>
+<td><strong>$5.52</strong></td>
+<td><strong>$4.24</strong></td>
+<td><strong>$50.04</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p class="byline"><strong>Table 2. Savings by role.</strong> The dash marks work the room editor absorbed. Negative savings indicate higher costs. I calculated differences before rounding.</p>
+<p><strong>The $50.04 covers several changes.</strong> V4 skipped six reference images and two TRELLIS.2 chair jobs. I also showed the editor a live cost estimate, set an eight-minute target for the first export and changed the acceptance checks. Depth agreement fell 2.80 percentage points even as four more placements passed.</p>
+<h3 id="v4-v5">V4 → V5 · Depth alignment</h3>
+<p>V4 and V5 built different scenes, so I measured V5 before and after alignment. Adjusting positions and orientations against scan depth raised agreement <strong>from 76.13% to 82.01%</strong>. It took 29.8 seconds, $0.019 in compute and zero model tokens. The webcam, mouse, white block and portable heater moved within tolerance.</p>
+<figure id="fig3"><label class="zoom"><input type="checkbox"/> Enlarge and scroll horizontally</label><div class="chart" tabindex="0"><img alt="The Pareto frontier rises from V5 ($5.49, 82.01%) to V6 ($14.05 including V5, 82.63%) and V3 ($55.56, 83.53%)." src="cost-depth.svg"/></div><figcaption><strong>Figure 3. Cost and depth agreement.</strong> The dashed line traces the best depth agreement observed within each budget. V6 came within 0.90 percentage points of V3 at about a quarter of the cost.</figcaption></figure>
+<h3 id="v5-v6">V5 → V6 · Visual refinement</h3>
+<p id="v0-v5">V5 cost <strong>$5.49</strong> and took <strong>43m 44s</strong>, including 20m 07s in the evaluation queue. Its geometry checks missed a dark courtyard outside a sunlit window. How much would it cost to catch errors like that?</p>
+<p>I gave each independent reviewer ten pairs of photographs and renders from the modeling frames. The editor revised the scene twice. After each edit, I rebuilt the room and checked depth and 55 support relationships. The first edit triggered three support warnings, including a mouse 5 mm below the desk. The second cleared all three.</p>
+<figure id="fig4"><label class="zoom"><input type="checkbox"/> Enlarge and scroll horizontally</label><div class="chart" tabindex="0"><img alt="V0 used four object workers and a room editor. V5 used one room editor and depth alignment. Starting from V5, three reviews and two editing rounds added $7.49 in model use, bringing V6 to $11.34." src="workflow.svg"/></div><figcaption><strong>Figure 4. Model costs.</strong> Refinement added $7.49 to V5, bringing the total to $11.34 before GPU time. Totals use unrounded amounts.</figcaption></figure>
+<div class="tablewrap" tabindex="0"><table aria-label="Context, output and GPU costs in V0, V5 and V6">
+<thead>
+<tr>
+<th scope="col">Estimated cost</th>
+<th scope="col">V0</th>
+<th scope="col">V5</th>
+<th scope="col">V6 total</th>
+<th scope="col">V0 − V6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Cached input</th>
+<td>$35.35</td>
+<td>$1.12</td>
+<td>$4.10</td>
+<td>$31.25</td>
+</tr>
+<tr>
+<th scope="row">Fresh input</th>
+<td>$13.69</td>
+<td>$0.98</td>
+<td>$3.34</td>
+<td>$10.34</td>
+</tr>
+<tr>
+<th scope="row">Output</th>
+<td>$9.79</td>
+<td>$1.76</td>
+<td>$3.90</td>
+<td>$5.89</td>
+</tr>
+<tr>
+<th scope="row">L40S time</th>
+<td>$4.94</td>
+<td>$1.63</td>
+<td>$2.70</td>
+<td>$2.23</td>
+</tr>
+<tr>
+<th scope="row"><strong>Total</strong></th>
+<td><strong>$63.76</strong></td>
+<td><strong>$5.49</strong></td>
+<td><strong>$14.05</strong></td>
+<td><strong>$49.71</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p class="byline"><strong>Table 3. Model and GPU costs.</strong> Including GPU time, refinement added $8.56. Editing used 98.9% of the extra tokens. Anonymous scoring is separate.</p>
+<p><strong>Cached input accounted for $31.25 of the $49.71 saved from V0 to V6.</strong> Total token use fell 88.1%, from 90.33 million to 10.77 million.</p>
+<h2 id="quality">4. Did the cheaper workflow preserve quality?</h2>
+<p>I reopened the exported GLBs and rendered them with identical lighting and the original camera settings. All three held-out views face the desk.</p>
+<figure id="fig5"><fieldset class="frames"><legend>Compare camera views</legend><input checked="" id="f15" name="view" type="radio"/><label for="f15">Frame 15</label><input id="f20" name="view" type="radio"/><label for="f20">Frame 20</label><input id="f22" name="view" type="radio"/><label for="f22">Frame 22</label><input id="f12" name="view" type="radio"/><label for="f12">Frame 12</label><input id="f24" name="view" type="radio"/><label for="f24">Frame 24</label><input id="f35" name="view" type="radio"/><label for="f35">Frame 35</label><input id="f47" name="view" type="radio"/><label for="f47">Frame 47</label><input id="f58" name="view" type="radio"/><label for="f58">Frame 58</label><div class="camera frame15"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 15, Photograph" decoding="async" loading="lazy" src="views/frame-15-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 15, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-15-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 15, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-15-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 15, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-15-v6.png"/></div></div></div><div class="camera-note">Held out<span>Depth agreement   V0 79.36%  ·  V5 79.27%  ·  V6 80.53%</span></div></div>
+<div class="camera frame20"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 20, Photograph" decoding="async" loading="lazy" src="views/frame-20-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 20, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-20-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 20, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-20-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 20, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-20-v6.png"/></div></div></div><div class="camera-note">Held out<span>Depth agreement   V0 79.52%  ·  V5 82.22%  ·  V6 82.53%</span></div></div>
+<div class="camera frame22"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 22, Photograph" decoding="async" loading="lazy" src="views/frame-22-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 22, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-22-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 22, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-22-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 22, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-22-v6.png"/></div></div></div><div class="camera-note">Held out<span>Depth agreement   V0 74.96%  ·  V5 84.54%  ·  V6 84.83%</span></div></div>
+<div class="camera frame12"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 12, Photograph" decoding="async" loading="lazy" src="views/frame-12-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 12, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-12-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 12, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-12-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 12, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-12-v6.png"/></div></div></div><div class="camera-note">Used for modeling<span>Depth agreement   V0 76.36%  ·  V5 79.28%  ·  V6 79.87%</span></div></div>
+<div class="camera frame24"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 24, Photograph" decoding="async" loading="lazy" src="views/frame-24-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 24, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-24-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 24, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-24-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 24, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-24-v6.png"/></div></div></div><div class="camera-note">Used for modeling<span>Depth agreement   V0 89.06%  ·  V5 86.22%  ·  V6 86.69%</span></div></div>
+<div class="camera frame35"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 35, Photograph" decoding="async" loading="lazy" src="views/frame-35-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 35, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-35-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 35, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-35-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 35, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-35-v6.png"/></div></div></div><div class="camera-note">Used for modeling<span>Depth agreement   V0 79.41%  ·  V5 80.45%  ·  V6 80.47%</span></div></div>
+<div class="camera frame47"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 47, Photograph" decoding="async" loading="lazy" src="views/frame-47-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 47, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-47-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 47, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-47-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 47, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-47-v6.png"/></div></div></div><div class="camera-note">Used for modeling<span>Depth agreement   V0 70.94%  ·  V5 74.12%  ·  V6 73.18%</span></div></div>
+<div class="camera frame58"><div class="camgrid"><div class="col"><b>Photograph</b><div class="upright"><img alt="Office frame 58, Photograph" decoding="async" loading="lazy" src="views/frame-58-photo.jpg"/></div></div><div class="col"><b>V0 · Adapted baseline</b><div class="upright"><img alt="Office frame 58, V0 · Adapted baseline" decoding="async" loading="lazy" src="views/frame-58-v0.png"/></div></div><div class="col"><b>V5 · Depth alignment</b><div class="upright"><img alt="Office frame 58, V5 · Depth alignment" decoding="async" loading="lazy" src="views/frame-58-v5.png"/></div></div><div class="col"><b>V6 · Visual refinement</b><div class="upright"><img alt="Office frame 58, V6 · Visual refinement" decoding="async" loading="lazy" src="views/frame-58-v6.png"/></div></div></div><div class="camera-note">Used for modeling<span>Depth agreement   V0 80.03%  ·  V5 71.10%  ·  V6 72.52%</span></div></div></fieldset><figcaption><strong>Figure 5. Same-camera comparison.</strong> Look at the window in frame 15, the radiator grille in frame 20 and the monitor in frame 22. All three reconstructions missed the dark screen.</figcaption></figure>
+<h3 id="geometry">Geometry and object placement</h3>
+<div class="tablewrap" tabindex="0"><table aria-label="Geometry and appearance before and after visual refinement">
+<thead>
+<tr>
+<th scope="col">Measure</th>
+<th scope="col">V0</th>
+<th scope="col">V5</th>
+<th scope="col">V6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Held-out depth within 5 cm</th>
+<td>77.95%</td>
+<td>82.01%</td>
+<td><strong>82.63%</strong></td>
+</tr>
+<tr>
+<th scope="row">Structural similarity</th>
+<td>0.387</td>
+<td>0.396</td>
+<td><strong>0.407</strong></td>
+</tr>
+<tr>
+<th scope="row">Peak signal-to-noise ratio</th>
+<td><strong>14.17 dB</strong></td>
+<td>12.56 dB</td>
+<td>13.95 dB</td>
+</tr>
+<tr>
+<th scope="row">Placement on modeling views</th>
+<td>50/60</td>
+<td>49/60</td>
+<td>50/60</td>
+</tr>
+</tbody>
+</table></div>
+<p class="byline"><strong>Table 4. Geometry and appearance.</strong> The first three metrics average the held-out views. Placement uses 60 landmarks on modeling frames, excluding clothing.</p>
+<p><strong>Both V0 and V6 passed 50 of 60 placement checks.</strong> Seven improved and seven regressed. V6 passed the checks for the monitor cables and three hooks but missed the flask and two photographs. A pass required a mesh within two pixels of the target in both annotated views on a 192 × 256 grid.</p>
+<p>Compared with V0, V6 improved depth agreement on all three held-out views. On modeling frame 58, facing the shelves, it fell from 80.03% to 72.52%.</p>
+<h3 id="blind-review">Anonymous visual assessment</h3>
+<p>Two GPT-6.3 Astra sessions compared anonymized renders with held-out photographs in opposite display orders. They scored shape, placement, completeness, materials and lighting, and fine detail equally.</p>
+<figure id="fig6"><label class="zoom"><input type="checkbox"/> Enlarge and scroll horizontally</label><div class="chart" tabindex="0"><img alt="V6 had the highest mean visual score at 8.53. V5 had the lowest estimated cost at $5.49." src="visual-review.svg"/></div><figcaption><strong>Figure 6. Mean visual score out of ten.</strong> Panel II compared V0, V4, V5 and V6. The earlier panel included V3 in place of V0.</figcaption></figure>
+<p><strong>V5 scored 7.20, close to V0’s 7.17.</strong> V6 scored <strong>8.53</strong>. The largest gains over V5 came in materials and lighting (6.00 to 7.67) and fine detail (6.67 to 8.33).</p>
+<p><strong>V6 still failed the release check.</strong> The release reviewer checked the scene against an inventory and scored it 7.5/10, below the 8.0 threshold. Twelve issues remained, including exterior detail, lighting and furniture silhouettes.</p>
+<h2 id="discussion">Discussion</h2>
+<p><strong>Shorter prompts left most of the editing history intact.</strong> From V2 to V3, the window’s initial prompt shrank 45%, yet the job used only 1.7% fewer tokens. By the last turn, both versions still carried about 164,000 cached tokens. The next question is which earlier renders, edits and findings the agent needs to keep.</p>
+<p><strong>The larger savings came with a change in workflow.</strong> V3 cost 7.1% less than V2 across the office. In V4, the room editor also built the objects. Cost fell a further 90.1% and the run finished 81 minutes sooner. Lower cached input accounted for $29.29 of the $50.04 difference. With one run per version and simultaneous changes to tools and release checks, I cannot isolate the editor’s contribution.</p>
+<p><strong>Depth agreement captured only part of the improvement.</strong> Two rounds of visual refinement cost an extra $8.56 and took 28m 38s. From V5 to V6, depth agreement rose 0.62 percentage points (Figure 3), while the blind visual score rose 1.33 points out of ten (Figure 6). A window can have the right dimensions and still show a dark courtyard in daylight. That makes lighting a useful target for the next local edit. All three held-out views faced the desk, and the editor and judges used the same model family.</p>
+<h2 id="next-steps">Next Steps</h2>
+<p><strong>Isolate the savings.</strong> Vary context, object assignment and generation tools separately under identical release checks.</p>
+<p><strong>Test local refinement.</strong> Give editors the same V5 scene and findings. Compare whole-room context with the affected objects, their supports and relevant views. Count fixes and regressions.</p>
+<p><strong>Test other rooms.</strong> Repeat the runs with independent human ratings and held-out views in every area. Compare cost and elapsed time at matched accuracy.</p>
+<h2 id="references">References and data</h2>
+<p class="byline"><strong>Accounting.</strong> Rates per million tokens were $8 for fresh input, $0.40 for cached input and $40 for output. L40S time cost $2.24208 per hour. The two anonymous panels cost an estimated $0.74 and $0.69 separately. Estimates exclude development, subscription fees, storage, transfers and idle time outside runs.</p>
+<p class="byline">Huang, Z., Li, Y., Chiu, J., Lyu, X., Zhou, M., Yao, Y., Lasenby, J., &amp; Wu, S. (2026). <a href="https://arxiv.org/abs/2610.01863">LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction</a>. <a href="https://litereality.github.io/agent/">Project</a> · <a href="https://github.com/LiteReality/LiteReality-Agent/tree/28ffe1fd4a1b03c93f1877a33a8bc9b806f72fe1">Source code, 28ffe1f</a> · <a href="https://github.com/LiteReality/example-scans/tree/3f2ca5d618fe86b264716200baea19ae0aea0d49/office_room">Office scan, 3f2ca5d</a></p>
+<p class="byline">Xu, F. (2026). <a href="../../blog/context-optimization-and-model-routing/">What 57 Million Extra Tokens Bought on One Office Desk</a>. Part 2.</p>
+<p class="byline"><a download="office-runs.csv" href="office-runs.csv">Run measurements</a> · <a download="office-roles.csv" href="office-roles.csv">Usage by role</a> · <a download="office-depth.csv" href="office-depth.csv">Depth by camera</a> · <a download="office-placement.csv" href="office-placement.csv">Placement by object</a> · <a download="office-continuation.csv" href="office-continuation.csv">V6 and review costs</a> · <a download="office-visual-review.csv" href="office-visual-review.csv">Anonymous ratings</a></p></article>
+</main>
+<footer class="home-footer shell">
+<a href="../../">Fangze Xu</a>
+<div>
+<a href="https://github.com/PowderXu">GitHub ↗</a><a href="https://www.linkedin.com/in/fangze-xu-828b0017a/">LinkedIn ↗</a><a href="mailto:fzgundam98@gmail.com">Email ↗</a>
+</div>
+</footer>
+</body>
 </html>

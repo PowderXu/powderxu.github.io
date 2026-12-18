@@ -1,0 +1,110 @@
+.post {max-width: min(755px,92%);line-height:1.72;}
+.post h1 {font-size:clamp(2.23rem,4.45vw,3.6rem);margin-bottom:1.5rem;letter-spacing:-.045em}
+.post h2 {font-size:clamp(1.45rem,2.35vw,1.85rem);margin-top:2.05em}
+.post .lead{font-size:1.22em;line-height:1.5;letter-spacing:-.017em;color:var(--ink)}
+.post .abstract {padding: .1em 0 .1em 1.15em;border-left:2px solid var(--mint);margin-top:1.45em;font-size:.96em}
+.post strong {color:var(--ink);font-weight:600}
+.post .lead strong {color:var(--accent)}
+.post code {font-family:var(--mono);font-size:.91em}
+.post .byline,.post figcaption{line-height:1.6; font-size:.91rem}
+.post figcaption strong,.post .byline strong{color:#d7e0dc}
+.post figure {margin: 2em 0}
+.post .tablewrap {overflow:auto;margin-block:1.35em 1em}
+.post table {margin:0;font-size:.89em;line-height:1.45}
+.post table thead {color:var(--ink)}
+.post table th, .post table td {white-space:nowrap;padding:.7em .55em}
+.post table tbody th {font-weight:500}
+.post table[aria-label^='Trials'] tr>:nth-child(2){text-align:left}
+.post table[aria-label^='Trials'] tr:last-child>* {color:var(--accent);background:rgba(203,236,157,.055)}
+#table-1 tbody tr:last-child {border-top:2px solid #80968a}
+.post .chart {overflow:auto;border-radius:5px}
+.post .zoom{display:none}
+@media screen and (max-width:770px){
+.post .zoom{display:flex;align-items:center;gap:.35rem;color:var(--mint);font-size:.85rem;cursor:pointer;padding:.35rem 0}
+.post .zoom input{accent-color:var(--accent)}
+.post .zoom:has(input:checked)+.chart img{width:755px;min-width:755px}
+}
+.post .frames {min-width:0;border:0;padding:0;margin:0;font-size: .88rem;text-align:center}
+.frames legend,.frames input {position:absolute;width:1px;height:1px;opacity:0}
+.frames label{display:inline-block;color:var(--muted);padding:.42em .86em;cursor:pointer;border-bottom:2px solid var(--line);font-weight:500}
+.frames label:hover {color:var(--ink)}
+.frames input:checked+label{color:var(--accent);border-color:var(--accent)}
+.frames input:focus-visible+label{outline:2px solid var(--accent)}
+.frames .camera{display:none;margin-top:.8rem}
+#f22:checked~.frame22,#f15:checked~.frame15,#f20:checked~.frame20,#f58:checked~.frame58 {display:block}
+.camgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem}
+.camgrid .col {min-width:0}
+.camgrid b{font-weight:500;display:block;padding-bottom:.4em}
+.camgrid .col:last-child b{color:var(--mint)}
+.camgrid .upright{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:3px}
+.post .upright img {position:absolute;inset:50% auto auto 50%;width:133.3333333%;max-width:none;transform:translate(-50%,-50%) rotate(90deg);height:auto;image-orientation:none;border-radius:0}
+.camera-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .8em;margin-top:.5rem;padding-bottom:.5rem;font-size:.95em;color:var(--mint);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(min-width:960px){.post #fig5{width:914px;margin-inline:calc((100% - 914px)/2)}.post #fig5 figcaption{max-width:755px;margin-inline:auto}}
+@media(max-width:780px){.post{width:91%}.post table th,.post table td{padding-inline:.4em}.post .tablewrap:first-of-type {font-size:.93em}}
+@media(max-width:530px){.post h1 {font-size:8.45vw;line-height:1.11}.post .lead{font-size:1.12em}.post .frames{font-size: .76rem}.frames label{padding:.7em .62em}.post .byline,.post figcaption{font-size:.865rem}.post .camgrid{gap:.15rem}.post #fig5 .camera-note{justify-content:center}.post .abstract{padding-left:.85em}
+.post table[aria-label^='Trials'] {font-size:.92em}.post table[aria-label^='Trials'] thead{display:none}
+.post table[aria-label^='Trials'] tr{display:grid;grid-template-columns:repeat(5,1fr);padding:.6em 0;border-top:1px solid var(--line);gap:.26em}
+.post table[aria-label^='Trials'] tr>*{text-align:left;border:none;padding:0}
+.post table[aria-label^='Trials'] tr>:nth-child(2){grid-column:span 4;color:var(--ink);font-weight:500}
+.post table[aria-label^='Trials'] td:nth-child(n+3):before{display:block;color:var(--muted);font-size:.77em}
+.post table[aria-label^='Trials'] td:nth-child(3):before{content:'Tokens'}
+.post table[aria-label^='Trials'] td:nth-child(4):before{content:'Time'}
+.post table[aria-label^='Trials'] td:nth-child(5):before{content:'Cost¹'}
+.post table[aria-label^='Trials'] td:nth-child(6):before{content:'Depth²'}
+.post table[aria-label^='Trials'] td:nth-child(7):before{content:'Placed³'}
+}
+@media(max-width:380px){.post table[aria-label^='Context']{font-size:.79em}}
+@media print{.home-header,.home-footer,.frames label{display:none}.post{width:100%;max-width:none;font-size:10.5pt;margin:0}.post #fig5{width:100%;margin-inline:0}
+body,.post,.post * {color:#182825!important;background:white!important} .post h1{font-size:28pt} .post h2 {font-size:16pt;break-after:avoid}.post figure,.post .tablewrap,.post tr{break-inside:avoid}.post a{text-decoration:none}}
+
+
+.post h3{margin:1.8em 0 .75em;color:var(--ink);font-size:1.28em;line-height:1.28;letter-spacing:-.02em}
+
+.post .role-costs th:nth-child(n+5),.post .role-costs td:nth-child(n+5){background:rgba(138,222,191,.055);color:var(--mint)}
+.post .role-costs tbody tr:last-child strong{color:var(--accent)}
+.post h3{scroll-margin-top:1.5rem;text-wrap:balance}
+.post #v2-v3+p strong,.post #v3-v4+p strong{color:var(--accent)}
+@media (min-width:960px){
+  .post #fig2{width:900px;margin-inline:calc((100% - 900px)/2)}
+  .post #fig2 figcaption{max-width:755px;margin-inline:auto}
+}
+@media(max-width:765px){
+  .post .role-costs{font-size:.85em}
+  .post .role-costs th,.post .role-costs td{padding-inline:.24em}
+}
+@media(min-width:531px) and (max-width:680px){.post table[aria-label^="Trials"]{font-size:.83em}}
+@media(max-width:360px){.post table[aria-label^="Paired"] tr>:first-child{white-space:normal}}
+@media(max-width:660px){
+  .post .role-costs tr{display:grid;grid-template-columns:repeat(3,1fr) repeat(2,1.18fr)}
+  .post .role-costs tr>:first-child{grid-column:1/-1;border-bottom:0;padding:.48em 0 .1em}
+  .post .role-costs tr>:nth-child(n+2){font-variant-numeric:tabular-nums;text-align:center;padding:.4em 0 .5em}
+  .post .role-costs thead th{white-space:normal}
+  .post .role-costs thead tr>:first-child{position:absolute;clip-path:inset(100%)}
+  .post .role-costs thead tr{align-items:end}
+  .post .role-costs thead th span{display:block}
+}
+@media(max-width:530px){.post h3{font-size:1.2em}.post .role-costs{font-size:.82em}}
+@media print{.post #fig2{width:100%;margin-inline:0}}
+
+#f12:checked~.frame12,#f24:checked~.frame24,#f35:checked~.frame35,#f47:checked~.frame47{display:block}
+.post #fig5 .camgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.post #fig5 .frames label{padding-inline:.65em}
+.post #fig5 .frames label[for=f12]{margin-left:1.1em}
+.post #fig6 .chart{background:#f6f8f5}
+.post table[aria-label^="Context"] tr:last-child strong,.post #v0-v6+p strong{color:var(--accent)}
+@media(min-width:1080px){
+.post #fig5{width:1032px;margin-inline:calc((100% - 1032px)/2)}
+}
+@media(max-width:760px){
+.post #fig5 .camgrid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:.75rem;column-gap:.45rem}
+.post #fig5 .frames label{width:24%;padding-inline:0}
+.post #fig5 .frames label[for=f12]{margin-left:0}
+.post #fig5 .camera-note{justify-content:center;gap:.1em 1em}
+}
+@media(max-width:475px){
+.post table[aria-label^="Context"],.post table[aria-label^="Geometry"]{font-size:.8em}
+.post table[aria-label^="Context"] th,.post table[aria-label^="Context"] td,.post table[aria-label^="Geometry"] th,.post table[aria-label^="Geometry"] td{padding-inline:.22em}
+.post table[aria-label^="Context"] th:first-child,.post table[aria-label^="Geometry"] th:first-child{white-space:normal}
+.post #fig5 .camera-note span{display:block}
+}
+@media print{.post #fig5{width:100%;margin-inline:0}}

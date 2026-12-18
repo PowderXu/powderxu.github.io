@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 782" width="840" height="782" role="img" aria-labelledby="t d">
+<title id="t">Office reconstruction workflows and estimated model costs for V0, V5 and V6</title>
+<desc id="d">V0 used separate object workers and a room editor for $58.82. V5 used one room editor and depth alignment for $3.86. Starting from the V5 checkpoint, three independent reviews and two editing rounds added 93 responses and $7.49. V6 used 143 responses and $11.34 in total, including V5. These estimates exclude GPU time.</desc>
+<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#455751" d="M0 0 7 3.5 0 7Z"/></marker>
+ <style>
+ text{font-family:Inter,'Helvetica Neue',Arial,sans-serif;fill:#172d2b;font-size:18px}
+ .bold{font-weight:650}.sub{font-size:16px;fill:#485a54}.center{text-anchor:middle}.right{text-anchor:end}
+ .total{font-size:18px;font-weight:600}.label{font-size:21px;font-weight:650}
+ .flow{marker-end:url(#arrow);fill:none;stroke:#455751;stroke-width:1.9}
+ .repeat{stroke-dasharray:6 5}
+ .obj{fill:#e2ecf6;stroke:#7492b0;stroke-width:1.25}.room{fill:#d5eee5;stroke:#54917d;stroke-width:1.25}
+ .tool{fill:#fff;stroke:#9daea7;stroke-width:1.25}
+ </style>
+</defs>
+<rect width="840" height="782" fill="#f6f8f5"/>
+<text x="27" y="39" class="label">a   V0 · Adapted baseline</text>
+<text x="812" y="39" class="total right" style="fill:#385f86">902 responses  ·  $58.82</text>
+<rect class="obj" x="28" y="91" width="324" height="94" rx="6"/>
+<rect class="obj" x="437" y="91" width="375" height="94" rx="6"/>
+<g class="center">
+ <text x="190" y="121" class="bold">Four object coding jobs</text>
+ <text x="190" y="146">558 responses  ·  $33.07</text>
+ <text x="190" y="170" class="sub">55.00M cached input tokens</text>
+ <text x="624" y="121" class="bold">Room editing and review</text>
+ <text x="624" y="146">296 responses  ·  $22.04</text>
+ <text x="624" y="170" class="sub">32.30M cached input tokens</text>
+ <text x="395" y="127" class="sub">Seed</text>
+</g>
+<path d="M352 138 H434" class="flow"/>
+<path d="M285 91 V67 H94 V89" class="flow repeat"/>
+<path d="M721 91 V67 H529 V89" class="flow repeat"/>
+<text x="28" y="214" class="sub">Other calls</text>
+<text x="122" y="214" class="sub">48 responses for images and supporting tasks  ·  $3.71</text>
+<path stroke="#c6d1ca" d="M28 237 H812"/>
+<text x="27" y="274" class="label">b   V5 · Depth alignment</text>
+<text x="812" y="274" class="total right" style="fill:#13745d">50 responses  ·  $3.86</text>
+<rect x="28" y="329" width="138" height="98" rx="6" class="room"/>
+<rect x="201" y="329" width="171" height="98" rx="6" class="tool"/>
+<rect x="408" y="329" width="228" height="98" rx="6" class="room"/>
+<rect x="671" y="329" width="141" height="98" rx="6" class="tool"/>
+<path d="M166 378H198" class="flow"/><path d="M372 378H405" class="flow"/><path d="M636 378H668" class="flow"/>
+<path d="M588 329V302H457V327" class="flow repeat"/>
+<g class="center">
+ <text x="97" y="360" class="bold">Survey</text>
+ <text x="97" y="385">1 response</text>
+ <text x="97" y="410" class="sub">$0.94</text>
+ <text x="287" y="360" class="bold">Inventory</text>
+ <text x="287" y="385" class="sub">Source views</text>
+ <text x="287" y="410" class="sub">3D measurements</text>
+ <text x="522" y="360" class="bold">Fresh room editor</text>
+ <text x="522" y="385">49 responses  ·  $2.91</text>
+ <text x="522" y="410" class="sub">2.79M cached tokens</text>
+ <text x="741" y="360" class="bold">Align to depth</text>
+ <text x="741" y="385" class="sub">0 model calls</text>
+ <text x="741" y="410" class="sub">$0.00</text>
+</g>
+<path stroke="#c6d1ca" d="M28 454 H812"/>
+<text x="27" y="491" class="label">c   V6 · Visual refinement</text>
+<text x="812" y="491" class="total right" style="fill:#13745d">Cumulative · 143 responses · $11.34</text>
+<rect x="28" y="546" width="148" height="98" rx="6" class="tool"/>
+<rect x="209" y="546" width="205" height="98" rx="6" class="obj"/>
+<rect x="447" y="546" width="171" height="98" rx="6" class="room"/>
+<rect x="651" y="546" width="161" height="98" rx="6" class="tool"/>
+<path d="M176 595H206" class="flow"/>
+<path d="M414 595H444" class="flow"/>
+<path d="M618 595H648" class="flow"/>
+<path d="M732 546V520H312V543" class="flow repeat"/>
+<g class="center">
+ <text x="522" y="514" class="sub">Review after each edit</text>
+ <text x="102" y="587" class="bold">V5 checkpoint</text>
+ <text x="102" y="613" class="sub">Aligned scene</text>
+ <text x="312" y="577" class="bold">Independent review</text>
+ <text x="312" y="602">3 reviews · $0.89</text>
+ <text x="312" y="627" class="sub">Photos vs. renders</text>
+ <text x="532" y="577" class="bold">Room editor</text>
+ <text x="532" y="602">90 responses</text>
+ <text x="532" y="627" class="sub">2 edits · $6.59</text>
+ <text x="732" y="577" class="bold">Render &amp; check</text>
+ <text x="732" y="602" class="sub">55 support checks</text>
+ <text x="732" y="627" class="sub">Depth agreement</text>
+</g>
+<rect x="28" y="667" width="148" height="42" rx="6" class="tool"/>
+<text x="102" y="694" class="bold center">V6 GLB</text>
+<path d="M312 644V688H179" class="flow"/>
+<text x="812" y="694" class="total right" style="fill:#13745d">Added to V5 · 93 responses · +$7.49</text>
+<path stroke="#c6d1ca" d="M28 729H812"/>
+<path d="M28 754H71" class="flow"/><text x="83" y="760" class="sub">Scene or findings</text>
+<path d="M260 754H303" class="flow repeat"/><text x="315" y="760" class="sub">Revision loop</text>
+<text x="812" y="760" class="sub right">Estimated model cost (USD) · GPU time excluded</text>
+</svg>

@@ -1,0 +1,481 @@
+run,landmark,frame_a,frame_b,gap_a_px,gap_b_px,passes_both_at_2px,mesh_names
+V0,desk,11,12,0.34558180993620147,0.4215400128783851,1,T_Feet_and_Guides | Worktop_Lift
+V0,swivel,11,58,0.5546643746003842,0.4105279116723275,1,geometry_0.004
+V0,monitor,14,11,0.28563264269218946,0.341265137960087,1,Ultrawide display • assembly
+V0,camera,14,12,0.3177525001050255,1.7377610914879362,1,Clip webcam • assembly
+V0,laptop,11,13,0.488979190898624,0.6522954694195242,1,Open aluminium laptop • assembly
+V0,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,Full size keyboard • assembly
+V0,mouse,14,21,0.5434268789939805,0.13155813050724274,1,Wireless mouse • assembly
+V0,mat,19,21,0.23343349920780984,0.43371861079089635,1,Dark mouse pad • assembly
+V0,rest,14,21,0.6167196844240046,0.194891288013679,1,Beech palm rest • assembly
+V0,puck,19,21,0.5545868250894106,0.46701857706049166,1,Volume dial • assembly
+V0,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,Steel rim travel tumbler • assembly
+V0,flask,11,12,0.5336964278423777,0.6111963415869742,1,Vacuum flask • assembly
+V0,glass,11,12,0.37018435232565405,0.3655199367798805,1,Amber handled infuser • assembly
+V0,remote,11,12,0.42677718539725645,0.43254334194159033,1,AC remote • assembly
+V0,wallet,11,12,0.2265482161652494,0.31661139504422486,1,Bifold wallet • assembly
+V0,keys,11,12,0.44973781260597323,0.3974426827059378,1,Key ring • assembly
+V0,adapter,14,12,2.7442565392598715,4.794606636602149,0,White adapter • assembly
+V0,lead,19,21,1.3614076898277896,1.5782262279123227,1,Loose white USB lead • assembly
+V0,wires,24,21,3.185853058624567,0.540113080342203,0,Display link lead • assembly | Looped monitor power • assembly
+V0,foot,21,19,0.4561601404906153,0.4661524837698437,1,Contoured foot cushion • assembly
+V0,heater,19,21,0.38199256374548207,0.4378519248443633,1,Oil heater on castors • assembly
+V0,cord,19,21,11.545077774201774,2.8058121880509312,0,Heater plug and flex • assembly
+V0,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,Three drawer pedestal • assembly
+V0,helmet,25,27,0.5735114768172079,0.2637899535559382,1,Vented cycle helmet • assembly
+V0,book,25,27,0.27191052638647106,0.23227584369370927,1,Black notebook • assembly
+V0,pen,25,27,1.2307339744136099,2.038300415386589,0,Pen on notebook • assembly
+V0,hook1,27,26,,,0,
+V0,hook2,27,26,,,0,
+V0,hook3,27,26,,,0,
+V0,alarm,27,26,0.07597734380038822,0.28373839897135245,1,Optical smoke detector • assembly
+V0,ac,24,25,0.15896217849524996,0.3449610284381373,1,Wall split AC • assembly
+V0,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,Lower shelf 1 • assembly | Slotted standards 1 • assembly | Upper shelf 1 • assembly | Wire end 1.0.L • assembly | Wire end 1.0.R • assembly | Wire end 1.1.L • assembly | Wire end 1.1.R • assembly
+V0,mug,24,25,0.48373746151471164,0.22820722695807305,1,Handled insulated pot • assembly
+V0,greenbox,24,25,0.5210037774311845,0.583634743497356,1,Green end carton • assembly
+V0,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,Black lidded box • assembly
+V0,tissue,24,11,0.47072372685626707,2.702124295455859,0,Tissue dispenser • assembly
+V0,pouch,24,11,0.21583502439309668,0.1199904161248558,1,Aqua snack pouch • assembly
+V0,papers,24,11,0.36248953888100044,0.9782454340743438,1,Loose documents • assembly
+V0,round,35,30,0.5611662603077054,0.43398937469873594,1,Disc_foot | Central_pedestal | Round_tabletop
+V0,chair1,35,30,0.21194957132699443,0.17521229976303798,1,geometry_0.002
+V0,chair2,35,30,0.2353022101859097,0.4207031619116772,1,geometry_0.001
+V0,chair3,35,40,0.4620549266959832,0.2869071309516631,1,geometry_0.003
+V0,chair4,35,40,0.4285628717963352,0.49151060404215,1,geometry_0
+V0,notice,30,27,0.407944445012963,0.1709449175058899,1,Cobalt pinboard • assembly
+V0,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,Lower shelf 2 • assembly | Slotted standards 2 • assembly | Upper shelf 2 • assembly | Wire end 2.0.L • assembly | Wire end 2.0.R • assembly | Wire end 2.1.L • assembly | Wire end 2.1.R • assembly
+V0,stack,30,35,0.45167434177610405,0.41406180967170647,1,Shallow kraft pack 0 • assembly | Shallow kraft pack 1 • assembly
+V0,board,2,3,0.15122130522686172,0.321332606306797,1,Dry erase board • assembly
+V0,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,Lower shelf 0 • assembly | Slotted standards 0 • assembly | Upper shelf 0 • assembly | Wire end 0.0.L • assembly | Wire end 0.0.R • assembly | Wire end 0.1.L • assembly | Wire end 0.1.R • assembly
+V0,figure,3,4,0.3080568720379165,0.5131406052356231,1,Horse keepsake • assembly
+V0,cards,3,4,0.6561713639900157,1.6934567456164475,1,Photograph 1 • assembly
+V0,picture,3,4,0.41819106006551626,0.5112191878391903,1,Photograph 0 • assembly
+V0,photo1,3,4,2.0225364888539183,2.1791408360308906,0,Photograph 2 • assembly
+V0,photo2,3,4,0.3878735064570696,0.4332566285352601,1,Photograph 3 • assembly
+V0,photo3,3,4,0.4762974228019412,0.3249638416638246,1,Photograph 4 • assembly
+V0,bottle,3,4,0.36808507751559977,0.5917508301099352,1,Green glass bottle • assembly
+V0,marker,3,4,0.29887895782800405,0.6766460488311415,1,Green marker • assembly
+V0,can,3,4,0.1211083634045462,0.11048147110646793,1,Cleaning spray • assembly
+V0,dish,3,4,0.4407837734061262,0.25745807842873375,1,Small zipped case • assembly
+V0,radiator,19,11,0.44077503381479166,0.5911835499341288,1,Pressed steel radiator • assembly
+V0,blinds,11,14,0.49384704944500857,2.3190194361453558,0,Blind_Headrail | Gathered_Blind_Left | Gathered_Blind_Right
+V1,desk,11,12,0.34558180993620147,0.4215400128783851,1,Table_Base | Desktop_Lift
+V1,swivel,11,58,0.5546643746003842,0.4105279116723275,1,Gas lift spindle | geometry_0.004
+V1,monitor,14,11,0.28563264269218946,0.341265137960087,1,Ultrawide geometry
+V1,camera,14,12,0.3177525001050255,0.2859379543611258,1,Clip webcam geometry
+V1,laptop,11,13,0.488979190898624,0.6522954694195242,1,Open notebook computer geometry
+V1,keyboard,14,21,0.3248661375600992,3.6738456029895596,0,Extended keyboard geometry
+V1,mouse,14,21,1.3959581752317707,0.13155813050724274,1,Sculpted mouse geometry
+V1,mat,19,21,0.23343349920780984,1.081856144920448,1,Mouse pad geometry
+V1,rest,14,21,1.6741128773557001,3.1528776508771004,0,Timber wrist support geometry
+V1,puck,19,21,2.0513324822995593,1.7939081223183064,0,Control dial geometry
+V1,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,Steel travel tumbler geometry
+V1,flask,11,12,0.5336964278423777,1.6108382619066381,1,Insulated flask geometry
+V1,glass,11,12,0.37018435232565405,0.3655199367798805,1,Smoke amber mug geometry
+V1,remote,11,12,1.5735239523232112,2.3819780448977297,0,Aircon handset geometry
+V1,wallet,11,12,0.2265482161652494,0.7306648301758515,1,Bifold geometry
+V1,keys,11,12,1.5978031795442,0.9993341036101406,1,Keyring geometry
+V1,adapter,14,12,10.274764454269537,,0,Folded paper packet geometry
+V1,lead,19,21,1.3614076898277896,1.3252489396841933,1,USB charging lead geometry
+V1,wires,24,21,0.8191377938818158,1.5225868816337282,1,Display cables geometry
+V1,foot,21,19,0.4561601404906153,0.4661524837698437,1,Foot cushion geometry
+V1,heater,19,21,0.38199256374548207,4.128107536173661,0,Oil heater geometry
+V1,cord,19,21,2.521219922187138,1.806090409029565,0,Heater lead geometry
+V1,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,Pedestal geometry
+V1,helmet,25,27,0.45322117993913946,0.2637899535559382,1,Cycle helmet geometry
+V1,book,25,27,0.27191052638647106,0.7677871392907638,1,Black journal geometry
+V1,pen,25,27,0.23777885755182324,0.3485587868852474,1,Rollerball geometry
+V1,hook1,27,26,,,0,
+V1,hook2,27,26,,,0,
+V1,hook3,27,26,,,0,
+V1,alarm,27,26,0.07597734380038822,0.28373839897135245,1,Smoke detector geometry
+V1,ac,24,25,0.15896217849524996,0.3449610284381373,1,Split air conditioner geometry
+V1,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,Shelf track 1-1 geometry | Wire end 1-0-1 geometry | Wire end 1-1-1 geometry | Shelf 1-1 geometry | Shelf 1-2 geometry | Shelf track 1-2 geometry | Shelf track 1-3 geometry | Wire end 1-0-3 geometry | Wire end 1-1-3 geometry
+V1,mug,24,25,0.48373746151471164,0.22820722695807305,1,Camping mug geometry
+V1,greenbox,24,25,0.5210037774311845,0.583634743497356,1,Green box geometry
+V1,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,Document box geometry
+V1,tissue,24,11,0.47072372685626707,2.702124295455859,0,Tissue carton geometry
+V1,pouch,24,11,0.21583502439309668,0.1199904161248558,1,Mint pouch geometry
+V1,papers,24,11,0.36248953888100044,1.856102310772517,1,Notes 1 geometry | Notes 2 geometry | Notes 3 geometry | Notes 4 geometry
+V1,round,35,30,0.5611662603077054,0.43398937469873594,1,Foot_Disc | Pedestal_Column | Round_Beech_Top
+V1,chair1,35,30,0.21194957132699443,0.17521229976303798,1,geometry_0.002
+V1,chair2,35,30,0.2353022101859097,0.4207031619116772,1,geometry_0.001
+V1,chair3,35,40,0.4620549266959832,0.2869071309516631,1,geometry_0.003
+V1,chair4,35,40,0.4285628717963352,0.49151060404215,1,geometry_0
+V1,notice,30,27,0.407944445012963,0.1709449175058899,1,Drawing pins geometry | Pinboard geometry | Pinned slip geometry
+V1,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,Shelf track 2-1 geometry | Wire end 2-0-1 geometry | Wire end 2-1-1 geometry | Shelf 2-1 geometry | Shelf 2-2 geometry | Shelf track 2-2 geometry | Shelf track 2-3 geometry
+V1,stack,30,35,0.45167434177610405,0.41406180967170647,1,Packing board 1 geometry | Packing board 2 geometry
+V1,board,2,3,0.15122130522686172,0.321332606306797,1,Whiteboard geometry
+V1,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,Shelf track 0-1 geometry | Wire end 0-0-1 geometry | Wire end 0-1-1 geometry | Shelf 0-1 geometry | Shelf 0-2 geometry | Shelf track 0-2 geometry | Shelf track 0-3 geometry | Wire end 0-0-3 geometry | Wire end 0-1-3 geometry
+V1,figure,3,4,2.2998286528822796,3.2633981467189233,0,Antler figurine geometry
+V1,cards,3,4,0.3632941781371857,1.1939701309398878,1,Greeting card geometry | Group snapshot geometry
+V1,picture,3,4,0.41819106006551626,0.5112191878391903,1,Bowler print geometry
+V1,photo1,3,4,0.40802356872096773,0.39876477902952323,1,Small framed print geometry
+V1,photo2,3,4,1.0343486533235011,0.4332566285352601,1,Easel photo geometry
+V1,photo3,3,4,2.3687012244882055,2.2249096638589916,0,Portrait photo geometry
+V1,bottle,3,4,0.36808507751559977,0.5917508301099352,1,Green bottle geometry
+V1,marker,3,4,0.29887895782800405,0.5985384547155697,1,Dry erase marker geometry
+V1,can,3,4,0.1211083634045462,0.11048147110646793,1,Board cleaner geometry
+V1,dish,3,4,0.4407837734061262,0.25745807842873375,1,Board eraser geometry
+V1,radiator,19,11,0.44077503381479166,0.5911835499341288,1,Panel radiator geometry
+V1,blinds,11,14,0.49384704944500857,0.5274936507621845,1,Blind_Headrail | Vertical_Blind_Left | Vertical_Blind_Right
+V2,desk,11,12,0.34558180993620147,0.4215400128783851,1,T_Feet | Guide_Left | Guide_Right | WorktopLift | CablePort0 detail | CablePort1 detail
+V2,swivel,11,58,0.5546643746003842,0.4105279116723275,1,geometry_0.004
+V2,monitor,14,11,0.28563264269218946,0.341265137960087,1,WideDisplay detail
+V2,camera,14,12,0.3177525001050255,0.7421502963799075,1,Webcam detail
+V2,laptop,11,13,0.488979190898624,0.6522954694195242,1,OpenNotebookComputer detail
+V2,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,FullKeyboard detail
+V2,mouse,14,21,0.5434268789939805,4.089654281656644,0,WirelessMouse detail
+V2,mat,19,21,0.23343349920780984,0.43371861079089635,1,MouseMat detail
+V2,rest,14,21,0.6167196844240046,0.194891288013679,1,WristBlock detail
+V2,puck,19,21,0.6504647532098387,1.5418814437945012,1,ControlDial detail
+V2,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,SteelTumbler detail
+V2,flask,11,12,0.5336964278423777,0.6111963415869742,1,VacuumFlask detail
+V2,glass,11,12,0.37018435232565405,0.3655199367798805,1,AmberMug detail
+V2,remote,11,12,0.42677718539725645,0.43254334194159033,1,AirConditionerRemote detail
+V2,wallet,11,12,0.2265482161652494,0.31661139504422486,1,Billfold detail
+V2,keys,11,12,0.44973781260597323,0.6157918675084876,1,Keys detail
+V2,adapter,14,12,0.3904585733386969,0.39546730923017487,1,WipePacket detail
+V2,lead,19,21,1.6057803397463384,0.9239209299920829,1,WhiteChargeLead detail
+V2,wires,24,21,5.844987401237591,0.5149499655212778,0,DisplayCable detail
+V2,foot,21,19,0.4561601404906153,0.4661524837698437,1,ContouredFootrest detail
+V2,heater,19,21,0.38199256374548207,4.034874209106284,0,OilHeater detail
+V2,cord,19,21,31.615940683056056,14.619238679108413,0,HeaterFlex detail
+V2,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,DrawerPedestal detail
+V2,helmet,25,27,0.45322117993913946,0.2637899535559382,1,CycleHelmet detail
+V2,book,25,27,0.27191052638647106,0.23227584369370927,1,PocketJournal detail
+V2,pen,25,27,0.23777885755182324,1.3431149179765718,1,JournalPen detail
+V2,hook1,27,26,,,0,
+V2,hook2,27,26,,,0,
+V2,hook3,27,26,,,0,
+V2,alarm,27,26,0.07597734380038822,0.28373839897135245,1,SmokeAlarm detail
+V2,ac,24,25,0.15896217849524996,0.3449610284381373,1,SplitAC detail
+V2,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,BeechShelf1_0 detail | BeechShelf1_1 detail | ShelfStandards1 detail
+V2,mug,24,25,0.48373746151471164,0.22820722695807305,1,CampMug detail
+V2,greenbox,24,25,0.5210037774311845,0.583634743497356,1,GreenCarton detail
+V2,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,BlackLiddedBox detail
+V2,tissue,24,11,0.47072372685626707,0.7041225066004803,1,TissueCarton detail
+V2,pouch,24,11,0.21583502439309668,0.1199904161248558,1,PrintedPouch detail
+V2,papers,24,11,0.36248953888100044,0.4457244557175934,1,LoosePapers detail
+V2,round,35,30,0.5611662603077054,0.43398937469873594,1,Pedestal_Foot | Pedestal_Column | Round_Beech_Top
+V2,chair1,35,30,0.21194957132699443,0.17521229976303798,1,geometry_0.002
+V2,chair2,35,30,0.2353022101859097,0.4207031619116772,1,geometry_0.001
+V2,chair3,35,40,0.4620549266959832,0.2869071309516631,1,geometry_0.003
+V2,chair4,35,40,0.4285628717963352,0.49151060404215,1,geometry_0
+V2,notice,30,27,0.407944445012963,0.1709449175058899,1,BlueNoticeBoard detail
+V2,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,BeechShelf2_0 detail | BeechShelf2_1 detail | ShelfStandards2 detail
+V2,stack,30,35,0.45167434177610405,0.41406180967170647,1,FlatMailBox0 detail | FlatMailBox1 detail
+V2,board,2,3,0.15122130522686172,0.321332606306797,1,DryEraseBoard detail
+V2,shelfC,3,4,0.9518046186454185,0.42089894055465193,1,BeechShelf0_0 detail | BeechShelf0_1 detail | ShelfStandards0 detail
+V2,figure,3,4,0.3080568720379165,1.3135694405564893,1,StagFigurine detail
+V2,cards,3,4,0.3632941781371857,0.6937878393333948,1,StandingPrint0 detail | StandingPrint1 detail
+V2,picture,3,4,0.41819106006551626,0.5112191878391903,1,StandingPrint2 detail
+V2,photo1,3,4,3.0087770201200366,2.1791408360308906,0,StandingPrint3 detail
+V2,photo2,3,4,1.8053948588460604,0.4332566285352601,1,StandingPrint4 detail
+V2,photo3,3,4,1.8509217616282925,2.1306957658464767,0,StandingPrint5 detail
+V2,bottle,3,4,0.36808507751559977,0.5917508301099352,1,GreenBottle detail
+V2,marker,3,4,0.29887895782800405,0.6766460488311415,1,BoardMarker0 detail
+V2,can,3,4,0.1211083634045462,0.11048147110646793,1,AerosolCleaner detail
+V2,dish,3,4,0.4407837734061262,0.25745807842873375,1,BoardEraser detail
+V2,radiator,19,11,0.44077503381479166,0.5911835499341288,1,PanelRadiator detail
+V2,blinds,11,14,0.49384704944500857,0.5274936507621845,1,Blind_Headrail | Vertical_Blinds_Left | Vertical_Blinds_Right
+V3,desk,11,12,0.34558180993620147,0.4215400128783851,1,T_Base | Desktop_Lift | Cable port 1 mesh | Cable port 2 mesh
+V3,swivel,11,58,0.5546643746003842,3.242478359160601,0,geometry_0.004
+V3,monitor,14,11,0.28563264269218946,0.341265137960087,1,Ultrawide monitor mesh
+V3,camera,14,12,0.3177525001050255,0.2859379543611258,1,Clip camera mesh
+V3,laptop,11,13,0.488979190898624,0.6522954694195242,1,Open laptop mesh
+V3,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,Full size keyboard mesh
+V3,mouse,14,21,0.5434268789939805,3.2776472138588595,0,Ergonomic mouse mesh
+V3,mat,19,21,0.23343349920780984,0.43371861079089635,1,Charging pad mesh
+V3,rest,14,21,0.6167196844240046,0.194891288013679,1,Hardwood wrist rest mesh
+V3,puck,19,21,2.5795697494697647,2.7014352424255326,0,Volume dial mesh
+V3,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,Travel tumbler mesh
+V3,flask,11,12,0.5336964278423777,0.39028454993274253,1,Vacuum flask mesh
+V3,glass,11,12,0.37018435232565405,0.3655199367798805,1,Amber tea mug mesh
+V3,remote,11,12,0.42677718539725645,0.43254334194159033,1,Air conditioner handset mesh
+V3,wallet,11,12,0.2265482161652494,0.31661139504422486,1,Folded wallet mesh
+V3,keys,11,12,0.44973781260597323,0.3974426827059378,1,Keys and fob mesh
+V3,adapter,14,12,0.3904585733386969,0.39546730923017487,1,White packet mesh
+V3,lead,19,21,2.8031080895440517,2.5127289698707793,0,USB lead mesh
+V3,wires,24,21,2.1863191589294604,1.5225868816337282,0,Video lead mesh
+V3,foot,21,19,0.4561601404906153,0.4661524837698437,1,Rocking footrest mesh
+V3,heater,19,21,0.38199256374548207,0.4378519248443633,1,Oil filled heater mesh
+V3,cord,19,21,28.80297779702152,7.458796416414513,0,Heater lead mesh
+V3,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,Three drawer pedestal mesh
+V3,helmet,25,27,0.5735114768172079,0.2637899535559382,1,Vented cycling helmet mesh
+V3,book,25,27,0.27191052638647106,0.23227584369370927,1,Pocket journal mesh
+V3,pen,25,27,0.9923838157125862,0.6625924636898742,1,Ballpoint mesh
+V3,hook1,27,26,,,0,
+V3,hook2,27,26,,,0,
+V3,hook3,27,26,,,0,
+V3,alarm,27,26,0.07597734380038822,0.28373839897135245,1,Smoke alarm mesh
+V3,ac,24,25,0.15896217849524996,0.3449610284381373,1,Split air conditioner mesh
+V3,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,Work shelves mesh
+V3,mug,24,25,0.7100310639454334,1.0860794530219835,1,Black handled cup mesh
+V3,greenbox,24,25,0.5210037774311845,0.583634743497356,1,Green stationery carton mesh
+V3,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,Lidded black box mesh
+V3,tissue,24,11,0.47072372685626707,1.7025369617711925,1,Tissue dispenser mesh
+V3,pouch,24,11,0.21583502439309668,1.1186440562602433,1,Aqua pouch mesh
+V3,papers,24,11,0.36248953888100044,0.4457244557175934,1,Stack of papers mesh
+V3,round,35,30,0.5611662603077054,0.43398937469873594,1,Table0_Foot | Table0_Pedestal | Table0_Top
+V3,chair1,35,30,0.21194957132699443,0.17521229976303798,1,geometry_0.002
+V3,chair2,35,30,0.2353022101859097,0.4207031619116772,1,geometry_0.001
+V3,chair3,35,40,0.4620549266959832,0.2869071309516631,1,geometry_0.003
+V3,chair4,35,40,0.4285628717963352,0.49151060404215,1,geometry_0
+V3,notice,30,27,0.407944445012963,0.1709449175058899,1,Noticeboard mesh
+V3,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,Meeting shelves mesh
+V3,stack,30,35,0.45167434177610405,0.41406180967170647,1,Flat mailer 1 mesh | Flat mailer 2 mesh
+V3,board,2,3,0.15122130522686172,0.321332606306797,1,Whiteboard mesh
+V3,shelfC,3,4,0.9518046186454185,0.42089894055465193,1,Display shelves mesh
+V3,figure,3,4,4.2992469839294944,5.259062234990048,0,Brass horse mesh
+V3,cards,3,4,0.3632941781371857,0.6937878393333948,1,Photograph 1 mesh | Photograph 6 mesh
+V3,picture,3,4,0.41819106006551626,0.5112191878391903,1,Photograph 2 mesh
+V3,photo1,3,4,2.0225364888539183,2.1791408360308906,0,Photograph 3 mesh
+V3,photo2,3,4,3.7905745389959384,2.214687964538876,0,Photograph 4 mesh
+V3,photo3,3,4,3.7756185260067134,3.220641825677801,0,Photograph 5 mesh
+V3,bottle,3,4,1.6415627707921443,1.6888342360363051,1,Green bottle mesh
+V3,marker,3,4,0.29887895782800405,0.5985384547155697,1,Dry erase marker mesh
+V3,can,3,4,0.1211083634045462,0.11048147110646793,1,Board cleaner mesh
+V3,dish,3,4,0.4407837734061262,0.25745807842873375,1,Green case mesh
+V3,radiator,19,11,0.44077503381479166,0.5911835499341288,1,Central heating radiator mesh
+V3,blinds,11,14,0.8041943236191611,0.6146959778784289,1,Blinds_Headrail | Blinds_Left | Blinds_Right
+V4,desk,11,12,0.34558180993620147,0.4215400128783851,1,I128_Light_beech_rectangular_workstation_desk_with_gray_a
+V4,swivel,11,58,0.5546643746003842,0.4105279116723275,1,I129_Black_upholstered_five_caster_office_chair
+V4,monitor,14,11,0.28563264269218946,0.341265137960087,1,I134_Wide_black_Dell_monitor_with_silver_pedestal_and_15_
+V4,camera,14,12,0.3177525001050255,0.2859379543611258,1,I135_Small_round_black_webcam_clipped_to_monitor
+V4,laptop,11,13,0.488979190898624,0.6522954694195242,1,I136_Open_silver_laptop_with_black_keyboard
+V4,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,I137_Full_size_dark_external_keyboard_with_number_pad
+V4,mouse,14,21,3.354917604854547,0.13155813050724274,0,I139_Gray_wireless_computer_mouse
+V4,mat,19,21,0.23343349920780984,0.43371861079089635,1,I140_Black_rectangular_mouse_pad_with_rounded_corners
+V4,rest,14,21,0.6167196844240046,0.194891288013679,1,I138_Long_wooden_keyboard_wrist_rest
+V4,puck,19,21,0.7989016443839625,3.113837256106086,0,I142_Small_round_black_control_puck_with_silver_lower_rin
+V4,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,I143_Black_stainless_rimmed_drinking_tumbler_in_front_of_
+V4,flask,11,12,0.5336964278423777,0.39028454993274253,1,I144_Tall_matte_black_insulated_bottle_on_left_side_of_de
+V4,glass,11,12,0.37018435232565405,0.3655199367798805,1,I145_Transparent_brown_handled_drinking_jar_with_dark_lid
+V4,remote,11,12,0.42677718539725645,0.43254334194159033,1,I148_Cream_handheld_air_conditioner_remote_with_display
+V4,wallet,11,12,0.2265482161652494,0.31661139504422486,1,I146_Black_folded_rectangular_wallet
+V4,keys,11,12,0.44973781260597323,0.3974426827059378,1,I147_Small_bunch_of_metal_keys_with_dark_fob
+V4,adapter,14,12,0.3904585733386969,0.8019476643687953,1,I149_Small_folded_white_paper_packet_beside_monitor_tumbl
+V4,lead,19,21,1.4285243763892168,2.8849014599375824,0,I141_Short_loose_white_cable_curved_across_mouse_pad
+V4,wires,24,21,3.1865967814645852,3.5172955743377434,0,I150_Black_monitor_and_laptop_cable_loops_on_desk | I151_Black_mains_lead_and_plug_hanging_from_workstation_o
+V4,foot,21,19,0.4561601404906153,0.4661524837698437,1,I133_Low_black_curved_footrest_beneath_workstation
+V4,heater,19,21,0.38199256374548207,1.578796777245913,1,I131_White_portable_oil_filled_radiator_with_black_two_di
+V4,cord,19,21,0.6664827817909812,3.8056801630775188,0,I132_Loose_pale_electrical_cord_and_plug_for_portable_rad
+V4,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,I130_Small_light_wood_lockable_drawer_pedestal_beside_des
+V4,helmet,25,27,0.45322117993913946,0.2637899535559382,1,I155_Black_vented_bicycle_helmet_on_drawer_pedestal
+V4,book,25,27,0.27191052638647106,0.7677871392907638,1,I156_Small_closed_black_notebook_with_pale_page_edges
+V4,pen,25,27,0.9923838157125862,0.6625924636898742,1,I157_Black_pen_with_bright_metal_clip_across_notebook
+V4,hook1,27,26,0.47480961701824836,0.31586846544380015,1,I38_Brass_double_coat_hook_upper_left_on_door
+V4,hook2,27,26,0.504867260116995,1.0568091053541158,1,I39_Brass_double_coat_hook_upper_right_on_door
+V4,hook3,27,26,0.3564598615445271,0.3020539498385114,1,I40_Center_coat_hook_supporting_dark_garment
+V4,alarm,27,26,0.07597734380038822,0.28373839897135245,1,I33_Round_white_ceiling_smoke_detector
+V4,ac,24,25,0.15896217849524996,0.3449610284381373,1,I28_White_split_air_conditioner_high_on_desk_wall
+V4,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,I70_Left_slotted_metal_upright_of_workstation_shelves | I71_Middle_slotted_metal_upright_of_workstation_shelves | I72_Right_slotted_metal_upright_of_workstation_shelves | I68_Upper_wooden_shelf_below_air_conditioner | I73_Upper_left_white_wire_bookend_on_workstation_shelves | I75_Upper_right_white_wire_bookend_on_workstation_shelve | I69_Lower_wooden_workstation_shelf | I74_Lower_left_white_wire_bookend_on_workstation_shelves | I76_Lower_right_white_wire_bookend_on_workstation_shelve
+V4,mug,24,25,0.7100310639454334,0.22820722695807305,1,I158_Small_black_handled_insulated_mug_on_workstation_she
+V4,greenbox,24,25,0.5210037774311845,0.583634743497356,1,I159_White_rectangular_box_with_bright_green_end_on_works
+V4,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,I160_Flat_black_rectangular_lidded_box_on_workstation_she
+V4,tissue,24,11,0.47072372685626707,0.30486866419099895,1,I161_Brown_patterned_tissue_box_with_protruding_white_tis
+V4,pouch,24,11,0.21583502439309668,0.1199904161248558,1,I162_Pale_mint_green_printed_resealable_pouch_on_workstat
+V4,papers,24,11,0.36248953888100044,0.4457244557175934,1,I163_Loose_stack_of_pale_blue_and_white_papers_on_worksta
+V4,round,35,30,0.5611662603077054,0.43398937469873594,1,I123_Round_light_wood_meeting_table_with_gray_pedestal_an
+V4,chair1,35,30,0.21194957132699443,0.17521229976303798,1,I124_Charcoal_sled_chair_nearest_whiteboard_and_meeting_s
+V4,chair2,35,30,0.2353022101859097,0.4207031619116772,1,I125_Charcoal_sled_chair_on_noticeboard_side_of_meeting_t
+V4,chair3,35,40,0.4620549266959832,0.2869071309516631,1,I127_Charcoal_sled_chair_on_workstation_side_of_meeting_t
+V4,chair4,35,40,0.4285628717963352,0.49151060404215,1,I126_Charcoal_sled_chair_on_whiteboard_side_toward_window
+V4,notice,30,27,0.407944445012963,0.1709449175058899,1,I45_Blue_fabric_noticeboard_with_metallic_frame
+V4,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,I59_Left_slotted_metal_upright_above_meeting_table | I60_Middle_slotted_metal_upright_above_meeting_table | I61_Right_slotted_metal_upright_above_meeting_table | I57_Upper_wooden_shelf_above_meeting_table | I62_Upper_rectangular_wire_bookend_at_meeting_shelf_left | I64_Upper_wire_bookend_at_meeting_shelf_right | I58_Lower_wooden_shelf_above_meeting_table | I63_Lower_rectangular_wire_bookend_at_meeting_shelf_left | I65_Lower_wire_bookend_at_meeting_shelf_right
+V4,stack,30,35,0.45167434177610405,0.41406180967170647,1,I66_Flat_brown_cardboard_package_on_meeting_shelf_bottom | I67_Second_flat_brown_cardboard_package_stacked_on_top
+V4,board,2,3,0.15122130522686172,0.321332606306797,1,I44_Large_silver_framed_whiteboard_with_faint_diagram_wr
+V4,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,I50_Left_slotted_metal_upright_of_display_shelves | I51_Middle_slotted_metal_upright_of_display_shelves | I52_Right_slotted_metal_upright_of_display_shelves | I48_Upper_wooden_shelf_on_whiteboard_wall | I53_Upper_white_wire_bookend_at_left_of_display_shelves | I55_Upper_white_wire_bookend_at_right_of_display_shelves | I49_Lower_wooden_display_shelf_on_whiteboard_wall | I54_Lower_white_wire_bookend_at_left_of_display_shelves | I56_Lower_white_wire_bookend_at_right_of_display_shelves
+V4,figure,3,4,3.8973947408836613,3.5448698319350314,0,I164_Small_tan_four_legged_animal_figurine_at_display_she
+V4,cards,3,4,0.3632941781371857,0.308037956654617,1,I165_White_upright_printed_card_behind_small_display_phot | I166_Small_blue_toned_group_photograph_at_front_left_of_d
+V4,picture,3,4,0.41819106006551626,0.5112191878391903,1,I167_Large_upright_portrait_print_of_figure_in_dark_cloth
+V4,photo1,3,4,4.997690443886671,4.367989477333258,0,I168_Small_white_bordered_landscape_photograph_in_front_o
+V4,photo2,3,4,2.7953448742536278,1.9921314716136793,0,I169_Small_dark_upright_photograph_with_pale_border_at_di
+V4,photo3,3,4,2.7835564030904374,2.335850831699377,0,I170_Small_tilted_white_bordered_photograph_immediately_l
+V4,bottle,3,4,0.36808507751559977,0.5917508301099352,1,I171_Dark_green_glass_bottle_with_white_label_on_display_
+V4,marker,3,4,1.1329790058253082,1.5028794656085394,1,I172_White_marker_with_green_cap_lying_on_display_shelf
+V4,can,3,4,0.1211083634045462,0.11048147110646793,1,I173_Tall_pale_green_and_white_cylindrical_spray_containe
+V4,dish,3,4,0.4407837734061262,0.25745807842873375,1,I175_Small_dark_green_oblong_case_at_right_of_display_she
+V4,radiator,19,11,0.44077503381479166,0.5911835499341288,1,I25_Long_white_panel_radiator_under_window
+V4,blinds,11,14,0.49384704944500857,0.5274936507621845,1,I19_Left_pale_green_vertical_blind_stack | I20_Right_pale_green_vertical_blind_stack
+V5,desk,11,12,0.34558180993620147,0.4215400128783851,1,I154_Light_beech_rectangular_computer_desk_with_gray_T_leg
+V5,swivel,11,58,0.5546643746003842,0.4105279116723275,1,I153_Black_padded_swivel_office_chair_with_five_caster_leg
+V5,monitor,14,11,0.28563264269218946,0.341265137960087,1,I158_Wide_black_Dell_monitor_on_silver_stand
+V5,camera,14,12,0.3177525001050255,0.2859379543611258,1,I159_Small_round_black_webcam_clipped_to_monitor
+V5,laptop,11,13,0.488979190898624,0.6522954694195242,1,I160_Open_silver_laptop_with_black_keyboard
+V5,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,I161_Black_external_full_size_keyboard
+V5,mouse,14,21,0.5434268789939805,1.0928397376308432,1,I163_Gray_wireless_computer_mouse
+V5,mat,19,21,0.23343349920780984,0.43371861079089635,1,I164_Black_rectangular_mouse_mat_behind_keyboard
+V5,rest,14,21,0.6167196844240046,0.194891288013679,1,I162_Long_brown_wooden_keyboard_wrist_rest
+V5,puck,19,21,4.686251487142574,5.108249460041065,0,I166_Small_black_circular_control_puck_with_silver_rim
+V5,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,I167_Black_insulated_drinking_tumbler_with_steel_lip
+V5,flask,11,12,2.0984077986449545,2.805198065949756,0,I168_Tall_black_vacuum_flask_on_desk
+V5,glass,11,12,0.37018435232565405,0.3655199367798805,1,I169_Transparent_brown_handled_mug_with_dark_lid
+V5,remote,11,12,0.42677718539725645,0.43254334194159033,1,I172_Ivory_air_conditioner_remote_control_with_LCD
+V5,wallet,11,12,0.2265482161652494,0.31661139504422486,1,I170_Small_black_folding_wallet
+V5,keys,11,12,0.44973781260597323,0.3974426827059378,1,I171_Metal_keyring_with_several_keys_and_dark_fob
+V5,adapter,14,12,0.3904585733386969,1.7691369986813845,1,I173_Small_white_rectangular_packet_beside_laptop
+V5,lead,19,21,0.46900401113859264,4.127889362960449,0,I165_Short_loose_white_charging_cable_curled_across_black_
+V5,wires,24,21,0.9378259598948825,1.2654867256637181,1,I174_Black_laptop_connection_cable_looping_across_desk | I175_Black_monitor_cable_loop_behind_stand | I176_Black_wall_power_plug_and_hanging_supply_cable
+V5,foot,21,19,0.4561601404906153,0.4661524837698437,1,I155_Black_curved_ergonomic_footrest_under_desk
+V5,heater,19,21,0.38199256374548207,0.4378519248443633,1,I43_Portable_white_finned_electric_heater_on_casters
+V5,cord,19,21,10.408296955485227,4.805603081057392,0,I44_White_electric_heater_power_lead_and_plug
+V5,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,I156_Low_wood_drawer_cabinet_beside_computer_desk
+V5,helmet,25,27,0.45322117993913946,0.2637899535559382,1,I180_Black_ventilated_bicycle_helmet_on_drawer_cabinet
+V5,book,25,27,0.27191052638647106,0.23227584369370927,1,I181_Small_closed_black_notebook_with_pale_page_edges
+V5,pen,25,27,0.9923838157125862,1.6602904318107476,1,I182_Black_pen_lying_diagonally_on_notebook
+V5,hook1,27,26,1.4384179045561167,1.311198655433452,1,I29_Upper_left_brass_double_coat_hook
+V5,hook2,27,26,0.691114871424373,1.0568091053541158,1,I30_Upper_right_brass_double_coat_hook
+V5,hook3,27,26,0.8426161768669861,1.2666929086784353,1,I31_Central_brass_coat_hook_supporting_coat
+V5,alarm,27,26,0.07597734380038822,0.28373839897135245,1,I34_Circular_ceiling_smoke_detector
+V5,ac,24,25,0.15896217849524996,0.3449610284381373,1,I45_White_wall_mounted_split_air_conditioner
+V5,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,I135_Desk_shelf_entrance_end_vertical_slotted_rail | I136_Desk_shelf_middle_vertical_slotted_rail | I137_Desk_shelf_window_end_vertical_slotted_rail | I133_Upper_long_wooden_shelf_over_computer_desk | I142_Desk_upper_shelf_entrance_end_support_bracket | I138_Desk_shelf_upper_left_wire_book_stop | I143_Desk_upper_shelf_central_support_bracket | I144_Desk_upper_shelf_window_end_support_bracket | I140_Desk_shelf_upper_right_wire_book_stop | I134_Lower_long_wooden_shelf_over_computer_desk | I145_Desk_lower_shelf_entrance_end_support_bracket | I139_Desk_shelf_lower_left_wire_book_stop | I146_Desk_lower_shelf_central_support_bracket | I147_Desk_lower_shelf_window_end_support_bracket | I141_Desk_shelf_lower_right_wire_book_stop
+V5,mug,24,25,5.64401054324329,5.20843313767118,0,I183_Black_handled_metal_mug_on_desk_shelf
+V5,greenbox,24,25,0.5210037774311845,0.583634743497356,1,I184_Green_and_white_rectangular_box_on_desk_shelf
+V5,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,I186_Flat_black_lidded_box_on_desk_shelf
+V5,tissue,24,11,0.47072372685626707,3.701934536156543,0,I187_Brown_patterned_tissue_box | I188_White_tissue_protruding_from_tissue_box
+V5,pouch,24,11,0.21583502439309668,11.292542083370824,0,I189_Mint_green_printed_standing_pouch_with_transparent_bo
+V5,papers,24,11,0.36248953888100044,0.8287472167027299,1,I190_Loose_stack_of_pale_papers_at_window_end_of_desk_shel
+V5,round,35,30,0.5611662603077054,0.43398937469873594,1,I148_Round_light_wood_meeting_table_with_silver_pedestal
+V5,chair1,35,30,0.21194957132699443,0.17521229976303798,1,I149_Charcoal_sled_chair_nearest_meeting_wall_and_whiteboa
+V5,chair2,35,30,0.2353022101859097,0.4207031619116772,1,I150_Charcoal_sled_chair_nearest_blue_noticeboard
+V5,chair3,35,40,0.4620549266959832,0.2869071309516631,1,I151_Charcoal_sled_chair_on_desk_side_of_meeting_table
+V5,chair4,35,40,0.4285628717963352,0.49151060404215,1,I152_Charcoal_sled_chair_on_whiteboard_and_window_side
+V5,notice,30,27,0.407944445012963,0.1709449175058899,1,I99_Blue_fabric_noticeboard_with_silver_frame
+V5,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,I105_Meeting_shelf_left_slotted_vertical_rail | I106_Meeting_shelf_middle_slotted_vertical_rail | I107_Meeting_shelf_right_slotted_vertical_rail | I103_Upper_long_wood_shelf_above_meeting_table | I110_Upper_meeting_shelf_left_metal_support_bracket | I108_Upper_wire_book_stop_at_meeting_shelf_left_end | I111_Upper_meeting_shelf_central_metal_support_bracket | I112_Upper_meeting_shelf_right_metal_support_bracket | I104_Lower_long_wood_shelf_above_meeting_table | I113_Lower_meeting_shelf_left_metal_support_bracket | I109_Lower_wire_book_stop_at_meeting_shelf_left_end | I114_Lower_meeting_shelf_central_metal_support_bracket | I115_Lower_meeting_shelf_right_metal_support_bracket
+V5,stack,30,35,0.45167434177610405,0.41406180967170647,1,I116_Flat_brown_lower_cardboard_package_on_meeting_shelf | I117_Flat_brown_upper_cardboard_package_on_meeting_shelf
+V5,board,2,3,0.15122130522686172,0.321332606306797,1,I98_Large_silver_framed_whiteboard_with_faint_diagrams
+V5,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,I120_Display_shelf_left_slotted_rail_by_window | I121_Display_shelf_middle_slotted_rail | I122_Display_shelf_right_slotted_rail_next_to_whiteboard | I118_Upper_wood_display_shelf_beside_whiteboard | I127_Display_upper_shelf_left_angled_support | I123_Display_shelf_upper_left_wire_book_stop | I128_Display_upper_shelf_middle_angled_support | I129_Display_upper_shelf_right_angled_support | I125_Display_shelf_upper_right_wire_book_stop | I119_Lower_wood_display_shelf_with_photographs | I130_Display_lower_shelf_left_angled_support | I124_Display_shelf_lower_left_wire_book_stop | I131_Display_lower_shelf_middle_angled_support | I132_Display_lower_shelf_right_angled_support | I126_Display_shelf_lower_right_wire_book_stop
+V5,figure,3,4,0.9712055748590348,2.2959271347827217,0,I191_Small_bronze_colored_horse_figurine_on_display_shelf
+V5,cards,3,4,0.3632941781371857,0.6937878393333948,1,I192_Upright_white_printed_sheet_behind_display_photograph | I193_Small_horizontal_group_photograph_with_blue_and_white
+V5,picture,3,4,0.41819106006551626,0.5112191878391903,1,I194_Large_upright_portrait_print_of_person_in_dark_suit
+V5,photo1,3,4,4.001852629078097,3.4328576080231756,0,I195_Small_white_bordered_photograph_at_front_left
+V5,photo2,3,4,3.247123463301206,2.214687964538876,0,I196_Dark_central_photograph_on_miniature_easel
+V5,photo3,3,4,3.8000170232707973,3.6584813735401633,0,I197_White_bordered_dark_photograph_at_front_right
+V5,bottle,3,4,1.6415627707921443,1.6888342360363051,1,I198_Green_glass_bottle_with_white_label
+V5,marker,3,4,0.7473439263341697,0.5985384547155697,1,I199_White_marker_pen_with_green_cap
+V5,can,3,4,0.1211083634045462,0.11048147110646793,1,I200_Tall_turquoise_and_white_cylindrical_container
+V5,dish,3,4,0.4407837734061262,0.25745807842873375,1,I202_Small_dark_green_rectangular_case_at_end_of_display_s
+V5,radiator,19,11,0.44077503381479166,0.5911835499341288,1,I39_Long_white_panel_radiator_beneath_window
+V5,blinds,11,14,0.49384704944500857,0.5274936507621845,1,I19_Pale_green_vertical_blind_stack_at_desk_end | I20_Pale_green_vertical_blind_stack_at_display_end
+V5_before_fit,desk,11,12,0.34558180993620147,0.4215400128783851,1,I154_Light_beech_rectangular_computer_desk_with_gray_T_leg
+V5_before_fit,swivel,11,58,0.5546643746003842,0.4105279116723275,1,I153_Black_padded_swivel_office_chair_with_five_caster_leg
+V5_before_fit,monitor,14,11,0.28563264269218946,0.341265137960087,1,I158_Wide_black_Dell_monitor_on_silver_stand
+V5_before_fit,camera,14,12,0.3177525001050255,2.057231875997528,0,I159_Small_round_black_webcam_clipped_to_monitor
+V5_before_fit,laptop,11,13,0.488979190898624,0.6522954694195242,1,I160_Open_silver_laptop_with_black_keyboard
+V5_before_fit,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,I161_Black_external_full_size_keyboard
+V5_before_fit,mouse,14,21,0.6532892746699459,3.0900292867592745,0,I163_Gray_wireless_computer_mouse
+V5_before_fit,mat,19,21,0.23343349920780984,0.43371861079089635,1,I164_Black_rectangular_mouse_mat_behind_keyboard
+V5_before_fit,rest,14,21,0.6167196844240046,0.194891288013679,1,I162_Long_brown_wooden_keyboard_wrist_rest
+V5_before_fit,puck,19,21,4.686251487142574,6.103564907609982,0,I166_Small_black_circular_control_puck_with_silver_rim
+V5_before_fit,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,I167_Black_insulated_drinking_tumbler_with_steel_lip
+V5_before_fit,flask,11,12,3.3789840631309076,3.7537148436264243,0,I168_Tall_black_vacuum_flask_on_desk
+V5_before_fit,glass,11,12,0.37018435232565405,0.3655199367798805,1,I169_Transparent_brown_handled_mug_with_dark_lid
+V5_before_fit,remote,11,12,0.42677718539725645,0.43254334194159033,1,I172_Ivory_air_conditioner_remote_control_with_LCD
+V5_before_fit,wallet,11,12,0.2265482161652494,0.31661139504422486,1,I170_Small_black_folding_wallet
+V5_before_fit,keys,11,12,0.44973781260597323,0.3974426827059378,1,I171_Metal_keyring_with_several_keys_and_dark_fob
+V5_before_fit,adapter,14,12,0.3904585733386969,2.8310424709487743,0,I173_Small_white_rectangular_packet_beside_laptop
+V5_before_fit,lead,19,21,0.9721442094965724,4.761070171391387,0,I165_Short_loose_white_charging_cable_curled_across_black_
+V5_before_fit,wires,24,21,0.20163078091167858,0.5149499655212778,1,I174_Black_laptop_connection_cable_looping_across_desk | I175_Black_monitor_cable_loop_behind_stand | I176_Black_wall_power_plug_and_hanging_supply_cable
+V5_before_fit,foot,21,19,0.4561601404906153,0.4661524837698437,1,I155_Black_curved_ergonomic_footrest_under_desk
+V5_before_fit,heater,19,21,0.38199256374548207,3.3268334047228896,0,I43_Portable_white_finned_electric_heater_on_casters
+V5_before_fit,cord,19,21,10.408296955485227,4.805603081057392,0,I44_White_electric_heater_power_lead_and_plug
+V5_before_fit,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,I156_Low_wood_drawer_cabinet_beside_computer_desk
+V5_before_fit,helmet,25,27,0.45322117993913946,0.2637899535559382,1,I180_Black_ventilated_bicycle_helmet_on_drawer_cabinet
+V5_before_fit,book,25,27,0.27191052638647106,0.23227584369370927,1,I181_Small_closed_black_notebook_with_pale_page_edges
+V5_before_fit,pen,25,27,0.9923838157125862,1.6602904318107476,1,I182_Black_pen_lying_diagonally_on_notebook
+V5_before_fit,hook1,27,26,1.4384179045561167,1.311198655433452,1,I29_Upper_left_brass_double_coat_hook
+V5_before_fit,hook2,27,26,0.691114871424373,1.0568091053541158,1,I30_Upper_right_brass_double_coat_hook
+V5_before_fit,hook3,27,26,0.8426161768669861,1.2666929086784353,1,I31_Central_brass_coat_hook_supporting_coat
+V5_before_fit,alarm,27,26,0.07597734380038822,0.28373839897135245,1,I34_Circular_ceiling_smoke_detector
+V5_before_fit,ac,24,25,0.15896217849524996,0.3449610284381373,1,I45_White_wall_mounted_split_air_conditioner
+V5_before_fit,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,I135_Desk_shelf_entrance_end_vertical_slotted_rail | I136_Desk_shelf_middle_vertical_slotted_rail | I137_Desk_shelf_window_end_vertical_slotted_rail | I133_Upper_long_wooden_shelf_over_computer_desk | I142_Desk_upper_shelf_entrance_end_support_bracket | I138_Desk_shelf_upper_left_wire_book_stop | I143_Desk_upper_shelf_central_support_bracket | I144_Desk_upper_shelf_window_end_support_bracket | I140_Desk_shelf_upper_right_wire_book_stop | I134_Lower_long_wooden_shelf_over_computer_desk | I145_Desk_lower_shelf_entrance_end_support_bracket | I139_Desk_shelf_lower_left_wire_book_stop | I146_Desk_lower_shelf_central_support_bracket | I147_Desk_lower_shelf_window_end_support_bracket | I141_Desk_shelf_lower_right_wire_book_stop
+V5_before_fit,mug,24,25,5.64401054324329,5.20843313767118,0,I183_Black_handled_metal_mug_on_desk_shelf
+V5_before_fit,greenbox,24,25,0.5210037774311845,0.583634743497356,1,I184_Green_and_white_rectangular_box_on_desk_shelf
+V5_before_fit,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,I186_Flat_black_lidded_box_on_desk_shelf
+V5_before_fit,tissue,24,11,0.47072372685626707,3.701934536156543,0,I187_Brown_patterned_tissue_box | I188_White_tissue_protruding_from_tissue_box
+V5_before_fit,pouch,24,11,0.21583502439309668,11.292542083370824,0,I189_Mint_green_printed_standing_pouch_with_transparent_bo
+V5_before_fit,papers,24,11,0.36248953888100044,0.8287472167027299,1,I190_Loose_stack_of_pale_papers_at_window_end_of_desk_shel
+V5_before_fit,round,35,30,0.5611662603077054,0.43398937469873594,1,I148_Round_light_wood_meeting_table_with_silver_pedestal
+V5_before_fit,chair1,35,30,0.21194957132699443,0.17521229976303798,1,I149_Charcoal_sled_chair_nearest_meeting_wall_and_whiteboa
+V5_before_fit,chair2,35,30,0.2353022101859097,0.4207031619116772,1,I150_Charcoal_sled_chair_nearest_blue_noticeboard
+V5_before_fit,chair3,35,40,0.4620549266959832,0.2869071309516631,1,I151_Charcoal_sled_chair_on_desk_side_of_meeting_table
+V5_before_fit,chair4,35,40,0.4285628717963352,0.49151060404215,1,I152_Charcoal_sled_chair_on_whiteboard_and_window_side
+V5_before_fit,notice,30,27,0.407944445012963,0.1709449175058899,1,I99_Blue_fabric_noticeboard_with_silver_frame
+V5_before_fit,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,I105_Meeting_shelf_left_slotted_vertical_rail | I106_Meeting_shelf_middle_slotted_vertical_rail | I107_Meeting_shelf_right_slotted_vertical_rail | I103_Upper_long_wood_shelf_above_meeting_table | I110_Upper_meeting_shelf_left_metal_support_bracket | I108_Upper_wire_book_stop_at_meeting_shelf_left_end | I111_Upper_meeting_shelf_central_metal_support_bracket | I112_Upper_meeting_shelf_right_metal_support_bracket | I104_Lower_long_wood_shelf_above_meeting_table | I113_Lower_meeting_shelf_left_metal_support_bracket | I109_Lower_wire_book_stop_at_meeting_shelf_left_end | I114_Lower_meeting_shelf_central_metal_support_bracket | I115_Lower_meeting_shelf_right_metal_support_bracket
+V5_before_fit,stack,30,35,0.45167434177610405,0.41406180967170647,1,I116_Flat_brown_lower_cardboard_package_on_meeting_shelf | I117_Flat_brown_upper_cardboard_package_on_meeting_shelf
+V5_before_fit,board,2,3,0.15122130522686172,0.321332606306797,1,I98_Large_silver_framed_whiteboard_with_faint_diagrams
+V5_before_fit,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,I120_Display_shelf_left_slotted_rail_by_window | I121_Display_shelf_middle_slotted_rail | I122_Display_shelf_right_slotted_rail_next_to_whiteboard | I118_Upper_wood_display_shelf_beside_whiteboard | I127_Display_upper_shelf_left_angled_support | I123_Display_shelf_upper_left_wire_book_stop | I128_Display_upper_shelf_middle_angled_support | I129_Display_upper_shelf_right_angled_support | I125_Display_shelf_upper_right_wire_book_stop | I119_Lower_wood_display_shelf_with_photographs | I130_Display_lower_shelf_left_angled_support | I124_Display_shelf_lower_left_wire_book_stop | I131_Display_lower_shelf_middle_angled_support | I132_Display_lower_shelf_right_angled_support | I126_Display_shelf_lower_right_wire_book_stop
+V5_before_fit,figure,3,4,0.9712055748590348,2.2959271347827217,0,I191_Small_bronze_colored_horse_figurine_on_display_shelf
+V5_before_fit,cards,3,4,0.3632941781371857,0.6937878393333948,1,I192_Upright_white_printed_sheet_behind_display_photograph | I193_Small_horizontal_group_photograph_with_blue_and_white
+V5_before_fit,picture,3,4,0.41819106006551626,0.5112191878391903,1,I194_Large_upright_portrait_print_of_person_in_dark_suit
+V5_before_fit,photo1,3,4,4.001852629078097,3.4328576080231756,0,I195_Small_white_bordered_photograph_at_front_left
+V5_before_fit,photo2,3,4,3.247123463301206,2.214687964538876,0,I196_Dark_central_photograph_on_miniature_easel
+V5_before_fit,photo3,3,4,3.8000170232707973,3.6584813735401633,0,I197_White_bordered_dark_photograph_at_front_right
+V5_before_fit,bottle,3,4,1.6415627707921443,1.6888342360363051,1,I198_Green_glass_bottle_with_white_label
+V5_before_fit,marker,3,4,0.7473439263341697,0.5985384547155697,1,I199_White_marker_pen_with_green_cap
+V5_before_fit,can,3,4,0.1211083634045462,0.11048147110646793,1,I200_Tall_turquoise_and_white_cylindrical_container
+V5_before_fit,dish,3,4,0.4407837734061262,0.25745807842873375,1,I202_Small_dark_green_rectangular_case_at_end_of_display_s
+V5_before_fit,radiator,19,11,0.44077503381479166,0.5911835499341288,1,I39_Long_white_panel_radiator_beneath_window
+V5_before_fit,blinds,11,14,0.49384704944500857,0.5274936507621845,1,I19_Pale_green_vertical_blind_stack_at_desk_end | I20_Pale_green_vertical_blind_stack_at_display_end
+V6,desk,11,12,0.34558180993620147,0.4215400128783851,1,I154_Light_beech_rectangular_computer_desk_with_gray_T_leg
+V6,swivel,11,58,0.5546643746003842,0.4105279116723275,1,I153_Black_padded_swivel_office_chair_with_five_caster_leg
+V6,monitor,14,11,0.28563264269218946,0.341265137960087,1,I158_Wide_black_Dell_monitor_on_silver_stand
+V6,camera,14,12,0.3177525001050255,0.2859379543611258,1,I159_Small_round_black_webcam_clipped_to_monitor
+V6,laptop,11,13,0.488979190898624,0.6522954694195242,1,I160_Open_silver_laptop_with_black_keyboard
+V6,keyboard,14,21,0.3248661375600992,0.5735851477203111,1,I161_Black_external_full_size_keyboard
+V6,mouse,14,21,0.5434268789939805,1.5456354543137796,1,I163_Gray_wireless_computer_mouse
+V6,mat,19,21,0.23343349920780984,0.43371861079089635,1,I164_Black_rectangular_mouse_mat_behind_keyboard
+V6,rest,14,21,0.6167196844240046,0.194891288013679,1,I162_Long_brown_wooden_keyboard_wrist_rest
+V6,puck,19,21,0.5545868250894106,0.545666902990012,1,I166_Small_black_circular_control_puck_with_silver_rim
+V6,tumbler,14,24,0.5073701659790718,0.12944550031988938,1,I167_Black_insulated_drinking_tumbler_with_steel_lip
+V6,flask,11,12,2.0984077986449545,2.805198065949756,0,I168_Tall_black_vacuum_flask_on_desk
+V6,glass,11,12,0.37018435232565405,0.3655199367798805,1,I169_Transparent_brown_handled_mug_with_dark_lid
+V6,remote,11,12,0.42677718539725645,1.2765467554164225,1,I172_Ivory_air_conditioner_remote_control_with_LCD
+V6,wallet,11,12,0.2265482161652494,0.31661139504422486,1,I170_Small_black_folding_wallet
+V6,keys,11,12,0.44973781260597323,0.3974426827059378,1,I171_Metal_keyring_with_several_keys_and_dark_fob
+V6,adapter,14,12,0.3904585733386969,1.7691369986813845,1,I173_Small_white_rectangular_packet_beside_laptop
+V6,lead,19,21,0.46900401113859264,4.127889362960449,0,I165_Short_loose_white_charging_cable_curled_across_black_
+V6,wires,24,21,0.9378259598948825,1.2654867256637181,1,I174_Black_laptop_connection_cable_looping_across_desk | I175_Black_monitor_cable_loop_behind_stand | I176_Black_wall_power_plug_and_hanging_supply_cable
+V6,foot,21,19,0.4561601404906153,0.4661524837698437,1,I155_Black_curved_ergonomic_footrest_under_desk
+V6,heater,19,21,0.38199256374548207,0.4378519248443633,1,I43_Portable_white_finned_electric_heater_on_casters
+V6,cord,19,21,2.4950101788264947,2.195332478118585,0,I44_White_electric_heater_power_lead_and_plug
+V6,cabinet,25,27,0.5149469818541862,0.4597400687309246,1,I156_Low_wood_drawer_cabinet_beside_computer_desk
+V6,helmet,25,27,0.45322117993913946,0.2637899535559382,1,I180_Black_ventilated_bicycle_helmet_on_drawer_cabinet
+V6,book,25,27,0.27191052638647106,0.23227584369370927,1,I181_Small_closed_black_notebook_with_pale_page_edges
+V6,pen,25,27,1.2307339744136099,1.6602904318107476,1,I182_Black_pen_lying_diagonally_on_notebook
+V6,hook1,27,26,1.4384179045561167,1.6110084136033425,1,I29_Upper_left_brass_double_coat_hook
+V6,hook2,27,26,1.785648408684521,1.0568091053541158,1,I30_Upper_right_brass_double_coat_hook
+V6,hook3,27,26,0.8426161768669861,1.5119281907881033,1,I31_Central_brass_coat_hook_supporting_coat
+V6,alarm,27,26,0.07597734380038822,0.28373839897135245,1,I34_Circular_ceiling_smoke_detector
+V6,ac,24,25,0.15896217849524996,0.3449610284381373,1,I45_White_wall_mounted_split_air_conditioner
+V6,shelfA,24,25,0.4969076223490416,0.3195705917156254,1,I135_Desk_shelf_entrance_end_vertical_slotted_rail | I136_Desk_shelf_middle_vertical_slotted_rail | I137_Desk_shelf_window_end_vertical_slotted_rail | I133_Upper_long_wooden_shelf_over_computer_desk | I142_Desk_upper_shelf_entrance_end_support_bracket | I138_Desk_shelf_upper_left_wire_book_stop | I143_Desk_upper_shelf_central_support_bracket | I144_Desk_upper_shelf_window_end_support_bracket | I140_Desk_shelf_upper_right_wire_book_stop | I134_Lower_long_wooden_shelf_over_computer_desk | I145_Desk_lower_shelf_entrance_end_support_bracket | I139_Desk_shelf_lower_left_wire_book_stop | I146_Desk_lower_shelf_central_support_bracket | I147_Desk_lower_shelf_window_end_support_bracket | I141_Desk_shelf_lower_right_wire_book_stop
+V6,mug,24,25,5.64401054324329,5.20843313767118,0,I183_Black_handled_metal_mug_on_desk_shelf
+V6,greenbox,24,25,0.5210037774311845,0.583634743497356,1,I184_Green_and_white_rectangular_box_on_desk_shelf
+V6,blackbox,24,25,0.46039915961837496,0.17173117181076147,1,I186_Flat_black_lidded_box_on_desk_shelf
+V6,tissue,24,11,0.47072372685626707,3.701934536156543,0,I187_Brown_patterned_tissue_box | I188_White_tissue_protruding_from_tissue_box
+V6,pouch,24,11,0.21583502439309668,6.8815426996749745,0,I189_Mint_green_printed_standing_pouch_with_transparent_bo
+V6,papers,24,11,0.36248953888100044,1.3887145532217788,1,I190_Loose_stack_of_pale_papers_at_window_end_of_desk_shel
+V6,round,35,30,0.5611662603077054,0.43398937469873594,1,I148_Round_light_wood_meeting_table_with_silver_pedestal
+V6,chair1,35,30,0.21194957132699443,0.17521229976303798,1,I149_Charcoal_sled_chair_nearest_meeting_wall_and_whiteboa
+V6,chair2,35,30,0.2353022101859097,0.4207031619116772,1,I150_Charcoal_sled_chair_nearest_blue_noticeboard
+V6,chair3,35,40,0.4620549266959832,0.2869071309516631,1,I151_Charcoal_sled_chair_on_desk_side_of_meeting_table
+V6,chair4,35,40,0.4285628717963352,0.49151060404215,1,I152_Charcoal_sled_chair_on_whiteboard_and_window_side
+V6,notice,30,27,0.407944445012963,0.1709449175058899,1,I99_Blue_fabric_noticeboard_with_silver_frame
+V6,shelfB,30,35,0.07561065261343336,1.0799969386022468,1,I105_Meeting_shelf_left_slotted_vertical_rail | I106_Meeting_shelf_middle_slotted_vertical_rail | I107_Meeting_shelf_right_slotted_vertical_rail | I103_Upper_long_wood_shelf_above_meeting_table | I110_Upper_meeting_shelf_left_metal_support_bracket | I108_Upper_wire_book_stop_at_meeting_shelf_left_end | I111_Upper_meeting_shelf_central_metal_support_bracket | I112_Upper_meeting_shelf_right_metal_support_bracket | I104_Lower_long_wood_shelf_above_meeting_table | I113_Lower_meeting_shelf_left_metal_support_bracket | I109_Lower_wire_book_stop_at_meeting_shelf_left_end | I114_Lower_meeting_shelf_central_metal_support_bracket | I115_Lower_meeting_shelf_right_metal_support_bracket
+V6,stack,30,35,0.45167434177610405,0.41406180967170647,1,I116_Flat_brown_lower_cardboard_package_on_meeting_shelf | I117_Flat_brown_upper_cardboard_package_on_meeting_shelf
+V6,board,2,3,0.15122130522686172,0.321332606306797,1,I98_Large_silver_framed_whiteboard_with_faint_diagrams
+V6,shelfC,3,4,0.4676839109971213,0.42089894055465193,1,I120_Display_shelf_left_slotted_rail_by_window | I121_Display_shelf_middle_slotted_rail | I122_Display_shelf_right_slotted_rail_next_to_whiteboard | I118_Upper_wood_display_shelf_beside_whiteboard | I127_Display_upper_shelf_left_angled_support | I123_Display_shelf_upper_left_wire_book_stop | I128_Display_upper_shelf_middle_angled_support | I129_Display_upper_shelf_right_angled_support | I125_Display_shelf_upper_right_wire_book_stop | I119_Lower_wood_display_shelf_with_photographs | I130_Display_lower_shelf_left_angled_support | I124_Display_shelf_lower_left_wire_book_stop | I131_Display_lower_shelf_middle_angled_support | I132_Display_lower_shelf_right_angled_support | I126_Display_shelf_lower_right_wire_book_stop
+V6,figure,3,4,0.9712055748590348,2.2776338752280174,0,I191_Small_bronze_colored_horse_figurine_on_display_shelf
+V6,cards,3,4,0.3632941781371857,0.6937878393333948,1,I192_Upright_white_printed_sheet_behind_display_photograph | I193_Small_horizontal_group_photograph_with_blue_and_white
+V6,picture,3,4,0.41819106006551626,0.5112191878391903,1,I194_Large_upright_portrait_print_of_person_in_dark_suit
+V6,photo1,3,4,4.001852629078097,3.4328576080231756,0,I195_Small_white_bordered_photograph_at_front_left
+V6,photo2,3,4,3.247123463301206,2.214687964538876,0,I196_Dark_central_photograph_on_miniature_easel
+V6,photo3,3,4,3.8000170232707973,3.6584813735401633,0,I197_White_bordered_dark_photograph_at_front_right
+V6,bottle,3,4,1.6415627707921443,1.6888342360363051,1,I198_Green_glass_bottle_with_white_label
+V6,marker,3,4,0.7473439263341697,0.5985384547155697,1,I199_White_marker_pen_with_green_cap
+V6,can,3,4,0.1211083634045462,0.11048147110646793,1,I200_Tall_turquoise_and_white_cylindrical_container
+V6,dish,3,4,0.4407837734061262,0.25745807842873375,1,I202_Small_dark_green_rectangular_case_at_end_of_display_s
+V6,radiator,19,11,0.44077503381479166,0.5911835499341288,1,I39_Long_white_panel_radiator_beneath_window
+V6,blinds,11,14,0.49384704944500857,0.5274936507621845,1,I19_Pale_green_vertical_blind_stack_at_desk_end | I20_Pale_green_vertical_blind_stack_at_display_end
